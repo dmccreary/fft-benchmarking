@@ -1,9 +1,9 @@
 ---
 title: Pico 2 Memory Map Explorer
 description: A clickable model of the Pico 2 address space that lets students classify an address as flash, RAM, or a memory-mapped register and explain why registers behave differently.
-image: /sims/pico2-memory-map-explorer/pico2-memory-map-explorer.png
-og:image: /sims/pico2-memory-map-explorer/pico2-memory-map-explorer.png
-twitter:image: /sims/pico2-memory-map-explorer/pico2-memory-map-explorer.png
+image: sims/pico2-memory-map-explorer/pico2-memory-map-explorer.png
+og:image: sims/pico2-memory-map-explorer/pico2-memory-map-explorer.png
+twitter:image: sims/pico2-memory-map-explorer/pico2-memory-map-explorer.png
 social:
    cards: false
 status: implemented

@@ -1,9 +1,9 @@
 ---
 title: Counter Wraparound Visualizer
 description: Compute elapsed cycles across a counter wraparound, and see exactly why naive subtraction fails and masking works.
-image: /sims/counter-wraparound-visualizer/counter-wraparound-visualizer.png
-og:image: /sims/counter-wraparound-visualizer/counter-wraparound-visualizer.png
-twitter:image: /sims/counter-wraparound-visualizer/counter-wraparound-visualizer.png
+image: sims/counter-wraparound-visualizer/counter-wraparound-visualizer.png
+og:image: sims/counter-wraparound-visualizer/counter-wraparound-visualizer.png
+twitter:image: sims/counter-wraparound-visualizer/counter-wraparound-visualizer.png
 social:
    cards: false
 status: implemented

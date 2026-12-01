@@ -1,9 +1,9 @@
 ---
 title: Window Function Comparison
 description: Compare rectangular, Hann, Hamming, and Blackman windows in both domains, and see exactly what each trades away.
-image: /sims/window-function-comparison/window-function-comparison.png
-og:image: /sims/window-function-comparison/window-function-comparison.png
-twitter:image: /sims/window-function-comparison/window-function-comparison.png
+image: sims/window-function-comparison/window-function-comparison.png
+og:image: sims/window-function-comparison/window-function-comparison.png
+twitter:image: sims/window-function-comparison/window-function-comparison.png
 social:
    cards: false
 status: implemented

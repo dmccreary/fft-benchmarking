@@ -1,9 +1,9 @@
 ---
 title: Aliasing Demonstrator
 description: Raise a signal past the Nyquist frequency and watch the samples start tracing a slower ghost wave that is not there.
-image: /sims/aliasing-demonstrator/aliasing-demonstrator.png
-og:image: /sims/aliasing-demonstrator/aliasing-demonstrator.png
-twitter:image: /sims/aliasing-demonstrator/aliasing-demonstrator.png
+image: sims/aliasing-demonstrator/aliasing-demonstrator.png
+og:image: sims/aliasing-demonstrator/aliasing-demonstrator.png
+twitter:image: sims/aliasing-demonstrator/aliasing-demonstrator.png
 social:
    cards: false
 status: implemented

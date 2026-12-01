@@ -1,9 +1,9 @@
 ---
 title: Iterative FFT Stage Loop Visualizer
 description: Step through the iterative FFT's stage loop on an 8-element array and watch the span double while the butterfly count never moves.
-image: /sims/iterative-fft-stage-loop-visualizer/iterative-fft-stage-loop-visualizer.png
-og:image: /sims/iterative-fft-stage-loop-visualizer/iterative-fft-stage-loop-visualizer.png
-twitter:image: /sims/iterative-fft-stage-loop-visualizer/iterative-fft-stage-loop-visualizer.png
+image: sims/iterative-fft-stage-loop-visualizer/iterative-fft-stage-loop-visualizer.png
+og:image: sims/iterative-fft-stage-loop-visualizer/iterative-fft-stage-loop-visualizer.png
+twitter:image: sims/iterative-fft-stage-loop-visualizer/iterative-fft-stage-loop-visualizer.png
 social:
    cards: false
 status: implemented

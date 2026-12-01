@@ -3,8 +3,8 @@
 **Status:** Draft for review — design document, no lab content written yet.
 **Depends on:** [Plan 01](01-fft-test-plan.md) (assembly FFT), [Plan 02](02-competing-variants.md) (variants).
 **Deliverable:** 32 hands-on labs in `docs/labs/NN-name/`, plus updates to
-[`course-description.md`](../course-description.md) and the
-[learning graph](../learning-graph/index.md).
+[`course-description.md`](../../course-description.md) and the
+[learning graph](../../learning-graph/index.md).
 
 ## 1. Goal and Audience
 
@@ -315,7 +315,7 @@ adding 350 concepts on top, or we will not be able to tell new breakage from old
 
 ## 8. Course Description Updates
 
-[`course-description.md`](../course-description.md) predates the lab series and this session's
+[`course-description.md`](../../course-description.md) predates the lab series and this session's
 work. Proposed changes:
 
 - **Add a Hardware Kit section** listing the Pico 2, OLED, buttons and INMP441 with approximate
@@ -406,4 +406,4 @@ output screenshots for expected-output sections.
 - [`src/fft-benchmark/variants/README.md`](../../src/fft-benchmark/variants/README.md) — the five architecture lessons, written for lesson generation
 - [`arm-programming-guide/`](../../arm-programming-guide/) — Cortex-M33 r1p0 user guide, matched to this silicon
 - `spectrum-analyzer/src/fft-kit-1/` — the previous kit; Peter Hinch's `micropython-fourier` and Mike Teachman's I²S examples
-- [Cornell ECE4760 FFT/iFFT on the Pico](../cornell-labs/pico-example.md) — the 512-sample / 12.8 kHz framing this course uses
+- [Cornell ECE4760 FFT/iFFT on the Pico](../../appendices/cornell-labs/pico-example.md) — the 512-sample / 12.8 kHz framing this course uses

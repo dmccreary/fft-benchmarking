@@ -1,9 +1,9 @@
 ---
 title: Roots of Unity Unit Circle
 description: Change N and see the twiddle factors land as N evenly spaced points on the same unit circle, with their exact complex values in a table.
-image: /sims/roots-of-unity-unit-circle/roots-of-unity-unit-circle.png
-og:image: /sims/roots-of-unity-unit-circle/roots-of-unity-unit-circle.png
-twitter:image: /sims/roots-of-unity-unit-circle/roots-of-unity-unit-circle.png
+image: sims/roots-of-unity-unit-circle/roots-of-unity-unit-circle.png
+og:image: sims/roots-of-unity-unit-circle/roots-of-unity-unit-circle.png
+twitter:image: sims/roots-of-unity-unit-circle/roots-of-unity-unit-circle.png
 social:
    cards: false
 status: implemented

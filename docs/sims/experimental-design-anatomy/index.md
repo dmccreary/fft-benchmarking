@@ -1,9 +1,9 @@
 ---
 title: Experimental Design Anatomy
 description: Take a benchmark question apart by dragging its phrases into research question, independent variable, dependent variable, and controlled variables.
-image: /sims/experimental-design-anatomy/experimental-design-anatomy.png
-og:image: /sims/experimental-design-anatomy/experimental-design-anatomy.png
-twitter:image: /sims/experimental-design-anatomy/experimental-design-anatomy.png
+image: sims/experimental-design-anatomy/experimental-design-anatomy.png
+og:image: sims/experimental-design-anatomy/experimental-design-anatomy.png
+twitter:image: sims/experimental-design-anatomy/experimental-design-anatomy.png
 social:
    cards: false
 status: implemented

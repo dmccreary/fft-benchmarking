@@ -1,9 +1,9 @@
 ---
 title: Frequency To Musical Note Calculator
 description: Convert a detected frequency to a note name, octave, and cents error against the A4 = 440 Hz standard.
-image: /sims/frequency-to-musical-note-calculator/frequency-to-musical-note-calculator.png
-og:image: /sims/frequency-to-musical-note-calculator/frequency-to-musical-note-calculator.png
-twitter:image: /sims/frequency-to-musical-note-calculator/frequency-to-musical-note-calculator.png
+image: sims/frequency-to-musical-note-calculator/frequency-to-musical-note-calculator.png
+og:image: sims/frequency-to-musical-note-calculator/frequency-to-musical-note-calculator.png
+twitter:image: sims/frequency-to-musical-note-calculator/frequency-to-musical-note-calculator.png
 social:
    cards: false
 status: implemented

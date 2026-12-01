@@ -1,9 +1,9 @@
 ---
 title: Framebuffer Draw Refresh Pipeline
 description: Trace a drawing call from your code into the RAM framebuffer and out over SPI to the glass, showing why nothing is visible until show() is called.
-image: /sims/framebuffer-draw-refresh-pipeline/framebuffer-draw-refresh-pipeline.png
-og:image: /sims/framebuffer-draw-refresh-pipeline/framebuffer-draw-refresh-pipeline.png
-twitter:image: /sims/framebuffer-draw-refresh-pipeline/framebuffer-draw-refresh-pipeline.png
+image: sims/framebuffer-draw-refresh-pipeline/framebuffer-draw-refresh-pipeline.png
+og:image: sims/framebuffer-draw-refresh-pipeline/framebuffer-draw-refresh-pipeline.png
+twitter:image: sims/framebuffer-draw-refresh-pipeline/framebuffer-draw-refresh-pipeline.png
 social:
    cards: false
 status: implemented

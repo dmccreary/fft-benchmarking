@@ -1,9 +1,9 @@
 ---
 title: Multiply and Sum Correlator
 description: Step through a correlation one sample at a time and watch the running total march upward for a matching frequency and wander near zero for a non-matching one.
-image: /sims/multiply-and-sum-correlator/multiply-and-sum-correlator.png
-og:image: /sims/multiply-and-sum-correlator/multiply-and-sum-correlator.png
-twitter:image: /sims/multiply-and-sum-correlator/multiply-and-sum-correlator.png
+image: sims/multiply-and-sum-correlator/multiply-and-sum-correlator.png
+og:image: sims/multiply-and-sum-correlator/multiply-and-sum-correlator.png
+twitter:image: sims/multiply-and-sum-correlator/multiply-and-sum-correlator.png
 social:
    cards: false
 status: implemented

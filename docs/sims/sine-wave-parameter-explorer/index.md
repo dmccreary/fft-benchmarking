@@ -1,9 +1,9 @@
 ---
 title: Sine Wave Parameter Explorer
 description: Manipulate amplitude, frequency, and phase independently to see exactly which visual feature of a sine wave each one controls.
-image: /sims/sine-wave-parameter-explorer/sine-wave-parameter-explorer.png
-og:image: /sims/sine-wave-parameter-explorer/sine-wave-parameter-explorer.png
-twitter:image: /sims/sine-wave-parameter-explorer/sine-wave-parameter-explorer.png
+image: sims/sine-wave-parameter-explorer/sine-wave-parameter-explorer.png
+og:image: sims/sine-wave-parameter-explorer/sine-wave-parameter-explorer.png
+twitter:image: sims/sine-wave-parameter-explorer/sine-wave-parameter-explorer.png
 social:
    cards: false
 status: implemented

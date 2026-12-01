@@ -1,9 +1,9 @@
 ---
 title: Parabolic Interpolation Peak Finder
 description: Adjust three neighboring bin magnitudes and calculate where the true peak actually sits between bins.
-image: /sims/parabolic-interpolation-peak-finder/parabolic-interpolation-peak-finder.png
-og:image: /sims/parabolic-interpolation-peak-finder/parabolic-interpolation-peak-finder.png
-twitter:image: /sims/parabolic-interpolation-peak-finder/parabolic-interpolation-peak-finder.png
+image: sims/parabolic-interpolation-peak-finder/parabolic-interpolation-peak-finder.png
+og:image: sims/parabolic-interpolation-peak-finder/parabolic-interpolation-peak-finder.png
+twitter:image: sims/parabolic-interpolation-peak-finder/parabolic-interpolation-peak-finder.png
 social:
    cards: false
 status: implemented

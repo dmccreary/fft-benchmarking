@@ -1,9 +1,9 @@
 ---
 title: Stage Profiling Breakdown Chart
 description: A measured split of capture, compute, and draw time — and the judgment about which stage to optimize.
-image: /sims/stage-profiling-breakdown-chart/stage-profiling-breakdown-chart.png
-og:image: /sims/stage-profiling-breakdown-chart/stage-profiling-breakdown-chart.png
-twitter:image: /sims/stage-profiling-breakdown-chart/stage-profiling-breakdown-chart.png
+image: sims/stage-profiling-breakdown-chart/stage-profiling-breakdown-chart.png
+og:image: sims/stage-profiling-breakdown-chart/stage-profiling-breakdown-chart.png
+twitter:image: sims/stage-profiling-breakdown-chart/stage-profiling-breakdown-chart.png
 social:
    cards: false
 status: implemented

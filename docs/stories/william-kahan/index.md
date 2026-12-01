@@ -1,9 +1,9 @@
 ---
 title: William Kahan and the Fight for Honest Floating-Point Math
 description: How Berkeley mathematician William Kahan spent a decade resisting industry pressure to cut corners, winning the rigorous IEEE 754 standard now built into every FPU.
-image: /stories/william-kahan/cover.png
-og:image: /stories/william-kahan/cover.png
-twitter:image: /stories/william-kahan/cover.png
+image: stories/william-kahan/cover.png
+og:image: stories/william-kahan/cover.png
+twitter:image: stories/william-kahan/cover.png
 social:
    cards: false
 ---

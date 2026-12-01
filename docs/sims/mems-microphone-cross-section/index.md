@@ -1,9 +1,9 @@
 ---
 title: MEMS Microphone Cross Section
 description: A clickable cut-away of the INMP441 package explaining, one part at a time, how sound becomes an I2S bitstream with no separate ADC.
-image: /sims/mems-microphone-cross-section/mems-microphone-cross-section.png
-og:image: /sims/mems-microphone-cross-section/mems-microphone-cross-section.png
-twitter:image: /sims/mems-microphone-cross-section/mems-microphone-cross-section.png
+image: sims/mems-microphone-cross-section/mems-microphone-cross-section.png
+og:image: sims/mems-microphone-cross-section/mems-microphone-cross-section.png
+twitter:image: sims/mems-microphone-cross-section/mems-microphone-cross-section.png
 social:
    cards: false
 status: implemented

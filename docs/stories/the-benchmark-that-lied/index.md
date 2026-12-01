@@ -1,9 +1,9 @@
 ---
 title: The Benchmark That Lied
 description: A fictional case study - a student's honestly measured FFT looks 40 times slower than a vendor's published number, until she finds what that number left out.
-image: /stories/the-benchmark-that-lied/cover.png
-og:image: /stories/the-benchmark-that-lied/cover.png
-twitter:image: /stories/the-benchmark-that-lied/cover.png
+image: stories/the-benchmark-that-lied/cover.png
+og:image: stories/the-benchmark-that-lied/cover.png
+twitter:image: stories/the-benchmark-that-lied/cover.png
 social:
    cards: false
 ---

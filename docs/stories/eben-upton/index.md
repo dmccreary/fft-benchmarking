@@ -1,9 +1,9 @@
 ---
 title: "Five Dollars of Computer: Eben Upton and the Raspberry Pi"
 description: A Cambridge admissions tutor watched hands-on programming skill vanish from incoming students, then spent years building a $35 computer cheap enough to risk breaking.
-image: /stories/eben-upton/cover.png
-og:image: /stories/eben-upton/cover.png
-twitter:image: /stories/eben-upton/cover.png
+image: stories/eben-upton/cover.png
+og:image: stories/eben-upton/cover.png
+twitter:image: stories/eben-upton/cover.png
 social:
    cards: false
 ---

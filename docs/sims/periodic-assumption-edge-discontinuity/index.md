@@ -1,9 +1,9 @@
 ---
 title: Periodic Assumption Edge Discontinuity
 description: See what the DFT assumes happens outside your frame, and why a fractional cycle count smears one tone across many bins.
-image: /sims/periodic-assumption-edge-discontinuity/periodic-assumption-edge-discontinuity.png
-og:image: /sims/periodic-assumption-edge-discontinuity/periodic-assumption-edge-discontinuity.png
-twitter:image: /sims/periodic-assumption-edge-discontinuity/periodic-assumption-edge-discontinuity.png
+image: sims/periodic-assumption-edge-discontinuity/periodic-assumption-edge-discontinuity.png
+og:image: sims/periodic-assumption-edge-discontinuity/periodic-assumption-edge-discontinuity.png
+twitter:image: sims/periodic-assumption-edge-discontinuity/periodic-assumption-edge-discontinuity.png
 social:
    cards: false
 status: implemented

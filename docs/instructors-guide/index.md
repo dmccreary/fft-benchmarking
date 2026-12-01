@@ -481,5 +481,5 @@ This guide reflects the project state as generated. If you've since added the gl
 
 - [Course Description](../course-description.md) — full details on audience, prerequisites, and the hardware kit
 - [Learning Graph](../learning-graph/index.md) — the 574-concept dependency map underlying every chapter and lab
-- [Cornell Labs FFT on the Pico](../cornell-labs/pico-example.md) — a complete real-time FFT/iFFT reference implementation
+- [Cornell Labs FFT on the Pico](../appendices/cornell-labs/pico-example.md) — a complete real-time FFT/iFFT reference implementation
 - [About This Course](../about.md) — the motivation behind the book

@@ -1,9 +1,9 @@
 ---
 title: Complete 8-Point FFT Flow Graph
 description: The full three-stage, twelve-butterfly data flow of a radix-2 FFT, with click-to-highlight for any butterfly, stage, or output path.
-image: /sims/complete-8-point-fft-flow-graph/complete-8-point-fft-flow-graph.png
-og:image: /sims/complete-8-point-fft-flow-graph/complete-8-point-fft-flow-graph.png
-twitter:image: /sims/complete-8-point-fft-flow-graph/complete-8-point-fft-flow-graph.png
+image: sims/complete-8-point-fft-flow-graph/complete-8-point-fft-flow-graph.png
+og:image: sims/complete-8-point-fft-flow-graph/complete-8-point-fft-flow-graph.png
+twitter:image: sims/complete-8-point-fft-flow-graph/complete-8-point-fft-flow-graph.png
 social:
    cards: false
 status: implemented

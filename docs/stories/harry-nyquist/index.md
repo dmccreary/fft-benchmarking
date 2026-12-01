@@ -1,9 +1,9 @@
 ---
 title: "The Theorem Nobody Needed Yet: Harry Nyquist and the Sampling Limit"
 description: A graphic-novel story of how Harry Nyquist derived the exact sampling-rate limit in 1928, decades before digital audio existed to need it — the rule every DSP engineer, including you, still lives by.
-image: /stories/harry-nyquist/cover.png
-og:image: /stories/harry-nyquist/cover.png
-twitter:image: /stories/harry-nyquist/cover.png
+image: stories/harry-nyquist/cover.png
+og:image: stories/harry-nyquist/cover.png
+twitter:image: stories/harry-nyquist/cover.png
 social:
    cards: false
 ---

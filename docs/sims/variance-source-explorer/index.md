@@ -1,9 +1,9 @@
 ---
 title: Variance Source Explorer
 description: Watch interrupt interference build a right-skewed timing histogram, and see why the minimum resists it while the mean does not.
-image: /sims/variance-source-explorer/variance-source-explorer.png
-og:image: /sims/variance-source-explorer/variance-source-explorer.png
-twitter:image: /sims/variance-source-explorer/variance-source-explorer.png
+image: sims/variance-source-explorer/variance-source-explorer.png
+og:image: sims/variance-source-explorer/variance-source-explorer.png
+twitter:image: sims/variance-source-explorer/variance-source-explorer.png
 social:
    cards: false
 status: implemented

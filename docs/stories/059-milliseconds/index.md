@@ -1,9 +1,9 @@
 ---
 title: "0.59 Milliseconds: One Student's Capstone Journey"
 description: A fictional graphic-novel montage dramatizing this course's own real, documented result — one composite student's 512-point transform, from 21 seconds down to 0.59 milliseconds.
-image: /stories/059-milliseconds/cover.png
-og:image: /stories/059-milliseconds/cover.png
-twitter:image: /stories/059-milliseconds/cover.png
+image: stories/059-milliseconds/cover.png
+og:image: stories/059-milliseconds/cover.png
+twitter:image: stories/059-milliseconds/cover.png
 social:
    cards: false
 ---

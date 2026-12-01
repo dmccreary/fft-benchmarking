@@ -1,9 +1,9 @@
 ---
 title: Hop Size Overlap Visualizer
 description: Shrink the hop between frames and watch the display update faster — and the FFT run proportionally more often.
-image: /sims/hop-size-overlap-visualizer/hop-size-overlap-visualizer.png
-og:image: /sims/hop-size-overlap-visualizer/hop-size-overlap-visualizer.png
-twitter:image: /sims/hop-size-overlap-visualizer/hop-size-overlap-visualizer.png
+image: sims/hop-size-overlap-visualizer/hop-size-overlap-visualizer.png
+og:image: sims/hop-size-overlap-visualizer/hop-size-overlap-visualizer.png
+twitter:image: sims/hop-size-overlap-visualizer/hop-size-overlap-visualizer.png
 social:
    cards: false
 status: implemented

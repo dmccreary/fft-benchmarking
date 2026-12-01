@@ -1,9 +1,9 @@
 ---
 title: Address and Byte Offset Explorer
 description: Compute the byte offset and full address for any element of a float array, and see the VLDR instruction it produces.
-image: /sims/address-byte-offset-explorer/address-byte-offset-explorer.png
-og:image: /sims/address-byte-offset-explorer/address-byte-offset-explorer.png
-twitter:image: /sims/address-byte-offset-explorer/address-byte-offset-explorer.png
+image: sims/address-byte-offset-explorer/address-byte-offset-explorer.png
+og:image: sims/address-byte-offset-explorer/address-byte-offset-explorer.png
+twitter:image: sims/address-byte-offset-explorer/address-byte-offset-explorer.png
 social:
    cards: false
 status: implemented

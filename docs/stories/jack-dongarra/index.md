@@ -1,9 +1,9 @@
 ---
 title: "The Number Nobody Could Fake: Jack Dongarra's Honest Benchmark"
 description: A young Argonne mathematician grew tired of vendors' inflated "peak" performance claims, so he built a benchmark everyone could run the same way, then a public list nobody could rig.
-image: /stories/jack-dongarra/cover.png
-og:image: /stories/jack-dongarra/cover.png
-twitter:image: /stories/jack-dongarra/cover.png
+image: stories/jack-dongarra/cover.png
+og:image: stories/jack-dongarra/cover.png
+twitter:image: stories/jack-dongarra/cover.png
 social:
    cards: false
 ---

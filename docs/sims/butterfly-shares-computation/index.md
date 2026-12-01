@@ -1,9 +1,9 @@
 ---
 title: The Butterfly Shares Computation
 description: Set a, b, and the twiddle angle W with sliders, then toggle whether b*W is shared between both outputs to compare instruction counts.
-image: /sims/butterfly-shares-computation/butterfly-shares-computation.png
-og:image: /sims/butterfly-shares-computation/butterfly-shares-computation.png
-twitter:image: /sims/butterfly-shares-computation/butterfly-shares-computation.png
+image: sims/butterfly-shares-computation/butterfly-shares-computation.png
+og:image: sims/butterfly-shares-computation/butterfly-shares-computation.png
+twitter:image: sims/butterfly-shares-computation/butterfly-shares-computation.png
 social:
    cards: false
 status: implemented

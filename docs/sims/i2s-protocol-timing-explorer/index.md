@@ -1,9 +1,9 @@
 ---
 title: I2S Protocol Timing Explorer
 description: Step through an I2S transmission one bit at a time and see how BCLK, WS, and SD line up in time, and which bits belong to which channel.
-image: /sims/i2s-protocol-timing-explorer/i2s-protocol-timing-explorer.png
-og:image: /sims/i2s-protocol-timing-explorer/i2s-protocol-timing-explorer.png
-twitter:image: /sims/i2s-protocol-timing-explorer/i2s-protocol-timing-explorer.png
+image: sims/i2s-protocol-timing-explorer/i2s-protocol-timing-explorer.png
+og:image: sims/i2s-protocol-timing-explorer/i2s-protocol-timing-explorer.png
+twitter:image: sims/i2s-protocol-timing-explorer/i2s-protocol-timing-explorer.png
 social:
    cards: false
 status: implemented

@@ -128,6 +128,7 @@ nav:
 
   - Hands-On Labs:
       - List of Labs: labs/index.md
+      - List of Parts: parts/index.md
       - Module 0 — Getting Started:
           - 'Lab 1: Hello World with Thonny': labs/01-hello-world/index.md
           - 'Lab 2: Blink: Your First Hardware Program': labs/02-blink/index.md
@@ -272,6 +273,7 @@ nav:
     - Quality Metrics: learning-graph/quality-metrics.md
     - Book Metrics: learning-graph/book-metrics.md
     - Chapter Metrics: learning-graph/chapter-metrics.md
+    - Glossary Quality Report: learning-graph/glossary-quality-report.md
     - Mascot Style Guide: learning-graph/mascot-test.md
     - FAQ Quality Report: learning-graph/faq-quality-report.md
     - FAQ Coverage Gaps: learning-graph/faq-coverage-gaps.md
@@ -295,6 +297,7 @@ nav:
 
 theme:
   name: material
+  variant: classic
   custom_dir: overrides
   static_templates:
     - 404.html
@@ -316,18 +319,44 @@ theme:
     # this adds the prev and next icons in the footer
     - navigation.footer
     - content.action.edit
-# Hooks -- loaded as raw Python modules, not plugins (avoids name collisions).
-# `plugins/social_override.py` overrides og:image and twitter:image with the
-# page's `image:` frontmatter value when present. Pages without `image:` are
-# untouched -- mkdocs-material's default meta tags (and the social plugin's
-# generated card, if enabled) pass through.
+# Social-preview og:image/twitter:image overrides moved to overrides/main.html
+# (a theme template override) so they work under both MkDocs and Zensical --
+# `hooks:` is unsupported under Zensical, but template overrides are plain
+# Jinja/MiniJinja and run on both builders. See overrides/main.html.
+#
+# MkDocs-only guard: warns if this book is previewed with `mkdocs serve`
+# instead of `zensical serve` (relative <iframe src> paths render differently
+# between the two). Zensical never loads `hooks:` entries, and this hook stays
+# silent on `build`, so `mkdocs build --strict` still passes clean. Remove
+# once MkDocs is retired.
 hooks:
-  - plugins/social_override.py
+  - hooks/mkdocs_serve_warning.py
+# Scratch AI-image-prompt files that are never linked from nav or any reader
+# page -- see docs/img/cover-image-prompt.md and docs/img/mascot/image-prompts.md.
+# Globs are substring-match, not prefix-anchored, per the fleet-wide convention.
+# NOTE: img/mascot/character-sheet.md is excluded fleet-wide in most other
+# repos, but NOT here -- docs/learning-graph/mascot-test.md (a real nav page,
+# "Mascot Style Guide") links to it, so excluding it would create a dead link
+# that doesn't exist today. Left in the build.
+exclude_docs: |
+  **/TODO.md
+  **/*image-prompt*.md
+  **/*cover-prompt*.md
 plugins:
   - search
   - social
-  # Experimental plugins for the learning graph and concept map
-  # Must run
+  # Experimental plugin for the learning graph and concept map: a MkDocs-only
+  # third-party pip plugin (mkdocs-network-graph-plugin) that adds a "graph"
+  # button to the header which opens a modal, whole-site network-graph view.
+  # It works by injecting js/graph.js + css/graph.css + a generated
+  # graph/graph.json into every build and a <script> tag into every page.
+  # Zensical does not run third-party MkDocs plugins at all (confirmed: a
+  # plain `zensical build` here completes with no error and simply produces
+  # no graph button/JSON/assets) -- this is a real, silent feature regression
+  # on the Zensical-built site, not a cosmetic one. Left in place (harmless
+  # under both builders, since Zensical just ignores it) but flagged in
+  # docs/TODO.md -- see that file for detail. Needs the author's own decision
+  # (reimplement natively, or accept the gap), not an agent's guess.
   - graph
 markdown_extensions:
   - admonition

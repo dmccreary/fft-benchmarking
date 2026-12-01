@@ -1,9 +1,9 @@
 ---
 title: DWT Register Explorer
 description: Flip the two enable bits that gate the ARM cycle counter, and watch CYCCNT come alive one bit at a time.
-image: /sims/dwt-register-explorer/dwt-register-explorer.png
-og:image: /sims/dwt-register-explorer/dwt-register-explorer.png
-twitter:image: /sims/dwt-register-explorer/dwt-register-explorer.png
+image: sims/dwt-register-explorer/dwt-register-explorer.png
+og:image: sims/dwt-register-explorer/dwt-register-explorer.png
+twitter:image: sims/dwt-register-explorer/dwt-register-explorer.png
 social:
    cards: false
 status: implemented

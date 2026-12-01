@@ -1,9 +1,9 @@
 ---
 title: Butterfly Operation Visualizer
 description: Set a, b, and a twiddle factor and watch the single shared product W×b feed both butterfly outputs.
-image: /sims/butterfly-operation-visualizer/butterfly-operation-visualizer.png
-og:image: /sims/butterfly-operation-visualizer/butterfly-operation-visualizer.png
-twitter:image: /sims/butterfly-operation-visualizer/butterfly-operation-visualizer.png
+image: sims/butterfly-operation-visualizer/butterfly-operation-visualizer.png
+og:image: sims/butterfly-operation-visualizer/butterfly-operation-visualizer.png
+twitter:image: sims/butterfly-operation-visualizer/butterfly-operation-visualizer.png
 social:
    cards: false
 status: implemented

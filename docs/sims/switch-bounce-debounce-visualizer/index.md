@@ -1,9 +1,9 @@
 ---
 title: Switch Bounce Debounce Visualizer
 description: Apply a debounce delay to a noisy switch signal and see how too short a delay lets bounce through as extra press events.
-image: /sims/switch-bounce-debounce-visualizer/switch-bounce-debounce-visualizer.png
-og:image: /sims/switch-bounce-debounce-visualizer/switch-bounce-debounce-visualizer.png
-twitter:image: /sims/switch-bounce-debounce-visualizer/switch-bounce-debounce-visualizer.png
+image: sims/switch-bounce-debounce-visualizer/switch-bounce-debounce-visualizer.png
+og:image: sims/switch-bounce-debounce-visualizer/switch-bounce-debounce-visualizer.png
+twitter:image: sims/switch-bounce-debounce-visualizer/switch-bounce-debounce-visualizer.png
 social:
    cards: false
 status: implemented

@@ -1,9 +1,9 @@
 ---
 title: Spectrogram Waterfall Display
 description: A scrolling frequency-versus-time display where a rising whistle becomes a rising line and a clap becomes a vertical stripe.
-image: /sims/spectrogram-waterfall-display/spectrogram-waterfall-display.png
-og:image: /sims/spectrogram-waterfall-display/spectrogram-waterfall-display.png
-twitter:image: /sims/spectrogram-waterfall-display/spectrogram-waterfall-display.png
+image: sims/spectrogram-waterfall-display/spectrogram-waterfall-display.png
+og:image: sims/spectrogram-waterfall-display/spectrogram-waterfall-display.png
+twitter:image: sims/spectrogram-waterfall-display/spectrogram-waterfall-display.png
 social:
    cards: false
 status: implemented

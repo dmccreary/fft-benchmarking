@@ -1,9 +1,9 @@
 ---
 title: Correlation vs Test Frequency Sweep
 description: Sweep the test frequency and watch correlation spike exactly at the signal's true frequency and collapse to near zero everywhere else.
-image: /sims/correlation-vs-test-frequency-sweep/correlation-vs-test-frequency-sweep.png
-og:image: /sims/correlation-vs-test-frequency-sweep/correlation-vs-test-frequency-sweep.png
-twitter:image: /sims/correlation-vs-test-frequency-sweep/correlation-vs-test-frequency-sweep.png
+image: sims/correlation-vs-test-frequency-sweep/correlation-vs-test-frequency-sweep.png
+og:image: sims/correlation-vs-test-frequency-sweep/correlation-vs-test-frequency-sweep.png
+twitter:image: sims/correlation-vs-test-frequency-sweep/correlation-vs-test-frequency-sweep.png
 social:
    cards: false
 status: implemented

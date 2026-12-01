@@ -1,9 +1,9 @@
 ---
 title: Register Tracer
 description: Step a five-instruction ARM loop one instruction at a time and watch r0 and the zero flag change.
-image: /sims/register-tracer/register-tracer.png
-og:image: /sims/register-tracer/register-tracer.png
-twitter:image: /sims/register-tracer/register-tracer.png
+image: sims/register-tracer/register-tracer.png
+og:image: sims/register-tracer/register-tracer.png
+twitter:image: sims/register-tracer/register-tracer.png
 social:
    cards: false
 status: implemented

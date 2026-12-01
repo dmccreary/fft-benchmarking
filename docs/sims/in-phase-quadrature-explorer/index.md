@@ -1,9 +1,9 @@
 ---
 title: In-Phase Quadrature Explorer
 description: Change a signal's phase and watch I and Q swing while their combined magnitude refuses to move.
-image: /sims/in-phase-quadrature-explorer/in-phase-quadrature-explorer.png
-og:image: /sims/in-phase-quadrature-explorer/in-phase-quadrature-explorer.png
-twitter:image: /sims/in-phase-quadrature-explorer/in-phase-quadrature-explorer.png
+image: sims/in-phase-quadrature-explorer/in-phase-quadrature-explorer.png
+og:image: sims/in-phase-quadrature-explorer/in-phase-quadrature-explorer.png
+twitter:image: sims/in-phase-quadrature-explorer/in-phase-quadrature-explorer.png
 social:
    cards: false
 status: implemented

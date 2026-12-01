@@ -1,9 +1,9 @@
 ---
 title: "Sophie Wilson, Steve Furber, and the Chip Built on Almost Nothing"
 description: "Two Cambridge engineers could not afford to license a 32-bit processor, so they designed their own from scratch and unknowingly created the low-power chip family inside this course's own board."
-image: /stories/sophie-wilson-steve-furber/cover.png
-og:image: /stories/sophie-wilson-steve-furber/cover.png
-twitter:image: /stories/sophie-wilson-steve-furber/cover.png
+image: stories/sophie-wilson-steve-furber/cover.png
+og:image: stories/sophie-wilson-steve-furber/cover.png
+twitter:image: stories/sophie-wilson-steve-furber/cover.png
 social:
    cards: false
 ---

@@ -1,9 +1,9 @@
 ---
 title: Complex Plane Euler Visualizer
 description: Rotate a complex number and confirm that its real and imaginary parts are exactly cos and sin, with a magnitude that never leaves 1.00.
-image: /sims/complex-plane-euler-visualizer/complex-plane-euler-visualizer.png
-og:image: /sims/complex-plane-euler-visualizer/complex-plane-euler-visualizer.png
-twitter:image: /sims/complex-plane-euler-visualizer/complex-plane-euler-visualizer.png
+image: sims/complex-plane-euler-visualizer/complex-plane-euler-visualizer.png
+og:image: sims/complex-plane-euler-visualizer/complex-plane-euler-visualizer.png
+twitter:image: sims/complex-plane-euler-visualizer/complex-plane-euler-visualizer.png
 social:
    cards: false
 status: implemented

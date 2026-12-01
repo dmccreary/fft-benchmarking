@@ -1,9 +1,9 @@
 ---
 title: DFT Frequency Bin Explorer
 description: Adjust N and the sampling rate to calculate bin width, frequency resolution, and every bin's center frequency, and see the resolution-versus-cost trade directly.
-image: /sims/dft-frequency-bin-explorer/dft-frequency-bin-explorer.png
-og:image: /sims/dft-frequency-bin-explorer/dft-frequency-bin-explorer.png
-twitter:image: /sims/dft-frequency-bin-explorer/dft-frequency-bin-explorer.png
+image: sims/dft-frequency-bin-explorer/dft-frequency-bin-explorer.png
+og:image: sims/dft-frequency-bin-explorer/dft-frequency-bin-explorer.png
+twitter:image: sims/dft-frequency-bin-explorer/dft-frequency-bin-explorer.png
 social:
    cards: false
 status: implemented

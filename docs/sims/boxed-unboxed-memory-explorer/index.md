@@ -1,9 +1,9 @@
 ---
 title: Boxed vs Unboxed Memory Explorer
 description: Step the same a + b through boxed and unboxed memory layouts and count the memory operations each one costs.
-image: /sims/boxed-unboxed-memory-explorer/boxed-unboxed-memory-explorer.png
-og:image: /sims/boxed-unboxed-memory-explorer/boxed-unboxed-memory-explorer.png
-twitter:image: /sims/boxed-unboxed-memory-explorer/boxed-unboxed-memory-explorer.png
+image: sims/boxed-unboxed-memory-explorer/boxed-unboxed-memory-explorer.png
+og:image: sims/boxed-unboxed-memory-explorer/boxed-unboxed-memory-explorer.png
+twitter:image: sims/boxed-unboxed-memory-explorer/boxed-unboxed-memory-explorer.png
 social:
    cards: false
 status: implemented

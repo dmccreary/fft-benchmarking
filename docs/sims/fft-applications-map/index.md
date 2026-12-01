@@ -1,9 +1,9 @@
 ---
 title: FFT Applications Map
 description: Six real-world FFT application domains, each traced back to the chapter of this course that taught the technique it depends on.
-image: /sims/fft-applications-map/fft-applications-map.png
-og:image: /sims/fft-applications-map/fft-applications-map.png
-twitter:image: /sims/fft-applications-map/fft-applications-map.png
+image: sims/fft-applications-map/fft-applications-map.png
+og:image: sims/fft-applications-map/fft-applications-map.png
+twitter:image: sims/fft-applications-map/fft-applications-map.png
 social:
    cards: false
 status: implemented

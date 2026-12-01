@@ -1,9 +1,9 @@
 ---
 title: "The Machine in the Living Room: Konrad Zuse's Lonely Invention"
 description: A Berlin engineer, tired of hand calculations, built the world's first programmable binary floating-point computer alone — and watched bombs destroy it twice.
-image: /stories/konrad-zuse/cover.png
-og:image: /stories/konrad-zuse/cover.png
-twitter:image: /stories/konrad-zuse/cover.png
+image: stories/konrad-zuse/cover.png
+og:image: stories/konrad-zuse/cover.png
+twitter:image: stories/konrad-zuse/cover.png
 social:
    cards: false
 ---

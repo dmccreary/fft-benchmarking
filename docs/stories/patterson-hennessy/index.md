@@ -1,9 +1,9 @@
 ---
 title: "The Case for Simplicity: Patterson, Hennessy, and the Rise of RISC"
 description: "Two university teams, working independently at Berkeley and Stanford, bet that a radically simpler chip could out-benchmark decades of industry complexity — and proved it with real data."
-image: /stories/patterson-hennessy/cover.png
-og:image: /stories/patterson-hennessy/cover.png
-twitter:image: /stories/patterson-hennessy/cover.png
+image: stories/patterson-hennessy/cover.png
+og:image: stories/patterson-hennessy/cover.png
+twitter:image: stories/patterson-hennessy/cover.png
 social:
    cards: false
 ---

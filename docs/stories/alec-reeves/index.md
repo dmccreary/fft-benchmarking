@@ -1,9 +1,9 @@
 ---
 title: Alec Reeves and the Signal That Waited Fifty Years
 description: In 1930s Paris, engineer Alec Reeves invented pulse-code modulation to defeat telephone noise, an idea so far ahead of vacuum-tube technology it waited decades to reshape digital audio forever.
-image: /stories/alec-reeves/cover.png
-og:image: /stories/alec-reeves/cover.png
-twitter:image: /stories/alec-reeves/cover.png
+image: stories/alec-reeves/cover.png
+og:image: stories/alec-reeves/cover.png
+twitter:image: stories/alec-reeves/cover.png
 social:
    cards: false
 ---

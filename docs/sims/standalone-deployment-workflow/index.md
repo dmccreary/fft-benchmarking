@@ -1,9 +1,9 @@
 ---
 title: Standalone Deployment Workflow
 description: The ordered steps from code that only runs under Thonny to code that autoruns on power-up, with the mistake most often made at each step.
-image: /sims/standalone-deployment-workflow/standalone-deployment-workflow.png
-og:image: /sims/standalone-deployment-workflow/standalone-deployment-workflow.png
-twitter:image: /sims/standalone-deployment-workflow/standalone-deployment-workflow.png
+image: sims/standalone-deployment-workflow/standalone-deployment-workflow.png
+og:image: sims/standalone-deployment-workflow/standalone-deployment-workflow.png
+twitter:image: sims/standalone-deployment-workflow/standalone-deployment-workflow.png
 social:
    cards: false
 status: implemented

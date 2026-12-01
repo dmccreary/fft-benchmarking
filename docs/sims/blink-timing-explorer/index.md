@@ -1,9 +1,9 @@
 ---
 title: Blink Timing Explorer
 description: Manipulate the sleep-delay parameter and watch the LED pin's logic-high/logic-low timeline change, connecting the sleep() argument to a predictable blink rate.
-image: /sims/blink-timing-explorer/blink-timing-explorer.png
-og:image: /sims/blink-timing-explorer/blink-timing-explorer.png
-twitter:image: /sims/blink-timing-explorer/blink-timing-explorer.png
+image: sims/blink-timing-explorer/blink-timing-explorer.png
+og:image: sims/blink-timing-explorer/blink-timing-explorer.png
+twitter:image: sims/blink-timing-explorer/blink-timing-explorer.png
 social:
    cards: false
 status: implemented

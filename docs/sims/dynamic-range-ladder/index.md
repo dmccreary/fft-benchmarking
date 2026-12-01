@@ -1,9 +1,9 @@
 ---
 title: Dynamic Range Ladder
 description: One vertical amplitude scale placing clipping, headroom, the working range, and the noise floor relative to each other, plus what one extra bit buys.
-image: /sims/dynamic-range-ladder/dynamic-range-ladder.png
-og:image: /sims/dynamic-range-ladder/dynamic-range-ladder.png
-twitter:image: /sims/dynamic-range-ladder/dynamic-range-ladder.png
+image: sims/dynamic-range-ladder/dynamic-range-ladder.png
+og:image: sims/dynamic-range-ladder/dynamic-range-ladder.png
+twitter:image: sims/dynamic-range-ladder/dynamic-range-ladder.png
 social:
    cards: false
 status: implemented

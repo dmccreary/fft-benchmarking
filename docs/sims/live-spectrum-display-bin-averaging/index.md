@@ -1,9 +1,9 @@
 ---
 title: Live Spectrum Display Bin Averaging
 description: Trade FFT bins for display bars and watch frequency detail disappear into a spectrum that actually fits a 128-pixel OLED.
-image: /sims/live-spectrum-display-bin-averaging/live-spectrum-display-bin-averaging.png
-og:image: /sims/live-spectrum-display-bin-averaging/live-spectrum-display-bin-averaging.png
-twitter:image: /sims/live-spectrum-display-bin-averaging/live-spectrum-display-bin-averaging.png
+image: sims/live-spectrum-display-bin-averaging/live-spectrum-display-bin-averaging.png
+og:image: sims/live-spectrum-display-bin-averaging/live-spectrum-display-bin-averaging.png
+twitter:image: sims/live-spectrum-display-bin-averaging/live-spectrum-display-bin-averaging.png
 social:
    cards: false
 status: implemented

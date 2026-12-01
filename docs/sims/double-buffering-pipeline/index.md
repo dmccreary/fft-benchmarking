@@ -1,9 +1,9 @@
 ---
 title: Double Buffering Pipeline
 description: Two buffers trade roles every cycle so the microphone never has to stop while the FFT runs.
-image: /sims/double-buffering-pipeline/double-buffering-pipeline.png
-og:image: /sims/double-buffering-pipeline/double-buffering-pipeline.png
-twitter:image: /sims/double-buffering-pipeline/double-buffering-pipeline.png
+image: sims/double-buffering-pipeline/double-buffering-pipeline.png
+og:image: sims/double-buffering-pipeline/double-buffering-pipeline.png
+twitter:image: sims/double-buffering-pipeline/double-buffering-pipeline.png
 social:
    cards: false
 status: implemented

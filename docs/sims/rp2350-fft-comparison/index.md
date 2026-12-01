@@ -1,9 +1,9 @@
 ---
 title: "512-Point FFT Time on RP2350 @ 150 MHz: Our Result vs. Published Libraries"
 description: "Interactive Chart.js MicroSim comparing 512-point FFT execution time on RP2350 @ 150 MHz: our result vs. published libraries."
-image: /sims/rp2350-fft-comparison/rp2350-fft-comparison.png
-og:image: /sims/rp2350-fft-comparison/rp2350-fft-comparison.png
-twitter:image: /sims/rp2350-fft-comparison/rp2350-fft-comparison.png
+image: sims/rp2350-fft-comparison/rp2350-fft-comparison.png
+og:image: sims/rp2350-fft-comparison/rp2350-fft-comparison.png
+twitter:image: sims/rp2350-fft-comparison/rp2350-fft-comparison.png
 social:
    cards: false
 quality_score: 0

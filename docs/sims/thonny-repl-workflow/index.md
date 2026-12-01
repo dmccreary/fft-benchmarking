@@ -1,9 +1,9 @@
 ---
 title: Thonny REPL Workflow
 description: An interactive flow diagram of how the Thonny editor pane, the Shell/REPL, and the Pico 2 board relate, and why Run behaves differently from typing at the prompt.
-image: /sims/thonny-repl-workflow/thonny-repl-workflow.png
-og:image: /sims/thonny-repl-workflow/thonny-repl-workflow.png
-twitter:image: /sims/thonny-repl-workflow/thonny-repl-workflow.png
+image: sims/thonny-repl-workflow/thonny-repl-workflow.png
+og:image: sims/thonny-repl-workflow/thonny-repl-workflow.png
+twitter:image: sims/thonny-repl-workflow/thonny-repl-workflow.png
 social:
    cards: false
 status: implemented

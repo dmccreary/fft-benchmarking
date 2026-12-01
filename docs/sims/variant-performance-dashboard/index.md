@@ -1,9 +1,9 @@
 ---
 title: Variant Performance Dashboard
 description: Five implementations of the same kernel, measured four ways — switch metrics and watch the winner change.
-image: /sims/variant-performance-dashboard/variant-performance-dashboard.png
-og:image: /sims/variant-performance-dashboard/variant-performance-dashboard.png
-twitter:image: /sims/variant-performance-dashboard/variant-performance-dashboard.png
+image: sims/variant-performance-dashboard/variant-performance-dashboard.png
+og:image: sims/variant-performance-dashboard/variant-performance-dashboard.png
+twitter:image: sims/variant-performance-dashboard/variant-performance-dashboard.png
 social:
    cards: false
 status: implemented

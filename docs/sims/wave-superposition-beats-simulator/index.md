@@ -1,9 +1,9 @@
 ---
 title: Wave Superposition Beats Simulator
 description: Set the frequency and phase of two sine waves and compare constructive interference, destructive interference, and the beat pattern that appears when frequencies differ.
-image: /sims/wave-superposition-beats-simulator/wave-superposition-beats-simulator.png
-og:image: /sims/wave-superposition-beats-simulator/wave-superposition-beats-simulator.png
-twitter:image: /sims/wave-superposition-beats-simulator/wave-superposition-beats-simulator.png
+image: sims/wave-superposition-beats-simulator/wave-superposition-beats-simulator.png
+og:image: sims/wave-superposition-beats-simulator/wave-superposition-beats-simulator.png
+twitter:image: sims/wave-superposition-beats-simulator/wave-superposition-beats-simulator.png
 social:
    cards: false
 status: implemented

@@ -1,9 +1,9 @@
 ---
 title: DFT Validation Dashboard
 description: Judge a DFT implementation against a numerical tolerance across a swept range of test frequencies, and decide what the failures actually mean.
-image: /sims/dft-validation-dashboard/dft-validation-dashboard.png
-og:image: /sims/dft-validation-dashboard/dft-validation-dashboard.png
-twitter:image: /sims/dft-validation-dashboard/dft-validation-dashboard.png
+image: sims/dft-validation-dashboard/dft-validation-dashboard.png
+og:image: sims/dft-validation-dashboard/dft-validation-dashboard.png
+twitter:image: sims/dft-validation-dashboard/dft-validation-dashboard.png
 social:
    cards: false
 status: implemented

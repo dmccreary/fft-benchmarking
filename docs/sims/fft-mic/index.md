@@ -1,9 +1,9 @@
 ---
 title: FFT Microphone Spectrum Analyzer
 description: Whistle, hum, or talk into your computer's microphone and watch the FFT of your own voice update live, with the peak labeled in hertz and musical notes.
-image: /sims/fft-mic/fft-mic.png
-og:image: /sims/fft-mic/fft-mic.png
-twitter:image: /sims/fft-mic/fft-mic.png
+image: sims/fft-mic/fft-mic.png
+og:image: sims/fft-mic/fft-mic.png
+twitter:image: sims/fft-mic/fft-mic.png
 social:
    cards: false
 status: implemented

@@ -1,9 +1,9 @@
 ---
 title: Unit Circle Radians Explorer
 description: Watch one rotating angle as a point on the unit circle and as the sine and cosine curves its projections trace out, side by side.
-image: /sims/unit-circle-radians-explorer/unit-circle-radians-explorer.png
-og:image: /sims/unit-circle-radians-explorer/unit-circle-radians-explorer.png
-twitter:image: /sims/unit-circle-radians-explorer/unit-circle-radians-explorer.png
+image: sims/unit-circle-radians-explorer/unit-circle-radians-explorer.png
+og:image: sims/unit-circle-radians-explorer/unit-circle-radians-explorer.png
+twitter:image: sims/unit-circle-radians-explorer/unit-circle-radians-explorer.png
 social:
    cards: false
 status: implemented

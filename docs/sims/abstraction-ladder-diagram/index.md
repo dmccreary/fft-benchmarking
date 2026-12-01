@@ -1,9 +1,9 @@
 ---
 title: Abstraction Ladder Diagram
 description: Five ways to write the same FFT, ranked by speed — and what each rung down takes away from you.
-image: /sims/abstraction-ladder-diagram/abstraction-ladder-diagram.png
-og:image: /sims/abstraction-ladder-diagram/abstraction-ladder-diagram.png
-twitter:image: /sims/abstraction-ladder-diagram/abstraction-ladder-diagram.png
+image: sims/abstraction-ladder-diagram/abstraction-ladder-diagram.png
+og:image: sims/abstraction-ladder-diagram/abstraction-ladder-diagram.png
+twitter:image: sims/abstraction-ladder-diagram/abstraction-ladder-diagram.png
 social:
    cards: false
 status: implemented

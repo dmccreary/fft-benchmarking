@@ -1,9 +1,9 @@
 ---
 title: Benchmark Results Chart
 description: The same three implementations under mean-with-error-bars and best-of-N, and what changes when you switch statistic.
-image: /sims/benchmark-results-chart/benchmark-results-chart.png
-og:image: /sims/benchmark-results-chart/benchmark-results-chart.png
-twitter:image: /sims/benchmark-results-chart/benchmark-results-chart.png
+image: sims/benchmark-results-chart/benchmark-results-chart.png
+og:image: sims/benchmark-results-chart/benchmark-results-chart.png
+twitter:image: sims/benchmark-results-chart/benchmark-results-chart.png
 social:
    cards: false
 status: implemented

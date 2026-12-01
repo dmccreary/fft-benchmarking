@@ -1,9 +1,9 @@
 ---
 title: Eight Point DFT By Hand Calculator
 description: Every multiplication and every sum of an 8-point DFT, bin by bin, on an example whose answers come out to whole numbers.
-image: /sims/eight-point-dft-by-hand-calculator/eight-point-dft-by-hand-calculator.png
-og:image: /sims/eight-point-dft-by-hand-calculator/eight-point-dft-by-hand-calculator.png
-twitter:image: /sims/eight-point-dft-by-hand-calculator/eight-point-dft-by-hand-calculator.png
+image: sims/eight-point-dft-by-hand-calculator/eight-point-dft-by-hand-calculator.png
+og:image: sims/eight-point-dft-by-hand-calculator/eight-point-dft-by-hand-calculator.png
+twitter:image: sims/eight-point-dft-by-hand-calculator/eight-point-dft-by-hand-calculator.png
 social:
    cards: false
 status: implemented

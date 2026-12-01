@@ -1,9 +1,9 @@
 ---
 title: Branch Misprediction Visualizer
 description: Step two pipelines through the same ten branches and watch only the unpredictable one throw away cycles.
-image: /sims/branch-misprediction-visualizer/branch-misprediction-visualizer.png
-og:image: /sims/branch-misprediction-visualizer/branch-misprediction-visualizer.png
-twitter:image: /sims/branch-misprediction-visualizer/branch-misprediction-visualizer.png
+image: sims/branch-misprediction-visualizer/branch-misprediction-visualizer.png
+og:image: sims/branch-misprediction-visualizer/branch-misprediction-visualizer.png
+twitter:image: sims/branch-misprediction-visualizer/branch-misprediction-visualizer.png
 social:
    cards: false
 status: implemented

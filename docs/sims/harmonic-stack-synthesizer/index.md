@@ -1,9 +1,9 @@
 ---
 title: Harmonic Stack Synthesizer
 description: Mix overtones above a fixed 440 Hz fundamental and watch the waveform's shape change while its repetition rate stays put, separating timbre from pitch.
-image: /sims/harmonic-stack-synthesizer/harmonic-stack-synthesizer.png
-og:image: /sims/harmonic-stack-synthesizer/harmonic-stack-synthesizer.png
-twitter:image: /sims/harmonic-stack-synthesizer/harmonic-stack-synthesizer.png
+image: sims/harmonic-stack-synthesizer/harmonic-stack-synthesizer.png
+og:image: sims/harmonic-stack-synthesizer/harmonic-stack-synthesizer.png
+twitter:image: sims/harmonic-stack-synthesizer/harmonic-stack-synthesizer.png
 social:
    cards: false
 status: implemented

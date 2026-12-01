@@ -1,9 +1,9 @@
 ---
 title: Cycle Budget Calculator
 description: Calculate the CPU-cycle budget available for a real-time task from clock speed and deadline, and watch the budget shrink or grow as those parameters change.
-image: /sims/cycle-budget-calculator/cycle-budget-calculator.png
-og:image: /sims/cycle-budget-calculator/cycle-budget-calculator.png
-twitter:image: /sims/cycle-budget-calculator/cycle-budget-calculator.png
+image: sims/cycle-budget-calculator/cycle-budget-calculator.png
+og:image: sims/cycle-budget-calculator/cycle-budget-calculator.png
+twitter:image: sims/cycle-budget-calculator/cycle-budget-calculator.png
 social:
    cards: false
 status: implemented

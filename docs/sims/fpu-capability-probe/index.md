@@ -1,9 +1,9 @@
 ---
 title: FPU Capability Probe
 description: Run the same MVFR0 bit-field check against three simulated chips and watch one function give three correct answers.
-image: /sims/fpu-capability-probe/fpu-capability-probe.png
-og:image: /sims/fpu-capability-probe/fpu-capability-probe.png
-twitter:image: /sims/fpu-capability-probe/fpu-capability-probe.png
+image: sims/fpu-capability-probe/fpu-capability-probe.png
+og:image: sims/fpu-capability-probe/fpu-capability-probe.png
+twitter:image: sims/fpu-capability-probe/fpu-capability-probe.png
 social:
    cards: false
 status: implemented

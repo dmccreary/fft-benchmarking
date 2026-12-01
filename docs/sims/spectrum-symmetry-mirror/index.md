@@ -1,9 +1,9 @@
 ---
 title: Spectrum Symmetry Mirror
 description: Click any DFT bin to see its conjugate partner, and why a real-valued input makes half the spectrum redundant.
-image: /sims/spectrum-symmetry-mirror/spectrum-symmetry-mirror.png
-og:image: /sims/spectrum-symmetry-mirror/spectrum-symmetry-mirror.png
-twitter:image: /sims/spectrum-symmetry-mirror/spectrum-symmetry-mirror.png
+image: sims/spectrum-symmetry-mirror/spectrum-symmetry-mirror.png
+og:image: sims/spectrum-symmetry-mirror/spectrum-symmetry-mirror.png
+twitter:image: sims/spectrum-symmetry-mirror/spectrum-symmetry-mirror.png
 social:
    cards: false
 status: implemented

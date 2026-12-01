@@ -1,9 +1,9 @@
 ---
 title: "One Job, Done Fast: Gene Frantz and the Birth of the DSP Chip"
 description: In 1976 a Texas Instruments team hit a wall no general-purpose chip could clear. Gene Frantz helped build one built around a single fast operation, and started the DSP era.
-image: /stories/gene-frantz/cover.png
-og:image: /stories/gene-frantz/cover.png
-twitter:image: /stories/gene-frantz/cover.png
+image: stories/gene-frantz/cover.png
+og:image: stories/gene-frantz/cover.png
+twitter:image: stories/gene-frantz/cover.png
 social:
    cards: false
 ---

@@ -1,9 +1,9 @@
 ---
 title: FFT Stage Architecture
 description: See which parts of a full FFT stay in Python and which single part is hand-written assembly, and why execution frequency decides the split.
-image: /sims/fft-stage-architecture/fft-stage-architecture.png
-og:image: /sims/fft-stage-architecture/fft-stage-architecture.png
-twitter:image: /sims/fft-stage-architecture/fft-stage-architecture.png
+image: sims/fft-stage-architecture/fft-stage-architecture.png
+og:image: sims/fft-stage-architecture/fft-stage-architecture.png
+twitter:image: sims/fft-stage-architecture/fft-stage-architecture.png
 social:
    cards: false
 status: implemented

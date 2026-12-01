@@ -1,9 +1,9 @@
 ---
 title: Optimization Attribution Waterfall
 description: A waterfall chart of four individually measured optimizations, showing how much of the total speedup each one actually contributed.
-image: /sims/optimization-attribution-waterfall/optimization-attribution-waterfall.png
-og:image: /sims/optimization-attribution-waterfall/optimization-attribution-waterfall.png
-twitter:image: /sims/optimization-attribution-waterfall/optimization-attribution-waterfall.png
+image: sims/optimization-attribution-waterfall/optimization-attribution-waterfall.png
+og:image: sims/optimization-attribution-waterfall/optimization-attribution-waterfall.png
+twitter:image: sims/optimization-attribution-waterfall/optimization-attribution-waterfall.png
 social:
    cards: false
 status: implemented

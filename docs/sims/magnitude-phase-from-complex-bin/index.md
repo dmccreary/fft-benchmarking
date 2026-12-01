@@ -1,9 +1,9 @@
 ---
 title: Magnitude Phase From Complex Bin
 description: Adjust a bin's real and imaginary parts and calculate its magnitude and phase, with the complex-plane picture and both formulas side by side.
-image: /sims/magnitude-phase-from-complex-bin/magnitude-phase-from-complex-bin.png
-og:image: /sims/magnitude-phase-from-complex-bin/magnitude-phase-from-complex-bin.png
-twitter:image: /sims/magnitude-phase-from-complex-bin/magnitude-phase-from-complex-bin.png
+image: sims/magnitude-phase-from-complex-bin/magnitude-phase-from-complex-bin.png
+og:image: sims/magnitude-phase-from-complex-bin/magnitude-phase-from-complex-bin.png
+twitter:image: sims/magnitude-phase-from-complex-bin/magnitude-phase-from-complex-bin.png
 social:
    cards: false
 status: implemented

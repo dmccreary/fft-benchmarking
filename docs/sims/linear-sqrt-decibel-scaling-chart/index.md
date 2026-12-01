@@ -1,9 +1,9 @@
 ---
 title: Linear Sqrt Decibel Scaling Chart
 description: The same spectrum under power, magnitude, and decibel scaling — and a judgment about which reveals quiet content next to a dominant peak.
-image: /sims/linear-sqrt-decibel-scaling-chart/linear-sqrt-decibel-scaling-chart.png
-og:image: /sims/linear-sqrt-decibel-scaling-chart/linear-sqrt-decibel-scaling-chart.png
-twitter:image: /sims/linear-sqrt-decibel-scaling-chart/linear-sqrt-decibel-scaling-chart.png
+image: sims/linear-sqrt-decibel-scaling-chart/linear-sqrt-decibel-scaling-chart.png
+og:image: sims/linear-sqrt-decibel-scaling-chart/linear-sqrt-decibel-scaling-chart.png
+twitter:image: sims/linear-sqrt-decibel-scaling-chart/linear-sqrt-decibel-scaling-chart.png
 social:
    cards: false
 status: implemented

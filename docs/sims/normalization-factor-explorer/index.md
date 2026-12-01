@@ -1,9 +1,9 @@
 ---
 title: Normalization Factor Explorer
 description: Switch FFT scaling conventions and watch the same spectrum's displayed magnitudes change by orders of magnitude while the signal does not.
-image: /sims/normalization-factor-explorer/normalization-factor-explorer.png
-og:image: /sims/normalization-factor-explorer/normalization-factor-explorer.png
-twitter:image: /sims/normalization-factor-explorer/normalization-factor-explorer.png
+image: sims/normalization-factor-explorer/normalization-factor-explorer.png
+og:image: sims/normalization-factor-explorer/normalization-factor-explorer.png
+twitter:image: sims/normalization-factor-explorer/normalization-factor-explorer.png
 social:
    cards: false
 status: implemented

@@ -1,9 +1,9 @@
 ---
 title: "Wired by Hand: Betty Holberton and the ENIAC Six"
 description: Six women recruited as wartime "computers" taught themselves to program the first general-purpose electronic computer from wiring diagrams alone — then were written out of the story for decades.
-image: /stories/betty-holberton/cover.png
-og:image: /stories/betty-holberton/cover.png
-twitter:image: /stories/betty-holberton/cover.png
+image: stories/betty-holberton/cover.png
+og:image: stories/betty-holberton/cover.png
+twitter:image: stories/betty-holberton/cover.png
 social:
    cards: false
 ---

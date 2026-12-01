@@ -1,9 +1,9 @@
 ---
 title: "1201 Alarm: Margaret Hamilton and the Software That Landed on the Moon"
 description: Minutes before Apollo 11 touched down, an unexpected computer alarm nearly ended the mission. Margaret Hamilton's real-time error-recovery software was the reason it did not.
-image: /stories/margaret-hamilton/cover.png
-og:image: /stories/margaret-hamilton/cover.png
-twitter:image: /stories/margaret-hamilton/cover.png
+image: stories/margaret-hamilton/cover.png
+og:image: stories/margaret-hamilton/cover.png
+twitter:image: stories/margaret-hamilton/cover.png
 social:
    cards: false
 ---

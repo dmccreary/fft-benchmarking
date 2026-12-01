@@ -1,9 +1,9 @@
 ---
 title: "Cooling the Fire: Seymour Cray's Obsession with Honest Speed"
 description: Seymour Cray built the world's fastest computers by refusing to trust any performance claim he had not personally measured and reproduced on real hardware.
-image: /stories/seymour-cray/cover.png
-og:image: /stories/seymour-cray/cover.png
-twitter:image: /stories/seymour-cray/cover.png
+image: stories/seymour-cray/cover.png
+og:image: stories/seymour-cray/cover.png
+twitter:image: stories/seymour-cray/cover.png
 social:
    cards: false
 ---

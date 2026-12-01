@@ -1,9 +1,9 @@
 ---
 title: DFT Scaling Behavior Chart
 description: Compare the DFT's quadratic growth against a linear algorithm across the sample sizes this course actually uses.
-image: /sims/dft-scaling-behavior-chart/dft-scaling-behavior-chart.png
-og:image: /sims/dft-scaling-behavior-chart/dft-scaling-behavior-chart.png
-twitter:image: /sims/dft-scaling-behavior-chart/dft-scaling-behavior-chart.png
+image: sims/dft-scaling-behavior-chart/dft-scaling-behavior-chart.png
+og:image: sims/dft-scaling-behavior-chart/dft-scaling-behavior-chart.png
+twitter:image: sims/dft-scaling-behavior-chart/dft-scaling-behavior-chart.png
 social:
    cards: false
 status: implemented

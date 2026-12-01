@@ -1,9 +1,9 @@
 ---
 title: "Self-Taught at NASA: Annie Easley's Path to Programming"
 description: When electronic computers threatened to replace NASA's human computers, Annie Easley taught herself FORTRAN and became a lead programmer on the Centaur rocket program.
-image: /stories/annie-easley/cover.png
-og:image: /stories/annie-easley/cover.png
-twitter:image: /stories/annie-easley/cover.png
+image: stories/annie-easley/cover.png
+og:image: stories/annie-easley/cover.png
+twitter:image: stories/annie-easley/cover.png
 social:
    cards: false
 ---

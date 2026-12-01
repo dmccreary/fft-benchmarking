@@ -101,9 +101,9 @@ Design constraints this imposes, all satisfied by the assembly design in §3:
 
 **Algorithm:** iterative radix-2 decimation-in-time (DIT) Cooley-Tukey, in-place,
 single-precision float, N = 512 (2⁹ → 9 stages). This matches the concepts already committed to
-in [`docs/chapters/12-building-the-fft/index.md`](../chapters/12-building-the-fft/index.md) (Radix-2,
+in [`docs/chapters/12-building-the-fft/index.md`](../../chapters/12-building-the-fft/index.md) (Radix-2,
 Decimation In Time, Bit Reversal Permutation, Twiddle Factors, In-Place Computation) and the
-512-sample buffer size used by the [Cornell Labs reference](../cornell-labs/pico-example.md).
+512-sample buffer size used by the [Cornell Labs reference](../../appendices/cornell-labs/pico-example.md).
 
 **Work split — assembly does the hot loop, Python does the sequencing.**
 `@micropython.asm_thumb` accepts at most 4 arguments (r0–r3) and register pressure in a
@@ -277,7 +277,7 @@ maintainer-facing artifact, not student-facing curriculum.
 ## 10. References
 
 - [ARM Cortex-M33 Devices Generic User Guide, r1p0](../../arm-programming-guide/arm-cortex-m33-r1p0-generic-user-guide.pdf) — matched to the confirmed CPU revision
-- [Cornell Labs: FFT/iFFT on the Pico 2](../cornell-labs/pico-example.md) — prior-art 512-sample real-time audio pipeline on the same chip
-- [`docs/chapters/12-building-the-fft/index.md`](../chapters/12-building-the-fft/index.md) — course concepts implemented here
+- [Cornell Labs: FFT/iFFT on the Pico 2](../../appendices/cornell-labs/pico-example.md) — prior-art 512-sample real-time audio pipeline on the same chip
+- [`docs/chapters/12-building-the-fft/index.md`](../../chapters/12-building-the-fft/index.md) — course concepts implemented here
 - [`src/kits/fft-lab-kit/probes/02-get-info.py`](../../src/kits/fft-lab-kit/probes/02-get-info.py) — established the `machine.mem32` register-read technique reused for DWT
 - [`src/kits/fft-lab-kit/probes/04-asm-thumb-probe.py`](../../src/kits/fft-lab-kit/probes/04-asm-thumb-probe.py) — the probe that settled the architecture

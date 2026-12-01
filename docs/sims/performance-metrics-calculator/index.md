@@ -1,9 +1,9 @@
 ---
 title: Performance Metrics Calculator
 description: Convert a raw cycle count into execution time, throughput, and a speedup factor, and watch the 146× figure emerge from real numbers.
-image: /sims/performance-metrics-calculator/performance-metrics-calculator.png
-og:image: /sims/performance-metrics-calculator/performance-metrics-calculator.png
-twitter:image: /sims/performance-metrics-calculator/performance-metrics-calculator.png
+image: sims/performance-metrics-calculator/performance-metrics-calculator.png
+og:image: sims/performance-metrics-calculator/performance-metrics-calculator.png
+twitter:image: sims/performance-metrics-calculator/performance-metrics-calculator.png
 social:
    cards: false
 status: implemented

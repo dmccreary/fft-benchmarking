@@ -1,9 +1,9 @@
 ---
 title: "Amazing Grace: From Naval Officer to the First Compiler"
 description: Grace Hopper talked the Navy into taking her, documented a room-sized calculator, and built the first compiler — the abstraction layer this course asks students to climb back down.
-image: /stories/grace-hopper/cover.png
-og:image: /stories/grace-hopper/cover.png
-twitter:image: /stories/grace-hopper/cover.png
+image: stories/grace-hopper/cover.png
+og:image: stories/grace-hopper/cover.png
+twitter:image: stories/grace-hopper/cover.png
 social:
    cards: false
 ---

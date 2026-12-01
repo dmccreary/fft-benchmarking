@@ -1,9 +1,9 @@
 ---
 title: Divide and Conquer Recursion Tree
 description: Watch an 8-sample DFT split by even and odd index down to single samples, and see why it takes exactly three levels.
-image: /sims/divide-and-conquer-recursion-tree/divide-and-conquer-recursion-tree.png
-og:image: /sims/divide-and-conquer-recursion-tree/divide-and-conquer-recursion-tree.png
-twitter:image: /sims/divide-and-conquer-recursion-tree/divide-and-conquer-recursion-tree.png
+image: sims/divide-and-conquer-recursion-tree/divide-and-conquer-recursion-tree.png
+og:image: sims/divide-and-conquer-recursion-tree/divide-and-conquer-recursion-tree.png
+twitter:image: sims/divide-and-conquer-recursion-tree/divide-and-conquer-recursion-tree.png
 social:
    cards: false
 status: implemented

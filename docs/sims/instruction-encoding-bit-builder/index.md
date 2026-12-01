@@ -1,9 +1,9 @@
 ---
 title: Instruction Encoding Bit Builder
 description: Build the 32-bit Thumb-2 word for VFMA.F32 from three register choices, edit any bit by hand, and disassemble it back to check your work.
-image: /sims/instruction-encoding-bit-builder/instruction-encoding-bit-builder.png
-og:image: /sims/instruction-encoding-bit-builder/instruction-encoding-bit-builder.png
-twitter:image: /sims/instruction-encoding-bit-builder/instruction-encoding-bit-builder.png
+image: sims/instruction-encoding-bit-builder/instruction-encoding-bit-builder.png
+og:image: sims/instruction-encoding-bit-builder/instruction-encoding-bit-builder.png
+twitter:image: sims/instruction-encoding-bit-builder/instruction-encoding-bit-builder.png
 social:
    cards: false
 status: implemented

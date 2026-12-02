@@ -3,6 +3,7 @@
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 [![MkDocs](https://img.shields.io/badge/docs-mkdocs-blue.svg)](https://www.mkdocs.org/)
 [![Material for MkDocs](https://img.shields.io/badge/material-docs-blue.svg)](https://squidfunk.github.io/mkdocs-material/)
+[![Zensical](https://img.shields.io/badge/Also%20builds%20with-Zensical-1a1a2e)](https://zensical.org)
 [![GitHub Pages](https://img.shields.io/badge/deployed-GitHub%20Pages-success.svg)](https://dmccreary.github.io/fft-benchmarking/)
 
 **🌐 Visit the Course Website:** [https://dmccreary.github.io/fft-benchmarking/](https://dmccreary.github.io/fft-benchmarking/)
@@ -50,16 +51,19 @@ The course covers:
    conda create -n mkdocs python=3
    conda activate mkdocs
    pip install mkdocs "mkdocs-material[imaging]"
+   pip install zensical  # the new, Rust-based successor to MkDocs
 
    # OR using venv
    python -m venv venv
    source venv/bin/activate  # On Windows: venv\Scripts\activate
    pip install mkdocs "mkdocs-material[imaging]"
+   pip install zensical  # the new, Rust-based successor to MkDocs
    ```
 
 3. **Run local development server:**
    ```sh
    mkdocs serve
+   zensical serve
    ```
 
    View the site at [http://localhost:8000](http://localhost:8000)
@@ -67,15 +71,14 @@ The course covers:
 4. **Build the site:**
    ```sh
    mkdocs build
+   zensical build -s
    ```
 
 ### Deploying to GitHub Pages
 
-```sh
-mkdocs gh-deploy
-```
-
-Note: This only deploys the site. Remember to commit and push your source changes separately.
+Every push to `main` builds and deploys automatically via
+[`.github/workflows/docs.yml`](.github/workflows/docs.yml) (GitHub Actions →
+GitHub Pages). There is no manual deploy step.
 
 ## Contributing
 
@@ -97,6 +100,7 @@ This course and website would not be possible without the contributions of the o
 ### Open Source Projects
 - **[MkDocs](https://www.mkdocs.org/)** - Fast, simple static site generator for building project documentation
 - **[Material for MkDocs](https://squidfunk.github.io/mkdocs-material/)** - Beautiful and feature-rich theme that powers this site
+- **[Zensical](https://zensical.org)** - the Rust-based successor to MkDocs, built by the Material for MkDocs team, which this project also builds with
 - **[GitHub Pages](https://pages.github.com/)** - Free hosting for open-source educational content
 
 ### FFT Libraries and Implementations

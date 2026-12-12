@@ -93,6 +93,38 @@
 - [ ] Audience: `README.md` says a 10-week college course for juniors and seniors, while promotion targets high school seniors plus college signal-processing students. Align the README, course description and FAQ.
 - [x] (Done 2026-10-17: changed to "over 30,000x" everywhere.) `docs/index.md` claims both "35,000x" overall and "165x faster" than pure Python. Double-check both against the table (21,000 / 0.622 = about 33,800x).
 
+## Textbook corrections (found 2026-12-11)
+
+- [x] (Done 2026-12-11: committed and deployed.) **The DSP-instruction correction.** The course
+  said a Q15 FFT "would need a C toolchain" because MicroPython's assembler exposes no DSP
+  instructions. That was wrong: the assembler refuses the mnemonics, but hand-encoded with
+  `data()`, `smuad`, `smlad` and `qadd16` gave correct results on the Pico 2, saturation
+  included (`src/kits/fft-lab-kit/probes/06-dsp-hand-encode-probe.py`, 8/8 on hardware).
+  Chapter 25, Lab 35, the FAQ, glossary, course description, variants README and two
+  instructor plans now say so.
+- [ ] **Chapter 25's VFMA example is wrong in two ways.** `index.md:168`, `:172` and `:196` and
+  quiz question 5 use `data(4, 0xEE621A00)`.
+    - The word is made up. `VFMA.F32 s2, s0, s1` really encodes as `0xEEA0 0x1A20`;
+      the bit-builder sim (`docs/sims/instruction-encoding-bit-builder/`) already uses that.
+    - `data(4, word)` stores the word little-endian, which puts the *second* halfword first.
+      A 32-bit Thumb-2 instruction has to go in first halfword first: `data(2, 0xEEA0, 0x1A20)`,
+      as Lab 33 does. The sim's text also says `data(4, ...)`.
+    - Check on hardware before publishing: compare `data(4, 0xEEA01A20)` with
+      `data(2, 0xEEA0, 0x1A20)` on known inputs.
+- [ ] **Lab 28 doesn't probe DSP instructions**, though the course used to cite it as proof that
+  they're missing. Its probe only covers FPU instructions and `data()`. Either add a DSP group
+  (a short version of probes 05 and 06) or leave it alone now that nothing cites it.
+- [ ] **`src/fft-benchmark/device/fft_asm.py` header says "512-point"**, but the class handles
+  any power of two (the wake-word labs run it at N=256). Reword the header.
+- [ ] **Lab 24's analyzer rescales its bars every frame** (`biggest` is that frame's maximum),
+  so a silent room fills the screen with noise and loud sounds don't look louder. The bars are
+  also linear in frequency, so most voice and music lands in the leftmost few. Consider a fixed
+  dB scale and log-spaced bands, as the real-time demo in `src/fast-fft-oled-demo/` does.
+- [ ] **`mkdocs build` aborts on this machine**: the `mkdocs` conda env lacks the `graph` plugin
+  (`mkdocs-network-graph-plugin`). Install it, or make the plugin optional. Until then, the
+  2026-12-11 deploys used a copy of `mkdocs.yml` without the `graph` line, built from a clean
+  checkout of the commit so uncommitted edits stayed off the live site.
+
 ## Promotion
 
 - [ ] Add a `docs/kits/` kit page (parts, photo, wiring, what you will build) so promos have a dedicated link.

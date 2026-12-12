@@ -1,6 +1,11 @@
 ---
 title: "Fast FFT OLED Demo: A Real-Time Spectrum Analyzer"
 description: A Raspberry Pi Pico 2 listens through an INMP441 microphone and shows the sound four ways on a 128x64 OLED (bars, waterfall, note tuner and oscilloscope) 50 times a second, with every per-sample step in ARM assembly.
+image: fast-fft-oled-demo/img/social-preview.png
+og:image: fast-fft-oled-demo/img/social-preview.png
+twitter:image: fast-fft-oled-demo/img/social-preview.png
+social:
+   cards: false
 ---
 
 # Fast FFT OLED Demo: A Real-Time Spectrum Analyzer

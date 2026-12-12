@@ -8,6 +8,7 @@
 #   src/fft-benchmark/device/dwt_timer.py  imported by fft_asm  -> :lib/dwt_timer.py
 #   src/kits/fft-lab-kit/lib/ssd1306.py    the OLED driver      -> :lib/ssd1306.py
 #   src/fast-fft-oled-demo/main.py         the demo             -> :main.py
+#   src/fast-fft-oled-demo/button-test.py  checks the buttons   -> :button-test.py
 #
 # As main.py, the demo starts every time the Pico powers up. Nothing else on
 # the board is deleted. If the board already has a different main.py, it is
@@ -37,6 +38,7 @@ FILES=(
     "$REPO_ROOT/src/fft-benchmark/device/dwt_timer.py:lib/dwt_timer.py"
     "$REPO_ROOT/src/kits/fft-lab-kit/lib/ssd1306.py:lib/ssd1306.py"
     "$SCRIPT_DIR/main.py:main.py"
+    "$SCRIPT_DIR/button-test.py:button-test.py"
 )
 
 if ! command -v mpremote >/dev/null 2>&1; then
@@ -148,5 +150,7 @@ echo
 echo "Done. Keep quiet for the first second while the screen says"
 echo "\"listening to the room\". MODE (GP14) changes screens; SELECT (GP15)"
 echo "freezes the picture, and holding it re-measures the room."
+echo "To check the buttons' wiring, run button-test.py from Thonny, or:"
+echo "  mpremote connect $PORT run $SCRIPT_DIR/button-test.py"
 echo "To watch the timing report: mpremote connect $PORT repl   (Ctrl-] to exit,"
 echo "Ctrl-C stops the demo; press reset or unplug and replug to start it again.)"

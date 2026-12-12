@@ -70,9 +70,10 @@ folders of this repository. A fresh Pico 2 needs nothing else but MicroPython:
 | `src/fft-benchmark/device/fft_asm.py` | `/lib/fft_asm.py` | the assembly FFT |
 | `src/fft-benchmark/device/dwt_timer.py` | `/lib/dwt_timer.py` | the cycle timer, which `fft_asm` imports |
 | `src/kits/fft-lab-kit/lib/ssd1306.py` | `/lib/ssd1306.py` | the OLED driver |
+| `src/fast-fft-oled-demo/button-test.py` | `/button-test.py` | a wiring check for the two buttons |
 
 The script finds the Pico's port (or use `PORT=/dev/cu.usbmodem... ./upload-code.sh`),
-checks that the board is an RP2350, uploads those four files, assembles the FFT on the board
+checks that the board is an RP2350, uploads those five files, assembles the FFT on the board
 to confirm the firmware works, and starts the demo. It deletes nothing. A different
 `main.py` already on the board is renamed to `main-before-fft-demo.py` first.
 
@@ -91,6 +92,29 @@ mpremote reset
 
 To try it without installing, run `mpremote run src/fast-fft-oled-demo/main.py`. To stop
 it starting at power-up, run `mpremote rm :main.py`.
+
+## Checking the buttons
+
+`button-test.py` checks that MODE and SELECT are wired the way the demo reads them: each
+button between its GPIO pin and GND, with the Pico's internal pull-up.
+
+```sh
+mpremote run src/fast-fft-oled-demo/button-test.py
+```
+
+(or run `button-test.py` from Thonny: `upload-code.sh` puts it on the board.) Each button's
+box on the OLED fills while you hold it and counts presses, and the serial console logs every
+press and release. When both buttons have been pressed and released it says `PASS`. It also
+catches the usual wiring mistakes:
+
+- **A button that reads pressed with nothing touching it.** A 4-leg button turned 90° on the
+  breadboard connects the pin straight to GND. Use two legs on opposite corners.
+- **A press on the wrong pin.** It watches the other free GPIO pins too, so a wire one hole
+  off shows up as "press on GP13?!".
+- **A button that never responds.** After 20 seconds it prints a checklist: the GPIO's
+  physical pin number, and the other leg to GND, not 3V3.
+
+Ctrl-C stops it. Press reset afterwards to start the demo again.
 
 ## Running the demo
 

@@ -309,8 +309,8 @@ src/fast-fft-oled-demo/upload-code.sh
 
 !!! note "One command uploads the demo *and* its supporting libraries"
     The demo's code lives in three different folders of the repository, and a fresh Pico 2
-    has none of it. `upload-code.sh` gathers everything the demo imports and copies all four
-    files in one go:
+    has none of it. `upload-code.sh` gathers everything the demo imports, plus the button
+    test, and copies all five files in one go:
 
     | From the repository | To the Pico | What it is |
     |---|---|---|
@@ -318,6 +318,7 @@ src/fast-fft-oled-demo/upload-code.sh
     | `src/fft-benchmark/device/fft_asm.py` | `/lib/fft_asm.py` | the assembly FFT |
     | `src/fft-benchmark/device/dwt_timer.py` | `/lib/dwt_timer.py` | the cycle timer, which `fft_asm` imports |
     | `src/kits/fft-lab-kit/lib/ssd1306.py` | `/lib/ssd1306.py` | the OLED driver |
+    | `src/fast-fft-oled-demo/button-test.py` | `/button-test.py` | a wiring check for the two buttons |
 
 [`upload-code.sh`](https://github.com/dmccreary/fft-benchmarking/blob/main/src/fast-fft-oled-demo/upload-code.sh)
 also finds the Pico's port and checks that the board is a Pico 2. After uploading, it imports
@@ -350,6 +351,21 @@ mpremote reset
 
 To try it once without installing it, use `mpremote run src/fast-fft-oled-demo/main.py`. To stop
 it starting at power-up, use `mpremote rm :main.py`.
+
+**Check the buttons:** before the first run, make sure MODE and SELECT are wired the way the
+demo reads them.
+
+```bash
+mpremote run src/fast-fft-oled-demo/button-test.py
+```
+
+You can also run `button-test.py` from Thonny, since the upload script puts it on the board.
+Each box fills while you hold its button and counts presses, and the screen says `PASS` once
+both work. It also catches the usual breadboard mistakes: a 4-leg button turned 90° (it reads
+pressed with nothing touching it), a wire one hole off (a press shows up on some other pin),
+or a leg wired to 3V3 instead of GND.
+
+![The button test screen: two boxes labeled MODE GP14 and SELECT GP15, each with a press count of zero, and the prompt "press each one".](img/button-test.png){ width="400" }
 
 **Use it:**
 

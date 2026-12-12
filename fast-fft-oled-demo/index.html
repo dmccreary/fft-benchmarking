@@ -1,0 +1,3081 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A Raspberry Pi Pico 2 listens through an INMP441 microphone and shows the sound four ways on a 128x64 OLED (bars, waterfall, note tuner and oscilloscope) 50 times a second, with every per-sample step in ARM assembly.">
+      
+      
+        <meta name="author" content="Dan McCreary">
+      
+      
+        <link rel="canonical" href="https://dmccreary.github.io/fft-benchmarking/fast-fft-oled-demo/">
+      
+      
+        <link rel="prev" href="../labs/35-capstone/">
+      
+      
+        <link rel="next" href="../sims/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../img/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Fast FFT OLED Demo: A Real-Time Spectrum Analyzer - Real-Time DSP on a $5 Microcontroller</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../css/extra.css">
+    
+      <link rel="stylesheet" href="../css/mascot.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Fast FFT OLED Demo: A Real-Time Spectrum Analyzer - Real-Time DSP on a $5 Microcontroller" />
+<meta property="og:description" content="A Raspberry Pi Pico 2 listens through an INMP441 microphone and shows the sound four ways on a 128x64 OLED (bars, waterfall, note tuner and oscilloscope) 50 times a second, with every per-sample step in ARM assembly." />
+<meta property="og:image" content="https://dmccreary.github.io/fft-benchmarking/assets/images/social/fast-fft-oled-demo/index.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://dmccreary.github.io/fft-benchmarking/fast-fft-oled-demo/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Fast FFT OLED Demo: A Real-Time Spectrum Analyzer - Real-Time DSP on a $5 Microcontroller" />
+<meta property="twitter:description" content="A Raspberry Pi Pico 2 listens through an INMP441 microphone and shows the sound four ways on a 128x64 OLED (bars, waterfall, note tuner and oscilloscope) 50 times a second, with every per-sample step in ARM assembly." />
+<meta property="twitter:image" content="https://dmccreary.github.io/fft-benchmarking/assets/images/social/fast-fft-oled-demo/index.png" />
+</head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#fast-fft-oled-demo-a-real-time-spectrum-analyzer" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Real-Time DSP on a $5 Microcontroller" class="md-header__button md-logo" aria-label="Real-Time DSP on a $5 Microcontroller" data-md-component="logo">
+      
+  <img src="../img/mascot/welcome.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Real-Time DSP on a $5 Microcontroller
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Fast FFT OLED Demo: A Real-Time Spectrum Analyzer
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/dmccreary/fft-benchmarking" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub Repo
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Real-Time DSP on a $5 Microcontroller" class="md-nav__button md-logo" aria-label="Real-Time DSP on a $5 Microcontroller" data-md-component="logo">
+      
+  <img src="../img/mascot/welcome.png" alt="logo">
+
+    </a>
+    Real-Time DSP on a $5 Microcontroller
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/dmccreary/fft-benchmarking" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub Repo
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../course-description/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Course Description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../chapters/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapters
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../labs/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hands-On Labs
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fast FFT OLED Demo
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fast FFT OLED Demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#four-screens-two-buttons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Four Screens, Two Buttons
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#screen-1-bars" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Screen 1: Bars
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Screen 1: Bars">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sounds-on-the-bars-screen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sounds on the Bars Screen
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#screen-2-waterfall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Screen 2: Waterfall
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#screen-3-note" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Screen 3: Note
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#screen-4-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Screen 4: Scope
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-fast-is-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How Fast Is It?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-it-gets-so-fast" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How It Gets So Fast
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-scale-that-adapts-to-the-room" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A Scale That Adapts to the Room
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-it-yourself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run It Yourself
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Run It Yourself">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#running-a-live-demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running a Live Demo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#try-this" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Try This
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../sims/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MicroSims
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../stories/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stories
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../appendices/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendices
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../learning-graph/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning Graph
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../instructors-guide/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instructor's Guide
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contact/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contact
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#four-screens-two-buttons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Four Screens, Two Buttons
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#screen-1-bars" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Screen 1: Bars
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Screen 1: Bars">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sounds-on-the-bars-screen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sounds on the Bars Screen
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#screen-2-waterfall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Screen 2: Waterfall
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#screen-3-note" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Screen 3: Note
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#screen-4-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Screen 4: Scope
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-fast-is-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How Fast Is It?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-it-gets-so-fast" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How It Gets So Fast
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-scale-that-adapts-to-the-room" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A Scale That Adapts to the Room
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-it-yourself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run It Yourself
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Run It Yourself">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#running-a-live-demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running a Live Demo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#try-this" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Try This
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/dmccreary/fft-benchmarking/blob/main/docs/fast-fft-oled-demo/index.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="fast-fft-oled-demo-a-real-time-spectrum-analyzer">Fast FFT OLED Demo: A Real-Time Spectrum Analyzer</h1>
+<div class="admonition mascot-welcome">
+<p class="admonition-title">Time to transform, live!</p>
+<p><img alt="Echo waving welcome" class="mascot-admonition-img" src="../img/mascot/welcome.png" />
+Everything in this course has been building to this: a $5 chip that listens to the
+room and shows you every frequency in it, 50 times a second. Let's tune in.</p>
+</div>
+<p><img alt="A test tone sweeping from 300 Hz to 5 kHz on the OLED. A single tall bar glides from left to right while the readout counts up the frequency and the FFT time holds steady near 880 microseconds." src="img/sweep.gif" width="560" /></p>
+<p><em>A tone sweeping from 300 Hz to 5 kHz, captured from the real OLED. The readout in the top
+left follows it to the hertz, and the FFT time in the top right never budges.</em></p>
+<p>This demo is a complete <strong>real-time spectrum analyzer</strong> running on a Raspberry Pi Pico 2.
+Sound comes in through the INMP441 microphone, a 512-point FFT runs every 20 milliseconds,
+and the OLED shows the result four ways: dancing bars, a scrolling waterfall, a musical-note
+tuner, or the raw sound wave. The FFT itself takes <strong>0.85 ms</strong>, so even the busiest screen
+leaves the chip idle for 40% of every frame.</p>
+<p>That speed is the whole point. <a href="../labs/24-realtime-analyzer/">Lab 24</a> built this same
+pipeline in plain MicroPython, and it managed 12 frames a second, four times too slow to keep
+up with the sound. This demo is the same idea with every per-sample step moved into ARM
+assembly, and it runs at 50.</p>
+<h2 id="four-screens-two-buttons">Four Screens, Two Buttons</h2>
+<p><img alt="The demo's four screens: bars showing a three-note chord, a waterfall showing a sweep and a chord, a note tuner showing A4 in tune, and a scope showing a 1 kHz sine wave." src="img/four-modes.png" /></p>
+<p>All four screens run from the same FFT, 50 times a second:</p>
+<table>
+<thead>
+<tr>
+<th>Screen</th>
+<th>What it shows</th>
+<th>Sounds to try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Bars</strong></td>
+<td>32 bars, one per slice of the spectrum, with falling peak markers</td>
+<td>tones, chords, keypad tones</td>
+</tr>
+<tr>
+<td><strong>2. Waterfall</strong></td>
+<td>a scrolling spectrogram of the last 2.5 seconds, newest at the right</td>
+<td>sweeps, speech, music</td>
+</tr>
+<tr>
+<td><strong>3. Note</strong></td>
+<td>the loudest pitch as a musical note, with a tuning needle</td>
+<td>a whistle, a sung note, an instrument</td>
+</tr>
+<tr>
+<td><strong>4. Scope</strong></td>
+<td>the raw sound wave, before the FFT</td>
+<td>pure tones, then a keypad tone</td>
+</tr>
+</tbody>
+</table>
+<p>Two push buttons pick and hold the screen:</p>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Press</th>
+<th>Hold for 1 second</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MODE</strong> (GP14)</td>
+<td>go to the next screen; its name shows for a second</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>SELECT</strong> (GP15)</td>
+<td>freeze the picture (<code>HOLD</code> appears top right); press again to resume</td>
+<td>re-measure the room's noise</td>
+</tr>
+</tbody>
+</table>
+<p>The FFT and the serial timing report keep running while the picture is frozen. You can stop
+on an interesting screen, talk about it, then pick up where the sound is now.</p>
+<h2 id="screen-1-bars">Screen 1: Bars</h2>
+<p>The demo starts on the bars screen. Here's what each part of it means:</p>
+<p><img alt="The demo's screen with five labeled parts: the loudest frequency at top left, the FFT run time at top right, a bar showing dB above the room's noise, a peak marker hovering above a bar, and a log-spaced frequency axis from 100 Hz to 6.4 kHz." src="img/screen-anatomy.png" /></p>
+<ul>
+<li><strong>Loudest frequency.</strong> The bar that stands furthest above its own noise floor, refined
+  <em>between</em> FFT bins. Each bin is 25 Hz wide, yet a 1 kHz tone reads <code>1000Hz</code>, not
+  "somewhere from 988 to 1013".</li>
+<li><strong>FFT run time.</strong> Measured on the chip with <code>time.ticks_us()</code> around every transform and
+  averaged over 25 frames. This is the number the whole course has been chasing.</li>
+<li><strong>Bars.</strong> Each bar is the loudest frequency bin in its slice of the spectrum, in <strong>dB above
+  the room's own noise</strong>. A full-height bar is 50 dB above the floor.</li>
+<li><strong>Peak markers.</strong> The short line over a bar marks its recent maximum. It holds for 15 frames,
+  then falls one pixel per frame, so you can see where a sound just was.</li>
+<li><strong>Log-spaced axis.</strong> 32 bars cover 100 Hz to 6.4 kHz. Above about 300 Hz, each bar is about
+  14% higher in frequency than the one before it, the way your ear hears pitch. The lowest few
+  bars are one FFT bin (25 Hz) each, because no FFT can split frequencies finer than a bin.</li>
+</ul>
+<h3 id="sounds-on-the-bars-screen">Sounds on the Bars Screen</h3>
+<p>Every screen on this page is a real capture from the demo, made while a laptop played test
+sounds 15 inches from the microphone.</p>
+<table>
+<thead>
+<tr>
+<th>What you hear</th>
+<th>What the FFT sees</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A quiet room.</strong> The demo measured this room's noise when it started, so silence draws an almost empty screen.</td>
+<td><img alt="A nearly empty spectrum: the readout shows --Hz and only a few tiny bars flicker at the low end." src="img/quiet.png" width="300" /></td>
+</tr>
+<tr>
+<td><strong>A 1 kHz tone.</strong> One frequency, one spike. The readout says <code>1000Hz</code> exactly.</td>
+<td><img alt="A single tall spike just left of the 2k label, with the readout showing 1000Hz." src="img/tone-1khz.png" width="300" /></td>
+</tr>
+<tr>
+<td><strong>A phone keypad tone (the "5" key).</strong> Every keypad button plays two tones at once, here 770 Hz and 1336 Hz. Two spikes, which is exactly how a phone exchange decodes your dialing.</td>
+<td><img alt="Two separate spikes around 770 and 1336 Hz, with the readout showing 770Hz." src="img/dtmf-5.png" width="300" /></td>
+</tr>
+<tr>
+<td><strong>An A-major chord</strong> (440, 659 and 1109 Hz). Three notes, three spikes. On a log axis, equal musical intervals take equal widths, so a chord has the same <em>shape</em> in any key.</td>
+<td><img alt="Three distinct spikes between 400 Hz and 1.2 kHz, with the readout showing 1109Hz." src="img/chord.png" width="300" /></td>
+</tr>
+<tr>
+<td><strong>A voice saying "Time to transform! A real time FFT, on a five dollar chip."</strong> Speech is rich: a low fundamental, a ladder of harmonics, and a shape that changes with every syllable.</td>
+<td><img alt="An animated spectrum of speech: clusters of bars rise and fall across 200 Hz to 3 kHz with each syllable." src="img/time-to-transform.gif" width="300" /></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition mascot-thinking">
+<p class="admonition-title">The keypad tone is a decoder waiting to happen</p>
+<p><img alt="Echo thinking" class="mascot-admonition-img" src="../img/mascot/thinking.png" />
+Look at the keypad screen again: two clean spikes, each at a frequency you could name.
+Find the two tallest bars, look up which row and column they belong to, and you've
+built a phone-tone decoder. That's one of the project ideas in the
+<a href="../labs/35-capstone/">Capstone</a>, and this screen shows it's within reach.</p>
+</div>
+<h2 id="screen-2-waterfall">Screen 2: Waterfall</h2>
+<p><img alt="A waterfall display: a tone sweeping up and down draws a mountain shape that scrolls left, followed by three parallel lines from a chord, then the shifting stacked patterns of speech." src="img/waterfall.gif" width="560" /></p>
+<p><em>A sweep up and down, an A-major chord, then speech: "Time to transform! A real time FFT,
+on a five dollar chip."</em></p>
+<p>The bars only show <em>now</em>. The waterfall shows the last 2.5 seconds, too. Every frame, the whole
+picture scrolls one pixel to the left and the newest spectrum is painted down the right-hand
+edge as a single column. Pitch runs up the screen in 54 log-spaced rows, from 100 Hz at the
+bottom to 6.4 kHz at the top. Time runs from right (now) to left (2.5 seconds ago).</p>
+<table>
+<thead>
+<tr>
+<th>What you hear</th>
+<th>What the waterfall shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A sweep, then a chord.</strong> The sweep up and back down draws a mountain. The chord draws three parallel lines, one per note, because each note holds its pitch.</td>
+<td><img alt="The right side of a sweep's mountain shape on the left, and three horizontal lines from a chord on the right." src="img/waterfall-sweep.png" width="300" /></td>
+</tr>
+<tr>
+<td><strong>Speech.</strong> Each syllable is a stack of harmonics that rises and falls with the pitch of the voice. This picture, a <strong>spectrogram</strong>, is where speech recognizers start.</td>
+<td><img alt="Scattered clusters of pixels in stacked bands, the spectrogram of speech." src="img/waterfall-speech.png" width="300" /></td>
+</tr>
+</tbody>
+</table>
+<p>An OLED pixel is either on or off, so how can it show "a bit loud" versus "very loud"? The
+waterfall uses <strong>dithering</strong>. A cell more than 18 dB above the room's noise is solid. More than
+10 dB lights every other pixel in a checkerboard, and more than 5 dB lights one pixel in four.
+Your eye blends the patterns into three shades of grey, the same trick newspapers use to print
+photographs.</p>
+<p>The scrolling is nearly free. <code>scroll()</code> is a single call into MicroPython's C framebuffer
+code, so Python only touches the 54 pixels of the new column.</p>
+<h2 id="screen-3-note">Screen 3: Note</h2>
+<p><img alt="The note screen as a tone bends from 430 to 450 Hz: the big letters read A4 while the needle slides from left of centre, through in tune, to right of centre." src="img/note-glide.gif" width="450" /></p>
+<p><em>A tone bending from 430 Hz to 450 Hz. The needle moves from flat, through "in tune", to sharp.</em></p>
+<p>The note screen names the loudest frequency as a musical note. Pitch is logarithmic: every
+octave doubles the frequency, and every octave has 12 semitones. So the number of semitones
+above or below A4 (440 Hz) is <code>12 × log2(f / 440)</code>. The demo adds 69 to turn that into a
+<strong>MIDI note number</strong>, where 69 is A4 and 60 is middle C:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>n = 12 × log2(f / 440) + 69
+</code></pre></div></td></tr></table></div>
+<p>Round <code>n</code> to the nearest whole number and you have the note. The leftover fraction, times 100,
+is how many <strong>cents</strong> sharp or flat the sound is. A cent is 1/100 of a semitone. The needle
+covers ±50 cents, and anything within ±5 cents reads "in tune".</p>
+<table>
+<thead>
+<tr>
+<th>A4 at 440 Hz</th>
+<th>A4 at 432 Hz</th>
+<th>A4 at 446 Hz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="A4, needle centred, in tune." src="img/note-a4.png" width="240" /></td>
+<td><img alt="A4, needle left of centre, -30 cents." src="img/note-flat.png" width="240" /></td>
+<td><img alt="A4, needle right of centre, +25 cents." src="img/note-sharp.png" width="240" /></td>
+</tr>
+</tbody>
+</table>
+<p>How precise is it? Peak interpolation makes the readout good to about 1 Hz. In testing, a
+440 Hz tone read 439–440 Hz and a 392 Hz tone read 391–392 Hz. Near A4, 1 Hz is about 4 cents,
+which is close enough to tune a guitar string. Low notes are harder: near A2 (110 Hz), 1 Hz is
+16 cents.</p>
+<div class="admonition mascot-warning">
+<p class="admonition-title">It names the loudest pitch, not always the one you hear</p>
+<p><img alt="Echo with a warning" class="mascot-admonition-img" src="../img/mascot/warning.png" />
+Pure tones and whistles are easy. A voice or an instrument is a stack of harmonics, and the
+fundamental isn't always the loudest. If the second harmonic wins, the screen names a note
+an octave too high. If the third wins, it's an octave and a fifth too high. Real tuners
+hunt for the fundamental, and teaching this one to do the same makes a good project.</p>
+</div>
+<h2 id="screen-4-scope">Screen 4: Scope</h2>
+<p><img alt="The scope screen showing ten cycles of a 1 kHz sine wave." src="img/scope-1khz.png" width="400" /></p>
+<p>The scope screen draws the sound <em>before</em> the FFT: the newest 10 ms of raw microphone samples,
+one sample per pixel. This is the <strong>time domain</strong>, which is what the FFT starts from.</p>
+<table>
+<thead>
+<tr>
+<th>What you hear</th>
+<th>What the scope shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A 300 Hz sine wave.</strong> Three cycles in 10 ms, where the 1 kHz tone above fits ten.</td>
+<td><img alt="Three cycles of a sine wave." src="img/scope-300hz.png" width="300" /></td>
+</tr>
+<tr>
+<td><strong>The keypad "5" tone again.</strong> Two tones drift in and out of step, so the wave swells and shrinks. It looks like a tangle here, yet the bars screen shows the same sound as two clean spikes. Turning one picture into the other is the FFT's whole job.</td>
+<td><img alt="A tangled wave whose height swells and shrinks." src="img/scope-keypad.png" width="300" /></td>
+</tr>
+</tbody>
+</table>
+<p>Two tricks keep the trace steady:</p>
+<ul>
+<li><strong>A trigger.</strong> Like a real oscilloscope, the trace starts where the wave first crosses upward
+  through its average. A steady tone draws in the same place every frame instead of jittering
+  sideways.</li>
+<li><strong>Auto-zoom.</strong> The trace scales to fit the loudest recent peak, then relaxes slowly. A
+  minimum zoom stops it from magnifying the room's hiss to full height.</li>
+</ul>
+<h2 id="how-fast-is-it">How Fast Is It?</h2>
+<p><img alt="A bar chart of processing time per frame. Lab 24 as written takes 82.9 ms, mostly FFT. Lab 24 with the assembly FFT takes 22.2 ms, still over the 20 ms budget. This demo takes 7.7 ms, well under it." src="img/frame-time.png" /></p>
+<p>A new frame of sound arrives every <strong>20 ms</strong>: 256 fresh samples at 12,800 samples per second.
+Anything that takes longer falls behind the microphone. All three versions below were
+measured on the same Pico 2:</p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>FFT</th>
+<th>Other processing</th>
+<th>Drawing</th>
+<th><strong>Total per frame</strong></th>
+<th>Frame rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lab 24 as written (pure-Python FFT, 256 points)</td>
+<td>61.2 ms</td>
+<td>13.8 ms</td>
+<td>7.9 ms</td>
+<td><strong>82.9 ms</strong></td>
+<td>12 fps</td>
+</tr>
+<tr>
+<td>Lab 24 with the assembly FFT swapped in (256 points)</td>
+<td>0.5 ms</td>
+<td>14.0 ms</td>
+<td>7.7 ms</td>
+<td><strong>22.2 ms</strong></td>
+<td>45 fps</td>
+</tr>
+<tr>
+<td>This demo, bars screen (512 points, all DSP in assembly)</td>
+<td>0.85 ms</td>
+<td>2.75 ms</td>
+<td>4.1 ms</td>
+<td><strong>7.7 ms</strong></td>
+<td>50 fps</td>
+</tr>
+</tbody>
+</table>
+<p>"Other processing" is capture, windowing and magnitudes in Lab 24. In the demo it's the
+windowing, power, band peaks and the bar arithmetic.</p>
+<p>Here's the surprise in the middle row. Swapping in the assembly FFT made the FFT <strong>120 times
+faster</strong>, but the whole frame only got <strong>3.7 times</strong> faster, and it still missed the 20 ms
+deadline. Once the FFT was quick, the Python loops around it became the slow part. That's
+Amdahl's law from <a href="../labs/24-realtime-analyzer/">Lab 24</a>: your speedup is capped by
+the part you <em>didn't</em> speed up.</p>
+<p>The demo fixes the rest. It finishes each frame in under 8 ms, then spends the remaining 12 ms
+simply waiting for the microphone. It also does twice the work of Lab 24, with a 512-point FFT
+for 25 Hz bins instead of 50 Hz ones.</p>
+<p>Every screen fits in the 20 ms frame. These were measured in a quiet room:</p>
+<table>
+<thead>
+<tr>
+<th>Screen</th>
+<th>Work per frame</th>
+<th>Spare time per frame</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bars</td>
+<td>7 ms</td>
+<td>13 ms</td>
+</tr>
+<tr>
+<td>Waterfall</td>
+<td>11 ms</td>
+<td>9 ms</td>
+</tr>
+<tr>
+<td>Note</td>
+<td>7–9 ms</td>
+<td>11–13 ms</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>12 ms</td>
+<td>8 ms</td>
+</tr>
+</tbody>
+</table>
+<p>The scope is the most expensive screen. Python shifts 256 raw samples and draws 127 line
+segments every frame, and still has 8 ms to spare.</p>
+<h2 id="how-it-gets-so-fast">How It Gets So Fast</h2>
+<p>None of this speed comes from a cleverer algorithm. <code>fft_asm</code> is the radix-2 Cooley–Tukey FFT,
+published in 1965 and run on the minicomputers of the 1970s and 1980s. A 512-point transform
+was 2,304 butterflies then, and it's 2,304 butterflies now. What changed is the hardware
+underneath: a floating-point unit on the chip, a 150 MHz clock, and hand-written assembly with
+no interpreter in the way.</p>
+<p>The pipeline is the same one you built in Lab 24:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>mic (I2S) -&gt; Hann window -&gt; 512-point FFT -&gt; power -&gt; 32 band peaks -&gt; draw
+             assembly       assembly          assembly  assembly        Python
+</code></pre></div></td></tr></table></div>
+<p>Four ideas do the heavy lifting.</p>
+<p><strong>1. Every per-sample loop runs as ARM assembly.</strong> Anything that touches all 512 samples, or
+all 256 frequency bins, is an <code>@micropython.asm_thumb</code> function using the Cortex-M33's FPU:</p>
+<ul>
+<li><code>_window()</code> converts each 24-bit microphone sample to a float and multiplies it by the
+  Hann window, in one pass.</li>
+<li><code>fft_asm.FFT</code> is the assembly FFT from <a href="../labs/31-assembly-fft/">Lab 31</a>, unchanged.</li>
+<li><code>_power()</code> squares and adds each bin's real and imaginary parts.</li>
+<li><code>_band_max()</code> finds the loudest bin inside each of the 32 bars.</li>
+</ul>
+<p>Python only touches a few dozen numbers per frame, one per bar or waterfall row. Here's the whole power routine. Each
+pass through the loop handles one frequency bin, in eleven instructions:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@micropython</span><span class="o">.</span><span class="n">asm_thumb</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_power</span><span class="p">(</span><span class="n">r0</span><span class="p">,</span> <span class="n">r1</span><span class="p">,</span> <span class="n">r2</span><span class="p">,</span> <span class="n">r3</span><span class="p">):</span>
+    <span class="c1"># out[k] = re[k]^2 + im[k]^2 for k &lt; count</span>
+    <span class="c1"># r0 = &amp;re   r1 = &amp;im   r2 = &amp;out   r3 = count</span>
+    <span class="n">label</span><span class="p">(</span><span class="n">LOOP</span><span class="p">)</span>
+    <span class="n">vldr</span><span class="p">(</span><span class="n">s0</span><span class="p">,</span> <span class="p">[</span><span class="n">r0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+    <span class="n">vldr</span><span class="p">(</span><span class="n">s1</span><span class="p">,</span> <span class="p">[</span><span class="n">r1</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+    <span class="n">vmul</span><span class="p">(</span><span class="n">s0</span><span class="p">,</span> <span class="n">s0</span><span class="p">,</span> <span class="n">s0</span><span class="p">)</span>
+    <span class="n">vmul</span><span class="p">(</span><span class="n">s1</span><span class="p">,</span> <span class="n">s1</span><span class="p">,</span> <span class="n">s1</span><span class="p">)</span>
+    <span class="n">vadd</span><span class="p">(</span><span class="n">s0</span><span class="p">,</span> <span class="n">s0</span><span class="p">,</span> <span class="n">s1</span><span class="p">)</span>
+    <span class="n">vstr</span><span class="p">(</span><span class="n">s0</span><span class="p">,</span> <span class="p">[</span><span class="n">r2</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+    <span class="n">add</span><span class="p">(</span><span class="n">r0</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+    <span class="n">add</span><span class="p">(</span><span class="n">r1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+    <span class="n">add</span><span class="p">(</span><span class="n">r2</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+    <span class="n">sub</span><span class="p">(</span><span class="n">r3</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">cmp</span><span class="p">(</span><span class="n">r3</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">bgt</span><span class="p">(</span><span class="n">LOOP</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p><strong>2. The window slides instead of starting over.</strong> Each FFT looks at 512 samples (40 ms of
+sound) but moves forward by only 256 (20 ms). You get 25 Hz frequency bins <em>and</em> 50 updates a
+second. The two halves live in separate buffers that swap roles every frame, so nothing is
+ever copied.</p>
+<p><strong>3. No square roots, almost no logarithms.</strong> The bars need loudness in dB, and dB comes from
+power directly: <code>10 × log10(re² + im²)</code>. So the demo never takes a square root. It calls
+<code>log10()</code> only 32 times per frame, once per bar, not 256 times.</p>
+<p><strong>4. A small microphone buffer.</strong> The I2S buffer holds only 160 ms of audio. If the demo ever
+fell behind, the screen could lag at most that far behind the sound, never seconds.</p>
+<div class="admonition mascot-tip">
+<p class="admonition-title">Measure every stage, every time</p>
+<p><img alt="Echo giving a tip" class="mascot-admonition-img" src="../img/mascot/tip.png" />
+The demo prints its own stage timings to the serial port every two seconds. A line like
+<code>wait 11.7 ms  dsp 3.6 ms  draw 4.3 ms | work 7.9 of 20 ms</code> is a live health check.
+As long as <code>work</code> stays under 20, you're keeping up with the microphone.</p>
+</div>
+<h2 id="a-scale-that-adapts-to-the-room">A Scale That Adapts to the Room</h2>
+<p>A spectrum analyzer that fills the screen with noise in a quiet room isn't much of a demo.
+So the demo spends its first second <strong>listening to the room</strong> before it draws anything:</p>
+<p><img alt="The startup screen: &quot;Real-time FFT, 512-pt, ARM asm, listening to the room...&quot;" src="img/splash.png" width="400" /></p>
+<p>It measures the average noise in every bar and sets each bar's floor 6 dB above the room's
+typical level. A bar that's unusually noisy, such as one sitting on a furnace fan or mains
+hum, gets its own higher floor, so it doesn't sit permanently lit. After that, a bar's height
+means "this many dB louder than this room usually is", and anything new stands out. If the
+room changes, say a fan switches on, hold SELECT for a second to measure it again.</p>
+<p>The frequency readout uses <strong>peak interpolation</strong> to beat the 25 Hz bin width. It takes the
+loudest bin and its two neighbours, in dB, and fits a parabola through the three points. The
+top of that parabola lands <em>between</em> bins:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>offset = 0.5 × (left − right) / (left − 2 × centre + right)
+frequency = (bin + offset) × 25 Hz
+</code></pre></div></td></tr></table></div>
+<p>That's how a 1 kHz tone reads <code>1000Hz</code> and the sweep reads smoothly through every hertz in
+between.</p>
+<h2 id="run-it-yourself">Run It Yourself</h2>
+<p><strong>Hardware:</strong> the standard FFT lab kit. The demo uses the OLED, the microphone and two push
+buttons.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Pins</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SSD1306/SSD1309 128×64 OLED, SPI0</td>
+<td>SCK GP2, MOSI GP3, RES GP4, DC GP5, CS GP6</td>
+</tr>
+<tr>
+<td>INMP441 microphone, I2S0</td>
+<td>SCK GP10, WS GP11, SD GP12</td>
+</tr>
+<tr>
+<td>MODE and SELECT push buttons</td>
+<td>GP14 and GP15, each with its other leg to GND. The Pico's internal pull-ups do the rest.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Install:</strong> from the repository root, copy the three libraries and the demo, then reset. As
+<code>main.py</code> the demo starts every time the Pico powers up.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>mpremote<span class="w"> </span>mkdir<span class="w"> </span>:lib
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>mpremote<span class="w"> </span>cp<span class="w"> </span>src/fft-benchmark/device/fft_asm.py<span class="w"> </span>src/fft-benchmark/device/dwt_timer.py<span class="w"> </span>src/kits/fft-lab-kit/lib/ssd1306.py<span class="w"> </span>:lib/
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>mpremote<span class="w"> </span>cp<span class="w"> </span>src/fast-fft-oled-demo/main.py<span class="w"> </span>:main.py
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>mpremote<span class="w"> </span>reset
+</code></pre></div></td></tr></table></div>
+<p>To try it once without installing it, use <code>mpremote run src/fast-fft-oled-demo/main.py</code>. To stop
+it starting at power-up, use <code>mpremote rm :main.py</code>.</p>
+<p><strong>Use it:</strong></p>
+<ol>
+<li>Keep quiet for the first second, while "listening to the room" shows.</li>
+<li>Whistle, hum, talk, or play a tone from a phone app, and watch the bars and the readout.</li>
+<li>Press MODE to step through the waterfall, note and scope screens. Press SELECT to freeze
+   the picture.</li>
+<li>If the room gets louder or quieter, hold SELECT for a second to measure it again.</li>
+</ol>
+<h3 id="running-a-live-demo">Running a Live Demo</h3>
+<p>The sounds on this page make a ready-made tour of all four screens. Run
+<a href="https://github.com/dmccreary/fft-benchmarking/blob/main/src/fast-fft-oled-demo/demo-sounds.py"><code>demo-sounds.py</code></a>
+on a laptop next to the Pico. It plays one sound each time you press Enter, tells you when to
+press MODE, and prints a line to say while each sound plays:</p>
+<table>
+<thead>
+<tr>
+<th>Screen</th>
+<th>Sounds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bars</td>
+<td>a 1 kHz tone, the keypad "5" tone, an A-major chord</td>
+</tr>
+<tr>
+<td>Waterfall</td>
+<td>a sweep up and down followed by the chord, then a spoken "Time to transform!"</td>
+</tr>
+<tr>
+<td>Note</td>
+<td>A4, a bend from 430 to 450 Hz, then C5, E5 and G4</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>1 kHz and 300 Hz sine waves, then the keypad tone again</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>python3<span class="w"> </span>src/fast-fft-oled-demo/demo-sounds.py
+</code></pre></div></td></tr></table></div>
+<p>It uses only the Python standard library. Add <code>--auto</code> to play everything back to back, or
+<code>--list</code> to see the steps first. Laptop speakers at about a quarter of full volume worked well
+15 inches from the microphone.</p>
+<h2 id="try-this">Try This</h2>
+<ol>
+<li><strong>Double the FFT.</strong> Set <code>N = 1024</code> and <code>HOP = 512</code>. You get 12.5 Hz bins, but how many
+   frames per second? Predict it before you run it.</li>
+<li><strong>Put the slow FFT back.</strong> Replace <code>fft_asm</code> with the pure-Python <code>fftlab</code> FFT from Lab 20.
+   How far over the 20 ms budget does the demo fall, and what does the screen look like when
+   it can't keep up?</li>
+<li><strong>Add a fifth screen.</strong> Some ideas: a keypad-tone decoder that prints the key it hears, a
+   sound-level meter, or a waterfall with frequency labels. Add a name to <code>MODES</code> and a draw
+   function, and the MODE button finds it. Then check the serial report: does it still fit
+   in 20 ms?</li>
+<li><strong>Go fixed-point.</strong> The Cortex-M33's DSP instructions can process two 16-bit values at once.
+   <a href="../chapters/25-beyond-the-assembler/">Beyond the Assembler</a> shows how to reach them
+   from MicroPython. Could a Q15 FFT beat 0.85 ms?</li>
+</ol>
+<div class="admonition mascot-celebration">
+<p class="admonition-title">Now <em>that's</em> a superpower</p>
+<p><img alt="Echo celebrating" class="mascot-admonition-img" src="../img/mascot/celebration.png" />
+A 512-point FFT in under a millisecond, 50 times a second, on a chip that costs less
+than a sandwich. Not bad for a $5 chip! Everything that makes it fast is something you
+built, measured or read in this course.</p>
+</div>
+<details class="note">
+<summary>How the screens on this page were made</summary>
+<p>Nothing here is a mock-up. A copy of the demo sent its 1,024-byte screen buffer over USB
+every second frame while a laptop played the test sounds, and a short script on the
+laptop redrew each buffer pixel for pixel. For the waterfall, note and scope screens, the
+test copy switched screens on a timer instead of waiting for the MODE button. Streaming those screens kept the USB port busy,
+so the captured FFT times read 880–886 µs, slightly above the 0.84–0.85 ms the demo shows
+when it runs on its own.</p>
+</details>
+<details class="example">
+<summary>The complete demo source: <code>src/fast-fft-oled-demo/main.py</code></summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">  1</span>
+<span class="normal">  2</span>
+<span class="normal">  3</span>
+<span class="normal">  4</span>
+<span class="normal">  5</span>
+<span class="normal">  6</span>
+<span class="normal">  7</span>
+<span class="normal">  8</span>
+<span class="normal">  9</span>
+<span class="normal"> 10</span>
+<span class="normal"> 11</span>
+<span class="normal"> 12</span>
+<span class="normal"> 13</span>
+<span class="normal"> 14</span>
+<span class="normal"> 15</span>
+<span class="normal"> 16</span>
+<span class="normal"> 17</span>
+<span class="normal"> 18</span>
+<span class="normal"> 19</span>
+<span class="normal"> 20</span>
+<span class="normal"> 21</span>
+<span class="normal"> 22</span>
+<span class="normal"> 23</span>
+<span class="normal"> 24</span>
+<span class="normal"> 25</span>
+<span class="normal"> 26</span>
+<span class="normal"> 27</span>
+<span class="normal"> 28</span>
+<span class="normal"> 29</span>
+<span class="normal"> 30</span>
+<span class="normal"> 31</span>
+<span class="normal"> 32</span>
+<span class="normal"> 33</span>
+<span class="normal"> 34</span>
+<span class="normal"> 35</span>
+<span class="normal"> 36</span>
+<span class="normal"> 37</span>
+<span class="normal"> 38</span>
+<span class="normal"> 39</span>
+<span class="normal"> 40</span>
+<span class="normal"> 41</span>
+<span class="normal"> 42</span>
+<span class="normal"> 43</span>
+<span class="normal"> 44</span>
+<span class="normal"> 45</span>
+<span class="normal"> 46</span>
+<span class="normal"> 47</span>
+<span class="normal"> 48</span>
+<span class="normal"> 49</span>
+<span class="normal"> 50</span>
+<span class="normal"> 51</span>
+<span class="normal"> 52</span>
+<span class="normal"> 53</span>
+<span class="normal"> 54</span>
+<span class="normal"> 55</span>
+<span class="normal"> 56</span>
+<span class="normal"> 57</span>
+<span class="normal"> 58</span>
+<span class="normal"> 59</span>
+<span class="normal"> 60</span>
+<span class="normal"> 61</span>
+<span class="normal"> 62</span>
+<span class="normal"> 63</span>
+<span class="normal"> 64</span>
+<span class="normal"> 65</span>
+<span class="normal"> 66</span>
+<span class="normal"> 67</span>
+<span class="normal"> 68</span>
+<span class="normal"> 69</span>
+<span class="normal"> 70</span>
+<span class="normal"> 71</span>
+<span class="normal"> 72</span>
+<span class="normal"> 73</span>
+<span class="normal"> 74</span>
+<span class="normal"> 75</span>
+<span class="normal"> 76</span>
+<span class="normal"> 77</span>
+<span class="normal"> 78</span>
+<span class="normal"> 79</span>
+<span class="normal"> 80</span>
+<span class="normal"> 81</span>
+<span class="normal"> 82</span>
+<span class="normal"> 83</span>
+<span class="normal"> 84</span>
+<span class="normal"> 85</span>
+<span class="normal"> 86</span>
+<span class="normal"> 87</span>
+<span class="normal"> 88</span>
+<span class="normal"> 89</span>
+<span class="normal"> 90</span>
+<span class="normal"> 91</span>
+<span class="normal"> 92</span>
+<span class="normal"> 93</span>
+<span class="normal"> 94</span>
+<span class="normal"> 95</span>
+<span class="normal"> 96</span>
+<span class="normal"> 97</span>
+<span class="normal"> 98</span>
+<span class="normal"> 99</span>
+<span class="normal">100</span>
+<span class="normal">101</span>
+<span class="normal">102</span>
+<span class="normal">103</span>
+<span class="normal">104</span>
+<span class="normal">105</span>
+<span class="normal">106</span>
+<span class="normal">107</span>
+<span class="normal">108</span>
+<span class="normal">109</span>
+<span class="normal">110</span>
+<span class="normal">111</span>
+<span class="normal">112</span>
+<span class="normal">113</span>
+<span class="normal">114</span>
+<span class="normal">115</span>
+<span class="normal">116</span>
+<span class="normal">117</span>
+<span class="normal">118</span>
+<span class="normal">119</span>
+<span class="normal">120</span>
+<span class="normal">121</span>
+<span class="normal">122</span>
+<span class="normal">123</span>
+<span class="normal">124</span>
+<span class="normal">125</span>
+<span class="normal">126</span>
+<span class="normal">127</span>
+<span class="normal">128</span>
+<span class="normal">129</span>
+<span class="normal">130</span>
+<span class="normal">131</span>
+<span class="normal">132</span>
+<span class="normal">133</span>
+<span class="normal">134</span>
+<span class="normal">135</span>
+<span class="normal">136</span>
+<span class="normal">137</span>
+<span class="normal">138</span>
+<span class="normal">139</span>
+<span class="normal">140</span>
+<span class="normal">141</span>
+<span class="normal">142</span>
+<span class="normal">143</span>
+<span class="normal">144</span>
+<span class="normal">145</span>
+<span class="normal">146</span>
+<span class="normal">147</span>
+<span class="normal">148</span>
+<span class="normal">149</span>
+<span class="normal">150</span>
+<span class="normal">151</span>
+<span class="normal">152</span>
+<span class="normal">153</span>
+<span class="normal">154</span>
+<span class="normal">155</span>
+<span class="normal">156</span>
+<span class="normal">157</span>
+<span class="normal">158</span>
+<span class="normal">159</span>
+<span class="normal">160</span>
+<span class="normal">161</span>
+<span class="normal">162</span>
+<span class="normal">163</span>
+<span class="normal">164</span>
+<span class="normal">165</span>
+<span class="normal">166</span>
+<span class="normal">167</span>
+<span class="normal">168</span>
+<span class="normal">169</span>
+<span class="normal">170</span>
+<span class="normal">171</span>
+<span class="normal">172</span>
+<span class="normal">173</span>
+<span class="normal">174</span>
+<span class="normal">175</span>
+<span class="normal">176</span>
+<span class="normal">177</span>
+<span class="normal">178</span>
+<span class="normal">179</span>
+<span class="normal">180</span>
+<span class="normal">181</span>
+<span class="normal">182</span>
+<span class="normal">183</span>
+<span class="normal">184</span>
+<span class="normal">185</span>
+<span class="normal">186</span>
+<span class="normal">187</span>
+<span class="normal">188</span>
+<span class="normal">189</span>
+<span class="normal">190</span>
+<span class="normal">191</span>
+<span class="normal">192</span>
+<span class="normal">193</span>
+<span class="normal">194</span>
+<span class="normal">195</span>
+<span class="normal">196</span>
+<span class="normal">197</span>
+<span class="normal">198</span>
+<span class="normal">199</span>
+<span class="normal">200</span>
+<span class="normal">201</span>
+<span class="normal">202</span>
+<span class="normal">203</span>
+<span class="normal">204</span>
+<span class="normal">205</span>
+<span class="normal">206</span>
+<span class="normal">207</span>
+<span class="normal">208</span>
+<span class="normal">209</span>
+<span class="normal">210</span>
+<span class="normal">211</span>
+<span class="normal">212</span>
+<span class="normal">213</span>
+<span class="normal">214</span>
+<span class="normal">215</span>
+<span class="normal">216</span>
+<span class="normal">217</span>
+<span class="normal">218</span>
+<span class="normal">219</span>
+<span class="normal">220</span>
+<span class="normal">221</span>
+<span class="normal">222</span>
+<span class="normal">223</span>
+<span class="normal">224</span>
+<span class="normal">225</span>
+<span class="normal">226</span>
+<span class="normal">227</span>
+<span class="normal">228</span>
+<span class="normal">229</span>
+<span class="normal">230</span>
+<span class="normal">231</span>
+<span class="normal">232</span>
+<span class="normal">233</span>
+<span class="normal">234</span>
+<span class="normal">235</span>
+<span class="normal">236</span>
+<span class="normal">237</span>
+<span class="normal">238</span>
+<span class="normal">239</span>
+<span class="normal">240</span>
+<span class="normal">241</span>
+<span class="normal">242</span>
+<span class="normal">243</span>
+<span class="normal">244</span>
+<span class="normal">245</span>
+<span class="normal">246</span>
+<span class="normal">247</span>
+<span class="normal">248</span>
+<span class="normal">249</span>
+<span class="normal">250</span>
+<span class="normal">251</span>
+<span class="normal">252</span>
+<span class="normal">253</span>
+<span class="normal">254</span>
+<span class="normal">255</span>
+<span class="normal">256</span>
+<span class="normal">257</span>
+<span class="normal">258</span>
+<span class="normal">259</span>
+<span class="normal">260</span>
+<span class="normal">261</span>
+<span class="normal">262</span>
+<span class="normal">263</span>
+<span class="normal">264</span>
+<span class="normal">265</span>
+<span class="normal">266</span>
+<span class="normal">267</span>
+<span class="normal">268</span>
+<span class="normal">269</span>
+<span class="normal">270</span>
+<span class="normal">271</span>
+<span class="normal">272</span>
+<span class="normal">273</span>
+<span class="normal">274</span>
+<span class="normal">275</span>
+<span class="normal">276</span>
+<span class="normal">277</span>
+<span class="normal">278</span>
+<span class="normal">279</span>
+<span class="normal">280</span>
+<span class="normal">281</span>
+<span class="normal">282</span>
+<span class="normal">283</span>
+<span class="normal">284</span>
+<span class="normal">285</span>
+<span class="normal">286</span>
+<span class="normal">287</span>
+<span class="normal">288</span>
+<span class="normal">289</span>
+<span class="normal">290</span>
+<span class="normal">291</span>
+<span class="normal">292</span>
+<span class="normal">293</span>
+<span class="normal">294</span>
+<span class="normal">295</span>
+<span class="normal">296</span>
+<span class="normal">297</span>
+<span class="normal">298</span>
+<span class="normal">299</span>
+<span class="normal">300</span>
+<span class="normal">301</span>
+<span class="normal">302</span>
+<span class="normal">303</span>
+<span class="normal">304</span>
+<span class="normal">305</span>
+<span class="normal">306</span>
+<span class="normal">307</span>
+<span class="normal">308</span>
+<span class="normal">309</span>
+<span class="normal">310</span>
+<span class="normal">311</span>
+<span class="normal">312</span>
+<span class="normal">313</span>
+<span class="normal">314</span>
+<span class="normal">315</span>
+<span class="normal">316</span>
+<span class="normal">317</span>
+<span class="normal">318</span>
+<span class="normal">319</span>
+<span class="normal">320</span>
+<span class="normal">321</span>
+<span class="normal">322</span>
+<span class="normal">323</span>
+<span class="normal">324</span>
+<span class="normal">325</span>
+<span class="normal">326</span>
+<span class="normal">327</span>
+<span class="normal">328</span>
+<span class="normal">329</span>
+<span class="normal">330</span>
+<span class="normal">331</span>
+<span class="normal">332</span>
+<span class="normal">333</span>
+<span class="normal">334</span>
+<span class="normal">335</span>
+<span class="normal">336</span>
+<span class="normal">337</span>
+<span class="normal">338</span>
+<span class="normal">339</span>
+<span class="normal">340</span>
+<span class="normal">341</span>
+<span class="normal">342</span>
+<span class="normal">343</span>
+<span class="normal">344</span>
+<span class="normal">345</span>
+<span class="normal">346</span>
+<span class="normal">347</span>
+<span class="normal">348</span>
+<span class="normal">349</span>
+<span class="normal">350</span>
+<span class="normal">351</span>
+<span class="normal">352</span>
+<span class="normal">353</span>
+<span class="normal">354</span>
+<span class="normal">355</span>
+<span class="normal">356</span>
+<span class="normal">357</span>
+<span class="normal">358</span>
+<span class="normal">359</span>
+<span class="normal">360</span>
+<span class="normal">361</span>
+<span class="normal">362</span>
+<span class="normal">363</span>
+<span class="normal">364</span>
+<span class="normal">365</span>
+<span class="normal">366</span>
+<span class="normal">367</span>
+<span class="normal">368</span>
+<span class="normal">369</span>
+<span class="normal">370</span>
+<span class="normal">371</span>
+<span class="normal">372</span>
+<span class="normal">373</span>
+<span class="normal">374</span>
+<span class="normal">375</span>
+<span class="normal">376</span>
+<span class="normal">377</span>
+<span class="normal">378</span>
+<span class="normal">379</span>
+<span class="normal">380</span>
+<span class="normal">381</span>
+<span class="normal">382</span>
+<span class="normal">383</span>
+<span class="normal">384</span>
+<span class="normal">385</span>
+<span class="normal">386</span>
+<span class="normal">387</span>
+<span class="normal">388</span>
+<span class="normal">389</span>
+<span class="normal">390</span>
+<span class="normal">391</span>
+<span class="normal">392</span>
+<span class="normal">393</span>
+<span class="normal">394</span>
+<span class="normal">395</span>
+<span class="normal">396</span>
+<span class="normal">397</span>
+<span class="normal">398</span>
+<span class="normal">399</span>
+<span class="normal">400</span>
+<span class="normal">401</span>
+<span class="normal">402</span>
+<span class="normal">403</span>
+<span class="normal">404</span>
+<span class="normal">405</span>
+<span class="normal">406</span>
+<span class="normal">407</span>
+<span class="normal">408</span>
+<span class="normal">409</span>
+<span class="normal">410</span>
+<span class="normal">411</span>
+<span class="normal">412</span>
+<span class="normal">413</span>
+<span class="normal">414</span>
+<span class="normal">415</span>
+<span class="normal">416</span>
+<span class="normal">417</span>
+<span class="normal">418</span>
+<span class="normal">419</span>
+<span class="normal">420</span>
+<span class="normal">421</span>
+<span class="normal">422</span>
+<span class="normal">423</span>
+<span class="normal">424</span>
+<span class="normal">425</span>
+<span class="normal">426</span>
+<span class="normal">427</span>
+<span class="normal">428</span>
+<span class="normal">429</span>
+<span class="normal">430</span>
+<span class="normal">431</span>
+<span class="normal">432</span>
+<span class="normal">433</span>
+<span class="normal">434</span>
+<span class="normal">435</span>
+<span class="normal">436</span>
+<span class="normal">437</span>
+<span class="normal">438</span>
+<span class="normal">439</span>
+<span class="normal">440</span>
+<span class="normal">441</span>
+<span class="normal">442</span>
+<span class="normal">443</span>
+<span class="normal">444</span>
+<span class="normal">445</span>
+<span class="normal">446</span>
+<span class="normal">447</span>
+<span class="normal">448</span>
+<span class="normal">449</span>
+<span class="normal">450</span>
+<span class="normal">451</span>
+<span class="normal">452</span>
+<span class="normal">453</span>
+<span class="normal">454</span>
+<span class="normal">455</span>
+<span class="normal">456</span>
+<span class="normal">457</span>
+<span class="normal">458</span>
+<span class="normal">459</span>
+<span class="normal">460</span>
+<span class="normal">461</span>
+<span class="normal">462</span>
+<span class="normal">463</span>
+<span class="normal">464</span>
+<span class="normal">465</span>
+<span class="normal">466</span>
+<span class="normal">467</span>
+<span class="normal">468</span>
+<span class="normal">469</span>
+<span class="normal">470</span>
+<span class="normal">471</span>
+<span class="normal">472</span>
+<span class="normal">473</span>
+<span class="normal">474</span>
+<span class="normal">475</span>
+<span class="normal">476</span>
+<span class="normal">477</span>
+<span class="normal">478</span>
+<span class="normal">479</span>
+<span class="normal">480</span>
+<span class="normal">481</span>
+<span class="normal">482</span>
+<span class="normal">483</span>
+<span class="normal">484</span>
+<span class="normal">485</span>
+<span class="normal">486</span>
+<span class="normal">487</span>
+<span class="normal">488</span>
+<span class="normal">489</span>
+<span class="normal">490</span>
+<span class="normal">491</span>
+<span class="normal">492</span>
+<span class="normal">493</span>
+<span class="normal">494</span>
+<span class="normal">495</span>
+<span class="normal">496</span>
+<span class="normal">497</span>
+<span class="normal">498</span>
+<span class="normal">499</span>
+<span class="normal">500</span>
+<span class="normal">501</span>
+<span class="normal">502</span>
+<span class="normal">503</span>
+<span class="normal">504</span>
+<span class="normal">505</span>
+<span class="normal">506</span>
+<span class="normal">507</span>
+<span class="normal">508</span>
+<span class="normal">509</span>
+<span class="normal">510</span>
+<span class="normal">511</span>
+<span class="normal">512</span>
+<span class="normal">513</span>
+<span class="normal">514</span>
+<span class="normal">515</span>
+<span class="normal">516</span>
+<span class="normal">517</span>
+<span class="normal">518</span>
+<span class="normal">519</span>
+<span class="normal">520</span>
+<span class="normal">521</span>
+<span class="normal">522</span>
+<span class="normal">523</span>
+<span class="normal">524</span>
+<span class="normal">525</span>
+<span class="normal">526</span>
+<span class="normal">527</span>
+<span class="normal">528</span>
+<span class="normal">529</span>
+<span class="normal">530</span>
+<span class="normal">531</span>
+<span class="normal">532</span>
+<span class="normal">533</span>
+<span class="normal">534</span>
+<span class="normal">535</span>
+<span class="normal">536</span>
+<span class="normal">537</span>
+<span class="normal">538</span>
+<span class="normal">539</span>
+<span class="normal">540</span>
+<span class="normal">541</span>
+<span class="normal">542</span>
+<span class="normal">543</span>
+<span class="normal">544</span>
+<span class="normal">545</span>
+<span class="normal">546</span>
+<span class="normal">547</span>
+<span class="normal">548</span>
+<span class="normal">549</span>
+<span class="normal">550</span>
+<span class="normal">551</span>
+<span class="normal">552</span>
+<span class="normal">553</span>
+<span class="normal">554</span>
+<span class="normal">555</span>
+<span class="normal">556</span>
+<span class="normal">557</span>
+<span class="normal">558</span>
+<span class="normal">559</span>
+<span class="normal">560</span>
+<span class="normal">561</span>
+<span class="normal">562</span>
+<span class="normal">563</span>
+<span class="normal">564</span>
+<span class="normal">565</span>
+<span class="normal">566</span>
+<span class="normal">567</span>
+<span class="normal">568</span>
+<span class="normal">569</span>
+<span class="normal">570</span>
+<span class="normal">571</span>
+<span class="normal">572</span>
+<span class="normal">573</span>
+<span class="normal">574</span>
+<span class="normal">575</span>
+<span class="normal">576</span>
+<span class="normal">577</span>
+<span class="normal">578</span>
+<span class="normal">579</span>
+<span class="normal">580</span>
+<span class="normal">581</span>
+<span class="normal">582</span>
+<span class="normal">583</span>
+<span class="normal">584</span>
+<span class="normal">585</span>
+<span class="normal">586</span>
+<span class="normal">587</span>
+<span class="normal">588</span>
+<span class="normal">589</span>
+<span class="normal">590</span>
+<span class="normal">591</span>
+<span class="normal">592</span>
+<span class="normal">593</span>
+<span class="normal">594</span>
+<span class="normal">595</span>
+<span class="normal">596</span>
+<span class="normal">597</span>
+<span class="normal">598</span>
+<span class="normal">599</span>
+<span class="normal">600</span>
+<span class="normal">601</span>
+<span class="normal">602</span>
+<span class="normal">603</span>
+<span class="normal">604</span>
+<span class="normal">605</span>
+<span class="normal">606</span>
+<span class="normal">607</span>
+<span class="normal">608</span>
+<span class="normal">609</span>
+<span class="normal">610</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Real-time FFT spectrum analyzer: Raspberry Pi Pico 2 + INMP441 mic + 128x64 OLED</span>
+<span class="c1">#</span>
+<span class="c1"># Live sound in, picture out, 50 times a second:</span>
+<span class="c1">#</span>
+<span class="c1">#   mic (I2S) -&gt; Hann window -&gt; 512-point FFT -&gt; power -&gt; bands -&gt; one of 4 views</span>
+<span class="c1">#</span>
+<span class="c1"># Four views. MODE (GP14) steps through them:</span>
+<span class="c1">#   BARS       32 log-spaced bars with falling peak markers (the default)</span>
+<span class="c1">#   WATERFALL  a scrolling spectrogram: time runs right to left, pitch runs up</span>
+<span class="c1">#   NOTE       the loudest pitch as a musical note, with a tuning needle</span>
+<span class="c1">#   SCOPE      the raw waveform: the time domain the FFT transforms</span>
+<span class="c1"># SELECT (GP15) freezes the picture; press it again to resume. Hold SELECT for</span>
+<span class="c1"># a second to re-measure the room's noise.</span>
+<span class="c1">#</span>
+<span class="c1"># Every per-sample step runs as native ARM code on the Cortex-M33's FPU:</span>
+<span class="c1">#   window + int-&gt;float    _window()                (this file, asm_thumb)</span>
+<span class="c1">#   the FFT itself         fft_asm.FFT              (lib/fft_asm.py, asm_thumb)</span>
+<span class="c1">#   power + band peaks     _power(), _band_max()    (this file, asm_thumb)</span>
+<span class="c1"># Python only handles a few dozen bands and the drawing.</span>
+<span class="c1">#</span>
+<span class="c1"># Each frame is a 512-sample (40 ms) window that slides forward 256 samples</span>
+<span class="c1"># (20 ms), so the screen updates 50 times a second with 25 Hz frequency bins.</span>
+<span class="c1">#</span>
+<span class="c1"># The room's noise is measured for the first second: keep quiet while</span>
+<span class="c1"># "listening to the room" shows. Each band's floor is the room's typical level</span>
+<span class="c1"># plus a margin, and a band that is unusually noisy (a fan, a furnace, mains</span>
+<span class="c1"># hum) gets its own higher floor, so a silent room draws an almost empty screen</span>
+<span class="c1"># and anything new stands out. Stage timings print to serial every 2 s.</span>
+<span class="c1">#</span>
+<span class="c1"># Wiring (same as the FFT lab kit):</span>
+<span class="c1">#   OLED     SPI0   SCK GP2, MOSI GP3, RES GP4, DC GP5, CS GP6</span>
+<span class="c1">#   Mic      I2S0   SCK GP10, WS GP11, SD GP12</span>
+<span class="c1">#   Buttons         MODE GP14, SELECT GP15, each to GND (internal pull-ups)</span>
+<span class="c1">#</span>
+<span class="c1"># Copy to the Pico as main.py to start at power-up. Ctrl-C stops it.</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">framebuf</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">gc</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">micropython</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">array</span><span class="w"> </span><span class="kn">import</span> <span class="n">array</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">machine</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pin</span><span class="p">,</span> <span class="n">SPI</span><span class="p">,</span> <span class="n">I2S</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">uctypes</span><span class="w"> </span><span class="kn">import</span> <span class="n">addressof</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">ssd1306</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fft_asm</span><span class="w"> </span><span class="kn">import</span> <span class="n">FFT</span>
+
+<span class="n">PROGRAM</span> <span class="o">=</span> <span class="s2">"fast-fft-oled-demo"</span>
+<span class="n">VERSION</span> <span class="o">=</span> <span class="s2">"2.0.0"</span>           <span class="c1"># 2.0.0: four modes on two buttons</span>
+
+<span class="c1"># --- Audio ------------------------------------------------------------------</span>
+<span class="n">N</span> <span class="o">=</span> <span class="mi">512</span>                     <span class="c1"># FFT size: 40 ms of sound</span>
+<span class="n">HOP</span> <span class="o">=</span> <span class="mi">256</span>                   <span class="c1"># new samples per frame: 20 ms -&gt; 50 frames/s</span>
+<span class="n">RATE</span> <span class="o">=</span> <span class="mi">12800</span>
+<span class="n">BIN_HZ</span> <span class="o">=</span> <span class="n">RATE</span> <span class="o">/</span> <span class="n">N</span>           <span class="c1"># 25 Hz per bin</span>
+<span class="n">F_LO</span> <span class="o">=</span> <span class="mi">100</span>                  <span class="c1"># lowest frequency drawn</span>
+<span class="n">MIC_BUFFER_BYTES</span> <span class="o">=</span> <span class="mi">8192</span>     <span class="c1"># 160 ms; small, so the screen can never lag far</span>
+
+<span class="c1"># --- Screen -----------------------------------------------------------------</span>
+<span class="n">W</span> <span class="o">=</span> <span class="mi">128</span>
+<span class="n">H</span> <span class="o">=</span> <span class="mi">64</span>
+<span class="n">BARS</span> <span class="o">=</span> <span class="mi">32</span>
+<span class="n">BAR_W</span> <span class="o">=</span> <span class="n">W</span> <span class="o">//</span> <span class="n">BARS</span>           <span class="c1"># 4 px: 3 lit + 1 gap</span>
+<span class="n">TOP</span> <span class="o">=</span> <span class="mi">10</span>                    <span class="c1"># first row below the header line</span>
+<span class="n">BASE</span> <span class="o">=</span> <span class="mi">54</span>                   <span class="c1"># last row of the bar area</span>
+<span class="n">BAR_H</span> <span class="o">=</span> <span class="n">BASE</span> <span class="o">-</span> <span class="n">TOP</span> <span class="o">+</span> <span class="mi">1</span>      <span class="c1"># 45 px</span>
+<span class="n">LABEL_Y</span> <span class="o">=</span> <span class="mi">56</span>
+<span class="n">WF_ROWS</span> <span class="o">=</span> <span class="n">H</span> <span class="o">-</span> <span class="n">TOP</span>           <span class="c1"># 54 waterfall rows, one band each</span>
+<span class="n">SCOPE_W</span> <span class="o">=</span> <span class="mi">128</span>               <span class="c1"># waveform samples shown: 10 ms of sound</span>
+<span class="n">SCOPE_MID</span> <span class="o">=</span> <span class="mi">37</span>              <span class="c1"># waveform centre line</span>
+<span class="n">SCOPE_HALF</span> <span class="o">=</span> <span class="mi">26</span>             <span class="c1"># waveform half-height in pixels</span>
+<span class="n">SCOPE_MIN</span> <span class="o">=</span> <span class="mi">4000</span>            <span class="c1"># smallest peak the scope zooms in to (room noise ~2000)</span>
+
+<span class="c1"># --- Scale ------------------------------------------------------------------</span>
+<span class="n">RANGE_DB</span> <span class="o">=</span> <span class="mf">50.0</span>             <span class="c1"># a full-height bar is this many dB above the floor</span>
+<span class="n">FLOOR_MARGIN_DB</span> <span class="o">=</span> <span class="mf">6.0</span>       <span class="c1"># each floor sits this far above the room's noise</span>
+<span class="n">CAL_FRAMES</span> <span class="o">=</span> <span class="mi">50</span>             <span class="c1"># 1 s of room noise measured at startup</span>
+<span class="n">PEAK_HOLD</span> <span class="o">=</span> <span class="mi">15</span>              <span class="c1"># frames a peak marker waits before it falls</span>
+<span class="n">PEAK_SHOW_DB</span> <span class="o">=</span> <span class="mf">15.0</span>         <span class="c1"># name a frequency only this far above the floor</span>
+<span class="n">WF_LEVELS</span> <span class="o">=</span> <span class="p">(</span><span class="mf">18.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">)</span>   <span class="c1"># dB for solid, half and quarter waterfall shading</span>
+
+<span class="c1"># --- Buttons ----------------------------------------------------------------</span>
+<span class="n">MODE_PIN</span> <span class="o">=</span> <span class="mi">14</span>
+<span class="n">SELECT_PIN</span> <span class="o">=</span> <span class="mi">15</span>
+<span class="n">HOLD_FRAMES</span> <span class="o">=</span> <span class="mi">50</span>            <span class="c1"># hold SELECT this long (1 s) to re-measure the room</span>
+<span class="n">BANNER_FRAMES</span> <span class="o">=</span> <span class="mi">50</span>          <span class="c1"># show a new mode's name for 1 s</span>
+
+<span class="n">MODES</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"BARS"</span><span class="p">,</span> <span class="s2">"WATERFALL"</span><span class="p">,</span> <span class="s2">"NOTE"</span><span class="p">,</span> <span class="s2">"SCOPE"</span><span class="p">)</span>
+<span class="n">BARS_MODE</span><span class="p">,</span> <span class="n">WATERFALL_MODE</span><span class="p">,</span> <span class="n">NOTE_MODE</span><span class="p">,</span> <span class="n">SCOPE_MODE</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span>
+<span class="n">START_MODE</span> <span class="o">=</span> <span class="n">BARS_MODE</span>
+
+<span class="n">REPORT_MS</span> <span class="o">=</span> <span class="mi">2000</span>
+<span class="n">MAX_FRAMES</span> <span class="o">=</span> <span class="mi">0</span>              <span class="c1"># 0 = run forever; set for a timed test run</span>
+
+
+<span class="c1"># --- Native code ------------------------------------------------------------</span>
+
+<span class="nd">@micropython</span><span class="o">.</span><span class="n">asm_thumb</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_window</span><span class="p">(</span><span class="n">r0</span><span class="p">,</span> <span class="n">r1</span><span class="p">,</span> <span class="n">r2</span><span class="p">,</span> <span class="n">r3</span><span class="p">):</span>
+    <span class="c1"># r0 = &amp;samples (int32 words, 24-bit audio in the top bits)</span>
+    <span class="c1"># r1 = &amp;re (float32)    r2 = &amp;window (float32)</span>
+    <span class="c1"># r3 = &amp;ctrl (int32):   ctrl[0] = count, ctrl[1] = &amp;im (zeroed as we go)</span>
+    <span class="n">ldr</span><span class="p">(</span><span class="n">r4</span><span class="p">,</span> <span class="p">[</span><span class="n">r3</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+    <span class="n">ldr</span><span class="p">(</span><span class="n">r5</span><span class="p">,</span> <span class="p">[</span><span class="n">r3</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span>
+    <span class="n">mov</span><span class="p">(</span><span class="n">r6</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">vmov</span><span class="p">(</span><span class="n">s2</span><span class="p">,</span> <span class="n">r6</span><span class="p">)</span>                <span class="c1"># 0.0</span>
+    <span class="n">label</span><span class="p">(</span><span class="n">LOOP</span><span class="p">)</span>
+    <span class="n">ldr</span><span class="p">(</span><span class="n">r6</span><span class="p">,</span> <span class="p">[</span><span class="n">r0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+    <span class="n">asr</span><span class="p">(</span><span class="n">r6</span><span class="p">,</span> <span class="n">r6</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>              <span class="c1"># recover the signed 24-bit sample</span>
+    <span class="n">vmov</span><span class="p">(</span><span class="n">s0</span><span class="p">,</span> <span class="n">r6</span><span class="p">)</span>
+    <span class="n">vcvt_f32_s32</span><span class="p">(</span><span class="n">s0</span><span class="p">,</span> <span class="n">s0</span><span class="p">)</span>
+    <span class="n">vldr</span><span class="p">(</span><span class="n">s1</span><span class="p">,</span> <span class="p">[</span><span class="n">r2</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+    <span class="n">vmul</span><span class="p">(</span><span class="n">s0</span><span class="p">,</span> <span class="n">s0</span><span class="p">,</span> <span class="n">s1</span><span class="p">)</span>
+    <span class="n">vstr</span><span class="p">(</span><span class="n">s0</span><span class="p">,</span> <span class="p">[</span><span class="n">r1</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+    <span class="n">vstr</span><span class="p">(</span><span class="n">s2</span><span class="p">,</span> <span class="p">[</span><span class="n">r5</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+    <span class="n">add</span><span class="p">(</span><span class="n">r0</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+    <span class="n">add</span><span class="p">(</span><span class="n">r1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+    <span class="n">add</span><span class="p">(</span><span class="n">r2</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+    <span class="n">add</span><span class="p">(</span><span class="n">r5</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+    <span class="n">sub</span><span class="p">(</span><span class="n">r4</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">cmp</span><span class="p">(</span><span class="n">r4</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">bgt</span><span class="p">(</span><span class="n">LOOP</span><span class="p">)</span>
+
+
+<span class="nd">@micropython</span><span class="o">.</span><span class="n">asm_thumb</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_power</span><span class="p">(</span><span class="n">r0</span><span class="p">,</span> <span class="n">r1</span><span class="p">,</span> <span class="n">r2</span><span class="p">,</span> <span class="n">r3</span><span class="p">):</span>
+    <span class="c1"># out[k] = re[k]^2 + im[k]^2 for k &lt; count</span>
+    <span class="c1"># r0 = &amp;re   r1 = &amp;im   r2 = &amp;out   r3 = count</span>
+    <span class="n">label</span><span class="p">(</span><span class="n">LOOP</span><span class="p">)</span>
+    <span class="n">vldr</span><span class="p">(</span><span class="n">s0</span><span class="p">,</span> <span class="p">[</span><span class="n">r0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+    <span class="n">vldr</span><span class="p">(</span><span class="n">s1</span><span class="p">,</span> <span class="p">[</span><span class="n">r1</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+    <span class="n">vmul</span><span class="p">(</span><span class="n">s0</span><span class="p">,</span> <span class="n">s0</span><span class="p">,</span> <span class="n">s0</span><span class="p">)</span>
+    <span class="n">vmul</span><span class="p">(</span><span class="n">s1</span><span class="p">,</span> <span class="n">s1</span><span class="p">,</span> <span class="n">s1</span><span class="p">)</span>
+    <span class="n">vadd</span><span class="p">(</span><span class="n">s0</span><span class="p">,</span> <span class="n">s0</span><span class="p">,</span> <span class="n">s1</span><span class="p">)</span>
+    <span class="n">vstr</span><span class="p">(</span><span class="n">s0</span><span class="p">,</span> <span class="p">[</span><span class="n">r2</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+    <span class="n">add</span><span class="p">(</span><span class="n">r0</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+    <span class="n">add</span><span class="p">(</span><span class="n">r1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+    <span class="n">add</span><span class="p">(</span><span class="n">r2</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+    <span class="n">sub</span><span class="p">(</span><span class="n">r3</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">cmp</span><span class="p">(</span><span class="n">r3</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">bgt</span><span class="p">(</span><span class="n">LOOP</span><span class="p">)</span>
+
+
+<span class="nd">@micropython</span><span class="o">.</span><span class="n">asm_thumb</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_band_max</span><span class="p">(</span><span class="n">r0</span><span class="p">,</span> <span class="n">r1</span><span class="p">,</span> <span class="n">r2</span><span class="p">,</span> <span class="n">r3</span><span class="p">):</span>
+    <span class="c1"># out[b] = max(power[edges[b]] .. power[edges[b+1] - 1])</span>
+    <span class="c1"># r0 = &amp;power (float32)   r1 = &amp;edges (int32, bands + 1 bin indices)</span>
+    <span class="c1"># r2 = &amp;out (float32)     r3 = number of bands</span>
+    <span class="n">label</span><span class="p">(</span><span class="n">BAND</span><span class="p">)</span>
+    <span class="n">ldr</span><span class="p">(</span><span class="n">r4</span><span class="p">,</span> <span class="p">[</span><span class="n">r1</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>            <span class="c1"># lo bin</span>
+    <span class="n">ldr</span><span class="p">(</span><span class="n">r5</span><span class="p">,</span> <span class="p">[</span><span class="n">r1</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span>            <span class="c1"># hi bin, exclusive</span>
+    <span class="n">lsl</span><span class="p">(</span><span class="n">r6</span><span class="p">,</span> <span class="n">r4</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">add</span><span class="p">(</span><span class="n">r6</span><span class="p">,</span> <span class="n">r0</span><span class="p">,</span> <span class="n">r6</span><span class="p">)</span>             <span class="c1"># &amp;power[lo]</span>
+    <span class="n">vldr</span><span class="p">(</span><span class="n">s0</span><span class="p">,</span> <span class="p">[</span><span class="n">r6</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>           <span class="c1"># best so far</span>
+    <span class="n">add</span><span class="p">(</span><span class="n">r4</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">label</span><span class="p">(</span><span class="n">BIN</span><span class="p">)</span>
+    <span class="n">cmp</span><span class="p">(</span><span class="n">r4</span><span class="p">,</span> <span class="n">r5</span><span class="p">)</span>
+    <span class="n">bge</span><span class="p">(</span><span class="n">STORE</span><span class="p">)</span>
+    <span class="n">add</span><span class="p">(</span><span class="n">r6</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+    <span class="n">vldr</span><span class="p">(</span><span class="n">s1</span><span class="p">,</span> <span class="p">[</span><span class="n">r6</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+    <span class="n">vcmp</span><span class="p">(</span><span class="n">s1</span><span class="p">,</span> <span class="n">s0</span><span class="p">)</span>
+    <span class="n">vmrs</span><span class="p">(</span><span class="n">APSR_nzcv</span><span class="p">,</span> <span class="n">FPSCR</span><span class="p">)</span>
+    <span class="n">ble</span><span class="p">(</span><span class="n">NEXT</span><span class="p">)</span>
+    <span class="n">vmov</span><span class="p">(</span><span class="n">r7</span><span class="p">,</span> <span class="n">s1</span><span class="p">)</span>                <span class="c1"># no s-to-s move in asm_thumb, so go via r7</span>
+    <span class="n">vmov</span><span class="p">(</span><span class="n">s0</span><span class="p">,</span> <span class="n">r7</span><span class="p">)</span>
+    <span class="n">label</span><span class="p">(</span><span class="n">NEXT</span><span class="p">)</span>
+    <span class="n">add</span><span class="p">(</span><span class="n">r4</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">b</span><span class="p">(</span><span class="n">BIN</span><span class="p">)</span>
+    <span class="n">label</span><span class="p">(</span><span class="n">STORE</span><span class="p">)</span>
+    <span class="n">vstr</span><span class="p">(</span><span class="n">s0</span><span class="p">,</span> <span class="p">[</span><span class="n">r2</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+    <span class="n">add</span><span class="p">(</span><span class="n">r1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+    <span class="n">add</span><span class="p">(</span><span class="n">r2</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+    <span class="n">sub</span><span class="p">(</span><span class="n">r3</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">cmp</span><span class="p">(</span><span class="n">r3</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">bgt</span><span class="p">(</span><span class="n">BAND</span><span class="p">)</span>
+
+
+
+<span class="c1"># --- Setup ------------------------------------------------------------------</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">make_edges</span><span class="p">(</span><span class="n">count</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Bin indices bounding each band: log-spaced, at least one bin per band."""</span>
+    <span class="n">lo</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">F_LO</span> <span class="o">/</span> <span class="n">BIN_HZ</span><span class="p">)</span>
+    <span class="n">hi</span> <span class="o">=</span> <span class="n">N</span> <span class="o">//</span> <span class="mi">2</span>
+    <span class="n">e</span> <span class="o">=</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">lo</span> <span class="o">*</span> <span class="p">(</span><span class="n">hi</span> <span class="o">/</span> <span class="n">lo</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="n">b</span> <span class="o">/</span> <span class="n">count</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">count</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)]</span>
+    <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">count</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">e</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">e</span><span class="p">[</span><span class="n">b</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]:</span>
+            <span class="n">e</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="o">=</span> <span class="n">e</span><span class="p">[</span><span class="n">b</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="n">e</span><span class="p">[</span><span class="n">count</span><span class="p">]</span> <span class="o">=</span> <span class="n">hi</span>
+    <span class="k">return</span> <span class="n">e</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Bands</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""One way of slicing the spectrum: edges, the room's floors, live levels."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">count</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n</span> <span class="o">=</span> <span class="n">count</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">edge_list</span> <span class="o">=</span> <span class="n">make_edges</span><span class="p">(</span><span class="n">count</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">edges</span> <span class="o">=</span> <span class="n">array</span><span class="p">(</span><span class="s2">"i"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">edge_list</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">peak</span> <span class="o">=</span> <span class="n">array</span><span class="p">(</span><span class="s2">"f"</span><span class="p">,</span> <span class="nb">bytearray</span><span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">count</span><span class="p">))</span>   <span class="c1"># loudest bin's power</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">floors</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">]</span> <span class="o">*</span> <span class="n">count</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">up</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">]</span> <span class="o">*</span> <span class="n">count</span>                        <span class="c1"># dB above the floor</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_edges_a</span> <span class="o">=</span> <span class="n">addressof</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">edges</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_peak_a</span> <span class="o">=</span> <span class="n">addressof</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">peak</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">measure</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">_band_max</span><span class="p">(</span><span class="n">pw_a</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_edges_a</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_peak_a</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">levels</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Fill self.up; return (band, dB) of the band furthest above its floor."""</span>
+        <span class="n">best_b</span><span class="p">,</span> <span class="n">best_up</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mf">999.0</span>
+        <span class="n">up</span><span class="p">,</span> <span class="n">fl</span><span class="p">,</span> <span class="n">pk</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">up</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">floors</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">peak</span>
+        <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n</span><span class="p">):</span>
+            <span class="n">u</span> <span class="o">=</span> <span class="n">db</span><span class="p">(</span><span class="n">pk</span><span class="p">[</span><span class="n">b</span><span class="p">])</span> <span class="o">-</span> <span class="n">fl</span><span class="p">[</span><span class="n">b</span><span class="p">]</span>
+            <span class="n">up</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="o">=</span> <span class="n">u</span>
+            <span class="k">if</span> <span class="n">u</span> <span class="o">&gt;</span> <span class="n">best_up</span><span class="p">:</span>
+                <span class="n">best_b</span><span class="p">,</span> <span class="n">best_up</span> <span class="o">=</span> <span class="n">b</span><span class="p">,</span> <span class="n">u</span>
+        <span class="k">return</span> <span class="n">best_b</span><span class="p">,</span> <span class="n">best_up</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">peak_hz</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Loudest frequency inside band b, refined between bins."""</span>
+        <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">edge_list</span><span class="p">[</span><span class="n">b</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">edge_list</span><span class="p">[</span><span class="n">b</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="n">k</span> <span class="o">=</span> <span class="n">lo</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">lo</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">hi</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">power</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">power</span><span class="p">[</span><span class="n">k</span><span class="p">]:</span>
+                <span class="n">k</span> <span class="o">=</span> <span class="n">j</span>
+        <span class="k">if</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">k</span> <span class="o">&lt;</span> <span class="n">N</span> <span class="o">//</span> <span class="mi">2</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">a</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="n">db</span><span class="p">(</span><span class="n">power</span><span class="p">[</span><span class="n">k</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]),</span> <span class="n">db</span><span class="p">(</span><span class="n">power</span><span class="p">[</span><span class="n">k</span><span class="p">]),</span> <span class="n">db</span><span class="p">(</span><span class="n">power</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">])</span>
+            <span class="n">den</span> <span class="o">=</span> <span class="n">a</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">c</span> <span class="o">+</span> <span class="n">d</span>
+            <span class="k">if</span> <span class="n">den</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">return</span> <span class="p">(</span><span class="n">k</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">a</span> <span class="o">-</span> <span class="n">d</span><span class="p">)</span> <span class="o">/</span> <span class="n">den</span><span class="p">)</span> <span class="o">*</span> <span class="n">BIN_HZ</span>
+        <span class="k">return</span> <span class="n">k</span> <span class="o">*</span> <span class="n">BIN_HZ</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">make_labels</span><span class="p">(</span><span class="n">edges</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""(x, text) for each frequency label, placed under its bar."""</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">right</span> <span class="o">=</span> <span class="o">-</span><span class="mi">2</span>
+    <span class="k">for</span> <span class="n">hz</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">((</span><span class="mi">100</span><span class="p">,</span> <span class="s2">"100"</span><span class="p">),</span> <span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="s2">"200"</span><span class="p">),</span> <span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="s2">"500"</span><span class="p">),</span>
+                  <span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="s2">"1k"</span><span class="p">),</span> <span class="p">(</span><span class="mi">2000</span><span class="p">,</span> <span class="s2">"2k"</span><span class="p">),</span> <span class="p">(</span><span class="mi">5000</span><span class="p">,</span> <span class="s2">"5k"</span><span class="p">)):</span>
+        <span class="n">k</span> <span class="o">=</span> <span class="n">hz</span> <span class="o">/</span> <span class="n">BIN_HZ</span>
+        <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">BARS</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">edges</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">k</span> <span class="o">&lt;</span> <span class="n">edges</span><span class="p">[</span><span class="n">b</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]:</span>
+                <span class="n">x</span> <span class="o">=</span> <span class="n">b</span> <span class="o">*</span> <span class="n">BAR_W</span> <span class="o">+</span> <span class="n">BAR_W</span> <span class="o">//</span> <span class="mi">2</span> <span class="o">-</span> <span class="mi">4</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+                <span class="n">x</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">W</span> <span class="o">-</span> <span class="mi">8</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="n">x</span><span class="p">))</span>
+                <span class="k">if</span> <span class="n">x</span> <span class="o">&gt;=</span> <span class="n">right</span> <span class="o">+</span> <span class="mi">2</span><span class="p">:</span>          <span class="c1"># skip a label that would overlap</span>
+                    <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">x</span><span class="p">,</span> <span class="n">s</span><span class="p">))</span>
+                    <span class="n">right</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="mi">8</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+                <span class="k">break</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+
+<span class="n">spi</span> <span class="o">=</span> <span class="n">SPI</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">baudrate</span><span class="o">=</span><span class="mi">10_000_000</span><span class="p">,</span> <span class="n">sck</span><span class="o">=</span><span class="n">Pin</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">mosi</span><span class="o">=</span><span class="n">Pin</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="n">oled</span> <span class="o">=</span> <span class="n">ssd1306</span><span class="o">.</span><span class="n">SSD1306_SPI</span><span class="p">(</span><span class="n">W</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">spi</span><span class="p">,</span> <span class="n">Pin</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="n">Pin</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="n">Pin</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+
+<span class="n">mic</span> <span class="o">=</span> <span class="n">I2S</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">sck</span><span class="o">=</span><span class="n">Pin</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span> <span class="n">ws</span><span class="o">=</span><span class="n">Pin</span><span class="p">(</span><span class="mi">11</span><span class="p">),</span> <span class="n">sd</span><span class="o">=</span><span class="n">Pin</span><span class="p">(</span><span class="mi">12</span><span class="p">),</span> <span class="n">mode</span><span class="o">=</span><span class="n">I2S</span><span class="o">.</span><span class="n">RX</span><span class="p">,</span> <span class="n">bits</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span>
+          <span class="nb">format</span><span class="o">=</span><span class="n">I2S</span><span class="o">.</span><span class="n">MONO</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="n">RATE</span><span class="p">,</span> <span class="n">ibuf</span><span class="o">=</span><span class="n">MIC_BUFFER_BYTES</span><span class="p">)</span>
+
+<span class="n">btn_mode</span> <span class="o">=</span> <span class="n">Pin</span><span class="p">(</span><span class="n">MODE_PIN</span><span class="p">,</span> <span class="n">Pin</span><span class="o">.</span><span class="n">IN</span><span class="p">,</span> <span class="n">Pin</span><span class="o">.</span><span class="n">PULL_UP</span><span class="p">)</span>        <span class="c1"># a press reads 0</span>
+<span class="n">btn_select</span> <span class="o">=</span> <span class="n">Pin</span><span class="p">(</span><span class="n">SELECT_PIN</span><span class="p">,</span> <span class="n">Pin</span><span class="o">.</span><span class="n">IN</span><span class="p">,</span> <span class="n">Pin</span><span class="o">.</span><span class="n">PULL_UP</span><span class="p">)</span>
+
+<span class="n">fft</span> <span class="o">=</span> <span class="n">FFT</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>
+<span class="n">re</span><span class="p">,</span> <span class="n">im</span> <span class="o">=</span> <span class="n">fft</span><span class="o">.</span><span class="n">make_buffers</span><span class="p">()</span>
+<span class="n">window</span> <span class="o">=</span> <span class="n">array</span><span class="p">(</span><span class="s2">"f"</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.5</span> <span class="o">-</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">i</span> <span class="o">/</span> <span class="n">N</span><span class="p">)</span>
+                     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N</span><span class="p">)])</span>       <span class="c1"># periodic Hann: DC stays in bins 0-1</span>
+<span class="n">power</span> <span class="o">=</span> <span class="n">array</span><span class="p">(</span><span class="s2">"f"</span><span class="p">,</span> <span class="nb">bytearray</span><span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="p">(</span><span class="n">N</span> <span class="o">//</span> <span class="mi">2</span><span class="p">)))</span>
+<span class="n">re_a</span> <span class="o">=</span> <span class="n">addressof</span><span class="p">(</span><span class="n">re</span><span class="p">)</span>
+<span class="n">im_a</span> <span class="o">=</span> <span class="n">addressof</span><span class="p">(</span><span class="n">im</span><span class="p">)</span>
+<span class="n">win_a</span> <span class="o">=</span> <span class="n">addressof</span><span class="p">(</span><span class="n">window</span><span class="p">)</span>
+<span class="n">pw_a</span> <span class="o">=</span> <span class="n">addressof</span><span class="p">(</span><span class="n">power</span><span class="p">)</span>
+
+<span class="n">bars</span> <span class="o">=</span> <span class="n">Bands</span><span class="p">(</span><span class="n">BARS</span><span class="p">)</span>
+<span class="n">rows</span> <span class="o">=</span> <span class="n">Bands</span><span class="p">(</span><span class="n">WF_ROWS</span><span class="p">)</span>
+<span class="n">LABELS</span> <span class="o">=</span> <span class="n">make_labels</span><span class="p">(</span><span class="n">bars</span><span class="o">.</span><span class="n">edge_list</span><span class="p">)</span>
+
+<span class="c1"># Two half-frame buffers of raw 32-bit microphone words, swapped every frame:</span>
+<span class="c1"># the window covers the older half then the newer one, so nothing is copied.</span>
+<span class="n">HALF</span> <span class="o">=</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">HOP</span>
+<span class="n">bufs</span> <span class="o">=</span> <span class="p">[</span><span class="n">array</span><span class="p">(</span><span class="s2">"i"</span><span class="p">,</span> <span class="nb">bytearray</span><span class="p">(</span><span class="n">HALF</span><span class="p">)),</span> <span class="n">array</span><span class="p">(</span><span class="s2">"i"</span><span class="p">,</span> <span class="nb">bytearray</span><span class="p">(</span><span class="n">HALF</span><span class="p">))]</span>
+<span class="n">views</span> <span class="o">=</span> <span class="p">[</span><span class="nb">memoryview</span><span class="p">(</span><span class="n">bufs</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">memoryview</span><span class="p">(</span><span class="n">bufs</span><span class="p">[</span><span class="mi">1</span><span class="p">])]</span>
+<span class="n">ctrl_old</span> <span class="o">=</span> <span class="n">array</span><span class="p">(</span><span class="s2">"i"</span><span class="p">,</span> <span class="p">[</span><span class="n">HOP</span><span class="p">,</span> <span class="n">im_a</span><span class="p">])</span>
+<span class="n">ctrl_new</span> <span class="o">=</span> <span class="n">array</span><span class="p">(</span><span class="s2">"i"</span><span class="p">,</span> <span class="p">[</span><span class="n">HOP</span><span class="p">,</span> <span class="n">im_a</span> <span class="o">+</span> <span class="n">HALF</span><span class="p">])</span>
+<span class="n">ctrl_old_a</span> <span class="o">=</span> <span class="n">addressof</span><span class="p">(</span><span class="n">ctrl_old</span><span class="p">)</span>
+<span class="n">ctrl_new_a</span> <span class="o">=</span> <span class="n">addressof</span><span class="p">(</span><span class="n">ctrl_new</span><span class="p">)</span>
+
+<span class="n">heights</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">BARS</span>
+<span class="n">peaks</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">BARS</span>
+<span class="n">hold</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">BARS</span>
+
+<span class="n">_big</span> <span class="o">=</span> <span class="n">framebuf</span><span class="o">.</span><span class="n">FrameBuffer</span><span class="p">(</span><span class="nb">bytearray</span><span class="p">(</span><span class="mi">32</span><span class="p">),</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">framebuf</span><span class="o">.</span><span class="n">MONO_VLSB</span><span class="p">)</span>
+<span class="n">NOTE_NAMES</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"C"</span><span class="p">,</span> <span class="s2">"C#"</span><span class="p">,</span> <span class="s2">"D"</span><span class="p">,</span> <span class="s2">"D#"</span><span class="p">,</span> <span class="s2">"E"</span><span class="p">,</span> <span class="s2">"F"</span><span class="p">,</span> <span class="s2">"F#"</span><span class="p">,</span> <span class="s2">"G"</span><span class="p">,</span> <span class="s2">"G#"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">,</span> <span class="s2">"A#"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">)</span>
+<span class="n">LOG2</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">read_half</span><span class="p">(</span><span class="n">i</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Block until HOP fresh samples fill buffer i."""</span>
+    <span class="n">mv</span> <span class="o">=</span> <span class="n">views</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+    <span class="n">got</span> <span class="o">=</span> <span class="n">mic</span><span class="o">.</span><span class="n">readinto</span><span class="p">(</span><span class="n">mv</span><span class="p">)</span>
+    <span class="k">while</span> <span class="n">got</span> <span class="o">&lt;</span> <span class="n">HALF</span><span class="p">:</span>
+        <span class="n">got</span> <span class="o">+=</span> <span class="n">mic</span><span class="o">.</span><span class="n">readinto</span><span class="p">(</span><span class="n">mv</span><span class="p">[</span><span class="n">got</span> <span class="o">//</span> <span class="mi">4</span><span class="p">:])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">analyze</span><span class="p">(</span><span class="n">old</span><span class="p">,</span> <span class="n">new</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Window, FFT and power spectrum for one frame. Returns the FFT time in us."""</span>
+    <span class="n">_window</span><span class="p">(</span><span class="n">addressof</span><span class="p">(</span><span class="n">bufs</span><span class="p">[</span><span class="n">old</span><span class="p">]),</span> <span class="n">re_a</span><span class="p">,</span> <span class="n">win_a</span><span class="p">,</span> <span class="n">ctrl_old_a</span><span class="p">)</span>
+    <span class="n">_window</span><span class="p">(</span><span class="n">addressof</span><span class="p">(</span><span class="n">bufs</span><span class="p">[</span><span class="n">new</span><span class="p">]),</span> <span class="n">re_a</span> <span class="o">+</span> <span class="n">HALF</span><span class="p">,</span> <span class="n">win_a</span> <span class="o">+</span> <span class="n">HALF</span><span class="p">,</span> <span class="n">ctrl_new_a</span><span class="p">)</span>
+    <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">ticks_us</span><span class="p">()</span>
+    <span class="n">fft</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">re</span><span class="p">,</span> <span class="n">im</span><span class="p">)</span>
+    <span class="n">t1</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">ticks_us</span><span class="p">()</span>
+    <span class="n">_power</span><span class="p">(</span><span class="n">re_a</span><span class="p">,</span> <span class="n">im_a</span><span class="p">,</span> <span class="n">pw_a</span><span class="p">,</span> <span class="n">N</span> <span class="o">//</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">time</span><span class="o">.</span><span class="n">ticks_diff</span><span class="p">(</span><span class="n">t1</span><span class="p">,</span> <span class="n">t0</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">db</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
+    <span class="k">return</span> <span class="mf">10.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">p</span> <span class="o">+</span> <span class="mf">1.0</span><span class="p">)</span>       <span class="c1"># +1 keeps log() finite in silence</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">splash</span><span class="p">(</span><span class="n">lines</span><span class="p">):</span>
+    <span class="n">oled</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">lines</span><span class="p">):</span>
+        <span class="n">oled</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="p">(</span><span class="n">W</span> <span class="o">-</span> <span class="mi">8</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">))</span> <span class="o">//</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">8</span> <span class="o">+</span> <span class="mi">12</span> <span class="o">*</span> <span class="n">i</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">oled</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">big_text</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Draw s at k times the normal 8 px font size."""</span>
+    <span class="n">_big</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">_big</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">8</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)):</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">8</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">_big</span><span class="o">.</span><span class="n">pixel</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">):</span>
+                <span class="n">oled</span><span class="o">.</span><span class="n">fill_rect</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">i</span> <span class="o">*</span> <span class="n">k</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="n">j</span> <span class="o">*</span> <span class="n">k</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+
+<span class="c1"># --- The four views ---------------------------------------------------------</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">header</span><span class="p">(</span><span class="n">left</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Top line: a mode banner, or the readout on the left and FFT time on the right."""</span>
+    <span class="n">oled</span><span class="o">.</span><span class="n">fill_rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="n">TOP</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">frames</span> <span class="o">&lt;</span> <span class="n">banner_until</span><span class="p">:</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="n">MODES</span><span class="p">[</span><span class="n">mode</span><span class="p">]</span>
+        <span class="n">oled</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="p">(</span><span class="n">W</span> <span class="o">-</span> <span class="mi">8</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">name</span><span class="p">))</span> <span class="o">//</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">oled</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">oled</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">fft_text</span><span class="p">,</span> <span class="n">W</span> <span class="o">-</span> <span class="mi">8</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">fft_text</span><span class="p">),</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">draw_bars</span><span class="p">():</span>
+    <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">BARS</span><span class="p">):</span>
+        <span class="n">h</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">bars</span><span class="o">.</span><span class="n">up</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="o">*</span> <span class="n">px_per_db</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">h</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">h</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">elif</span> <span class="n">h</span> <span class="o">&gt;</span> <span class="n">BAR_H</span><span class="p">:</span>
+            <span class="n">h</span> <span class="o">=</span> <span class="n">BAR_H</span>
+        <span class="n">heights</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="o">=</span> <span class="n">h</span>
+        <span class="k">if</span> <span class="n">h</span> <span class="o">&gt;=</span> <span class="n">peaks</span><span class="p">[</span><span class="n">b</span><span class="p">]:</span>
+            <span class="n">peaks</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="o">=</span> <span class="n">h</span>
+            <span class="n">hold</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="o">=</span> <span class="n">PEAK_HOLD</span>
+        <span class="k">elif</span> <span class="n">hold</span><span class="p">[</span><span class="n">b</span><span class="p">]:</span>
+            <span class="n">hold</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="o">-=</span> <span class="mi">1</span>
+        <span class="k">elif</span> <span class="n">peaks</span><span class="p">[</span><span class="n">b</span><span class="p">]:</span>
+            <span class="n">peaks</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="o">-=</span> <span class="mi">1</span>
+    <span class="n">oled</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">header</span><span class="p">(</span><span class="n">hz_text</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">BARS</span><span class="p">):</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">b</span> <span class="o">*</span> <span class="n">BAR_W</span>
+        <span class="n">h</span> <span class="o">=</span> <span class="n">heights</span><span class="p">[</span><span class="n">b</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">h</span><span class="p">:</span>
+            <span class="n">oled</span><span class="o">.</span><span class="n">fill_rect</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">BASE</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">h</span><span class="p">,</span> <span class="n">BAR_W</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">peaks</span><span class="p">[</span><span class="n">b</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">p</span> <span class="o">&gt;</span> <span class="n">h</span><span class="p">:</span>
+            <span class="n">oled</span><span class="o">.</span><span class="n">hline</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">BASE</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">p</span><span class="p">,</span> <span class="n">BAR_W</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">oled</span><span class="o">.</span><span class="n">hline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">BASE</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">LABELS</span><span class="p">:</span>
+        <span class="n">oled</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">LABEL_Y</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">draw_waterfall</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Scroll everything left one pixel and paint the newest spectrum at the right.</span>
+
+<span class="sd">    Each band is one row, lowest pitch at the bottom. A 1-bit screen has no</span>
+<span class="sd">    grey, so loudness is shaded with patterns: solid, every other pixel, then</span>
+<span class="sd">    every fourth pixel.</span>
+<span class="sd">    """</span>
+    <span class="n">oled</span><span class="o">.</span><span class="n">scroll</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">W</span> <span class="o">-</span> <span class="mi">1</span>
+    <span class="n">oled</span><span class="o">.</span><span class="n">vline</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">TOP</span><span class="p">,</span> <span class="n">WF_ROWS</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">solid</span><span class="p">,</span> <span class="n">half</span><span class="p">,</span> <span class="n">quarter</span> <span class="o">=</span> <span class="n">WF_LEVELS</span>
+    <span class="n">odd</span> <span class="o">=</span> <span class="n">frames</span> <span class="o">&amp;</span> <span class="mi">1</span>
+    <span class="n">up</span> <span class="o">=</span> <span class="n">rows</span><span class="o">.</span><span class="n">up</span>
+    <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">WF_ROWS</span><span class="p">):</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="n">up</span><span class="p">[</span><span class="n">r</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">u</span> <span class="o">&gt;</span> <span class="n">solid</span> <span class="ow">or</span> <span class="p">(</span><span class="n">u</span> <span class="o">&gt;</span> <span class="n">half</span> <span class="ow">and</span> <span class="p">(</span><span class="n">r</span> <span class="o">+</span> <span class="n">odd</span><span class="p">)</span> <span class="o">&amp;</span> <span class="mi">1</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="n">u</span> <span class="o">&gt;</span> <span class="n">quarter</span> <span class="ow">and</span> <span class="ow">not</span> <span class="p">(</span><span class="n">r</span> <span class="o">&amp;</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">odd</span><span class="p">)):</span>
+            <span class="n">oled</span><span class="o">.</span><span class="n">pixel</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">H</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">r</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">header</span><span class="p">(</span><span class="n">hz_text</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">draw_note</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""The loudest pitch as a note name, with a needle showing how far off it is."""</span>
+    <span class="n">oled</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">header</span><span class="p">(</span><span class="n">hz_text</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">hz_value</span><span class="p">:</span>
+        <span class="n">big_text</span><span class="p">(</span><span class="s2">"--"</span><span class="p">,</span> <span class="p">(</span><span class="n">W</span> <span class="o">-</span> <span class="mi">48</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+        <span class="k">return</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="mi">12</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">hz_value</span> <span class="o">/</span> <span class="mi">440</span><span class="p">)</span> <span class="o">/</span> <span class="n">LOG2</span> <span class="o">+</span> <span class="mi">69</span>       <span class="c1"># MIDI note number</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">)</span>
+    <span class="n">cents</span> <span class="o">=</span> <span class="nb">int</span><span class="p">((</span><span class="n">n</span> <span class="o">-</span> <span class="n">m</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">NOTE_NAMES</span><span class="p">[</span><span class="n">m</span> <span class="o">%</span> <span class="mi">12</span><span class="p">]</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">m</span> <span class="o">//</span> <span class="mi">12</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">big_text</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="p">(</span><span class="n">W</span> <span class="o">-</span> <span class="mi">24</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">name</span><span class="p">))</span> <span class="o">//</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">13</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="mi">46</span>
+    <span class="n">oled</span><span class="o">.</span><span class="n">hline</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">W</span> <span class="o">-</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">(</span><span class="o">-</span><span class="mi">50</span><span class="p">,</span> <span class="o">-</span><span class="mi">25</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">50</span><span class="p">):</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="mi">5</span> <span class="k">if</span> <span class="n">c</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">2</span>
+        <span class="n">oled</span><span class="o">.</span><span class="n">vline</span><span class="p">(</span><span class="mi">64</span> <span class="o">+</span> <span class="n">c</span> <span class="o">*</span> <span class="mi">6</span> <span class="o">//</span> <span class="mi">5</span><span class="p">,</span> <span class="n">y</span> <span class="o">-</span> <span class="n">t</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">t</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">nx</span> <span class="o">=</span> <span class="mi">64</span> <span class="o">+</span> <span class="n">cents</span> <span class="o">*</span> <span class="mi">6</span> <span class="o">//</span> <span class="mi">5</span>
+    <span class="n">oled</span><span class="o">.</span><span class="n">fill_rect</span><span class="p">(</span><span class="n">nx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">y</span> <span class="o">-</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="s2">"in tune"</span> <span class="k">if</span> <span class="o">-</span><span class="mi">5</span> <span class="o">&lt;=</span> <span class="n">cents</span> <span class="o">&lt;=</span> <span class="mi">5</span> <span class="k">else</span> <span class="s2">"</span><span class="si">%+d</span><span class="s2"> cents"</span> <span class="o">%</span> <span class="n">cents</span>
+    <span class="n">oled</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="p">(</span><span class="n">W</span> <span class="o">-</span> <span class="mi">8</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">))</span> <span class="o">//</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">56</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">draw_scope</span><span class="p">(</span><span class="n">raw</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The newest 10 ms of the raw waveform, triggered on a rising crossing."""</span>
+    <span class="k">global</span> <span class="n">scope_peak</span>
+    <span class="n">oled</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">header</span><span class="p">(</span><span class="n">hz_text</span><span class="p">)</span>
+    <span class="n">v</span> <span class="o">=</span> <span class="p">[</span><span class="n">w</span> <span class="o">&gt;&gt;</span> <span class="mi">8</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">raw</span><span class="p">]</span>
+    <span class="n">dc</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="o">//</span> <span class="n">HOP</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">HOP</span> <span class="o">-</span> <span class="n">SCOPE_W</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">v</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">dc</span> <span class="o">&lt;=</span> <span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="p">]:</span>
+            <span class="n">start</span> <span class="o">=</span> <span class="n">i</span>
+            <span class="k">break</span>
+    <span class="n">lo</span> <span class="o">=</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">dc</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">start</span> <span class="o">+</span> <span class="n">SCOPE_W</span><span class="p">):</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">s</span> <span class="o">&lt;</span> <span class="n">lo</span><span class="p">:</span>
+            <span class="n">lo</span> <span class="o">=</span> <span class="n">s</span>
+        <span class="k">elif</span> <span class="n">s</span> <span class="o">&gt;</span> <span class="n">hi</span><span class="p">:</span>
+            <span class="n">hi</span> <span class="o">=</span> <span class="n">s</span>
+    <span class="n">pk</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">hi</span> <span class="o">-</span> <span class="n">dc</span><span class="p">,</span> <span class="n">dc</span> <span class="o">-</span> <span class="n">lo</span><span class="p">,</span> <span class="n">SCOPE_MIN</span><span class="p">)</span>
+    <span class="n">scope_peak</span> <span class="o">=</span> <span class="n">pk</span> <span class="k">if</span> <span class="n">pk</span> <span class="o">&gt;</span> <span class="n">scope_peak</span> <span class="k">else</span> <span class="n">scope_peak</span> <span class="o">*</span> <span class="mf">0.95</span> <span class="o">+</span> <span class="n">pk</span> <span class="o">*</span> <span class="mf">0.05</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">SCOPE_HALF</span> <span class="o">/</span> <span class="n">scope_peak</span>
+    <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="mi">4</span><span class="p">):</span>
+        <span class="n">oled</span><span class="o">.</span><span class="n">pixel</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">SCOPE_MID</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>                       <span class="c1"># dotted centre line</span>
+    <span class="n">prev</span> <span class="o">=</span> <span class="n">SCOPE_MID</span> <span class="o">-</span> <span class="nb">int</span><span class="p">((</span><span class="n">v</span><span class="p">[</span><span class="n">start</span><span class="p">]</span> <span class="o">-</span> <span class="n">dc</span><span class="p">)</span> <span class="o">*</span> <span class="n">k</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">SCOPE_W</span><span class="p">):</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">SCOPE_MID</span> <span class="o">-</span> <span class="nb">int</span><span class="p">((</span><span class="n">v</span><span class="p">[</span><span class="n">start</span> <span class="o">+</span> <span class="n">x</span><span class="p">]</span> <span class="o">-</span> <span class="n">dc</span><span class="p">)</span> <span class="o">*</span> <span class="n">k</span><span class="p">)</span>
+        <span class="n">oled</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">prev</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">prev</span> <span class="o">=</span> <span class="n">y</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">freeze_banner</span><span class="p">():</span>
+    <span class="n">oled</span><span class="o">.</span><span class="n">fill_rect</span><span class="p">(</span><span class="n">W</span> <span class="o">-</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">oled</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"HOLD"</span><span class="p">,</span> <span class="n">W</span> <span class="o">-</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">oled</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+
+<span class="c1"># --- Measure the room -------------------------------------------------------</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">measure_room</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Listen for CAL_FRAMES frames and set every band's floor from the result."""</span>
+    <span class="k">global</span> <span class="n">old</span><span class="p">,</span> <span class="n">new</span>
+    <span class="n">splash</span><span class="p">([</span><span class="s2">"Real-time FFT"</span><span class="p">,</span> <span class="s2">"512-pt, ARM asm"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">"listening to"</span><span class="p">,</span> <span class="s2">"the room..."</span><span class="p">])</span>
+    <span class="n">sums</span> <span class="o">=</span> <span class="p">[[</span><span class="mf">0.0</span><span class="p">]</span> <span class="o">*</span> <span class="n">bars</span><span class="o">.</span><span class="n">n</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">]</span> <span class="o">*</span> <span class="n">rows</span><span class="o">.</span><span class="n">n</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">CAL_FRAMES</span><span class="p">):</span>
+        <span class="n">read_half</span><span class="p">(</span><span class="n">new</span><span class="p">)</span>
+        <span class="n">analyze</span><span class="p">(</span><span class="n">old</span><span class="p">,</span> <span class="n">new</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">bs</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">((</span><span class="n">bars</span><span class="p">,</span> <span class="n">sums</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">sums</span><span class="p">[</span><span class="mi">1</span><span class="p">])):</span>
+            <span class="n">bs</span><span class="o">.</span><span class="n">measure</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">bs</span><span class="o">.</span><span class="n">n</span><span class="p">):</span>
+                <span class="n">s</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="o">+=</span> <span class="n">db</span><span class="p">(</span><span class="n">bs</span><span class="o">.</span><span class="n">peak</span><span class="p">[</span><span class="n">b</span><span class="p">])</span>
+        <span class="n">old</span><span class="p">,</span> <span class="n">new</span> <span class="o">=</span> <span class="n">new</span><span class="p">,</span> <span class="n">old</span>
+    <span class="k">for</span> <span class="n">bs</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">((</span><span class="n">bars</span><span class="p">,</span> <span class="n">sums</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">sums</span><span class="p">[</span><span class="mi">1</span><span class="p">])):</span>
+        <span class="n">room</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span> <span class="o">/</span> <span class="n">CAL_FRAMES</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">s</span><span class="p">]</span>
+        <span class="n">typical</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">room</span><span class="p">)[</span><span class="n">bs</span><span class="o">.</span><span class="n">n</span> <span class="o">//</span> <span class="mi">2</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">bs</span><span class="o">.</span><span class="n">n</span><span class="p">):</span>
+            <span class="n">bs</span><span class="o">.</span><span class="n">floors</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">room</span><span class="p">[</span><span class="n">b</span><span class="p">],</span> <span class="n">typical</span><span class="p">)</span> <span class="o">+</span> <span class="n">FLOOR_MARGIN_DB</span>
+    <span class="n">room</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span> <span class="o">/</span> <span class="n">CAL_FRAMES</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">sums</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+    <span class="n">typical</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">room</span><span class="p">)[</span><span class="n">BARS</span> <span class="o">//</span> <span class="mi">2</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"room noise by bar (dB): "</span> <span class="o">+</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s2">"</span><span class="si">%.0f</span><span class="s2">"</span> <span class="o">%</span> <span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">room</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"floor </span><span class="si">%.1f</span><span class="s2"> dB (typical bar + </span><span class="si">%.0f</span><span class="s2">); </span><span class="si">%d</span><span class="s2"> noisier bar(s) get their own"</span>
+          <span class="o">%</span> <span class="p">(</span><span class="n">typical</span> <span class="o">+</span> <span class="n">FLOOR_MARGIN_DB</span><span class="p">,</span> <span class="n">FLOOR_MARGIN_DB</span><span class="p">,</span>
+             <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">room</span> <span class="k">if</span> <span class="n">r</span> <span class="o">&gt;</span> <span class="n">typical</span><span class="p">)))</span>
+    <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">BARS</span><span class="p">):</span>
+        <span class="n">peaks</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="o">=</span> <span class="n">hold</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">oled</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="si">%s</span><span class="s2"> v</span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">PROGRAM</span><span class="p">,</span> <span class="n">VERSION</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"N=</span><span class="si">%d</span><span class="s2">, hop=</span><span class="si">%d</span><span class="s2">, </span><span class="si">%d</span><span class="s2"> Hz -&gt; </span><span class="si">%.0f</span><span class="s2"> Hz bins, </span><span class="si">%.0f</span><span class="s2"> frames/s"</span>
+      <span class="o">%</span> <span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">HOP</span><span class="p">,</span> <span class="n">RATE</span><span class="p">,</span> <span class="n">BIN_HZ</span><span class="p">,</span> <span class="n">RATE</span> <span class="o">/</span> <span class="n">HOP</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"modes: "</span> <span class="o">+</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">MODES</span><span class="p">)</span> <span class="o">+</span> <span class="s2">".  MODE = next mode, SELECT = freeze, "</span>
+      <span class="s2">"hold SELECT = re-measure the room"</span><span class="p">)</span>
+
+<span class="n">old</span><span class="p">,</span> <span class="n">new</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>                          <span class="c1"># let the mic settle</span>
+    <span class="n">read_half</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">read_half</span><span class="p">(</span><span class="n">old</span><span class="p">)</span>
+<span class="n">frames</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">banner_until</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">mode</span> <span class="o">=</span> <span class="n">START_MODE</span>
+<span class="n">measure_room</span><span class="p">()</span>
+<span class="n">px_per_db</span> <span class="o">=</span> <span class="n">BAR_H</span> <span class="o">/</span> <span class="n">RANGE_DB</span>
+
+<span class="c1"># --- Run --------------------------------------------------------------------</span>
+
+<span class="n">hz_text</span> <span class="o">=</span> <span class="s2">"    Hz"</span>
+<span class="n">hz_value</span> <span class="o">=</span> <span class="mf">0.0</span>
+<span class="n">fft_text</span> <span class="o">=</span> <span class="s2">""</span>
+<span class="n">fft_us_sum</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">fft_us_n</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">scope_peak</span> <span class="o">=</span> <span class="n">SCOPE_MIN</span>
+<span class="n">frozen</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="n">last_mode_btn</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">select_frames</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">t_read</span> <span class="o">=</span> <span class="n">t_dsp</span> <span class="o">=</span> <span class="n">t_draw</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">report_frames</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">last_report</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">ticks_ms</span><span class="p">()</span>
+<span class="n">banner_until</span> <span class="o">=</span> <span class="n">BANNER_FRAMES</span>
+<span class="n">gc</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="k">while</span> <span class="n">MAX_FRAMES</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">frames</span> <span class="o">&lt;</span> <span class="n">MAX_FRAMES</span><span class="p">:</span>
+        <span class="n">ta</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">ticks_us</span><span class="p">()</span>
+        <span class="n">read_half</span><span class="p">(</span><span class="n">new</span><span class="p">)</span>
+        <span class="n">tb</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">ticks_us</span><span class="p">()</span>
+        <span class="n">us</span> <span class="o">=</span> <span class="n">analyze</span><span class="p">(</span><span class="n">old</span><span class="p">,</span> <span class="n">new</span><span class="p">)</span>
+        <span class="n">newest</span> <span class="o">=</span> <span class="n">bufs</span><span class="p">[</span><span class="n">new</span><span class="p">]</span>
+        <span class="n">old</span><span class="p">,</span> <span class="n">new</span> <span class="o">=</span> <span class="n">new</span><span class="p">,</span> <span class="n">old</span>
+
+        <span class="c1"># Buttons, polled once a frame. 20 ms between looks also debounces them.</span>
+        <span class="n">b</span> <span class="o">=</span> <span class="n">btn_mode</span><span class="o">.</span><span class="n">value</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">last_mode_btn</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">b</span><span class="p">:</span>
+            <span class="n">mode</span> <span class="o">=</span> <span class="p">(</span><span class="n">mode</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="nb">len</span><span class="p">(</span><span class="n">MODES</span><span class="p">)</span>
+            <span class="n">banner_until</span> <span class="o">=</span> <span class="n">frames</span> <span class="o">+</span> <span class="n">BANNER_FRAMES</span>
+            <span class="n">frozen</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="n">oled</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">last_mode_btn</span> <span class="o">=</span> <span class="n">b</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">btn_select</span><span class="o">.</span><span class="n">value</span><span class="p">():</span>
+            <span class="n">select_frames</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">if</span> <span class="n">select_frames</span> <span class="o">==</span> <span class="n">HOLD_FRAMES</span><span class="p">:</span>
+                <span class="n">frozen</span> <span class="o">=</span> <span class="kc">False</span>
+                <span class="n">measure_room</span><span class="p">()</span>
+                <span class="n">banner_until</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">elif</span> <span class="n">select_frames</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">select_frames</span> <span class="o">&lt;</span> <span class="n">HOLD_FRAMES</span><span class="p">:</span>
+                <span class="n">frozen</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">frozen</span>
+                <span class="k">if</span> <span class="n">frozen</span><span class="p">:</span>
+                    <span class="n">freeze_banner</span><span class="p">()</span>
+            <span class="n">select_frames</span> <span class="o">=</span> <span class="mi">0</span>
+
+        <span class="n">bs</span> <span class="o">=</span> <span class="n">rows</span> <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="n">WATERFALL_MODE</span> <span class="k">else</span> <span class="n">bars</span>
+        <span class="n">bs</span><span class="o">.</span><span class="n">measure</span><span class="p">()</span>
+        <span class="n">best_b</span><span class="p">,</span> <span class="n">best_up</span> <span class="o">=</span> <span class="n">bs</span><span class="o">.</span><span class="n">levels</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">best_up</span> <span class="o">&gt;</span> <span class="n">PEAK_SHOW_DB</span><span class="p">:</span>
+            <span class="n">hz_value</span> <span class="o">=</span> <span class="n">bs</span><span class="o">.</span><span class="n">peak_hz</span><span class="p">(</span><span class="n">best_b</span><span class="p">)</span>
+            <span class="n">hz_text</span> <span class="o">=</span> <span class="s2">"</span><span class="si">%4d</span><span class="s2">Hz"</span> <span class="o">%</span> <span class="nb">int</span><span class="p">(</span><span class="n">hz_value</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">hz_value</span> <span class="o">=</span> <span class="mf">0.0</span>
+            <span class="n">hz_text</span> <span class="o">=</span> <span class="s2">"  --Hz"</span>
+
+        <span class="n">fft_us_sum</span> <span class="o">+=</span> <span class="n">us</span>
+        <span class="n">fft_us_n</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="n">fft_us_n</span> <span class="o">==</span> <span class="mi">25</span><span class="p">:</span>
+            <span class="n">avg</span> <span class="o">=</span> <span class="n">fft_us_sum</span> <span class="o">/</span> <span class="n">fft_us_n</span>
+            <span class="n">fft_text</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"FFT </span><span class="si">%d</span><span class="s2">us"</span> <span class="o">%</span> <span class="n">avg</span><span class="p">)</span> <span class="k">if</span> <span class="n">avg</span> <span class="o">&lt;</span> <span class="mi">1000</span> <span class="k">else</span> <span class="p">(</span><span class="s2">"FFT </span><span class="si">%.1f</span><span class="s2">ms"</span> <span class="o">%</span> <span class="p">(</span><span class="n">avg</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">))</span>
+            <span class="n">fft_us_sum</span> <span class="o">=</span> <span class="n">fft_us_n</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">tc</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">ticks_us</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">frozen</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="n">BARS_MODE</span><span class="p">:</span>
+                <span class="n">draw_bars</span><span class="p">()</span>
+            <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="n">WATERFALL_MODE</span><span class="p">:</span>
+                <span class="n">draw_waterfall</span><span class="p">()</span>
+            <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="n">NOTE_MODE</span><span class="p">:</span>
+                <span class="n">draw_note</span><span class="p">()</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">draw_scope</span><span class="p">(</span><span class="n">newest</span><span class="p">)</span>
+            <span class="n">oled</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+        <span class="n">td</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">ticks_us</span><span class="p">()</span>
+
+        <span class="n">t_read</span> <span class="o">+=</span> <span class="n">time</span><span class="o">.</span><span class="n">ticks_diff</span><span class="p">(</span><span class="n">tb</span><span class="p">,</span> <span class="n">ta</span><span class="p">)</span>
+        <span class="n">t_dsp</span> <span class="o">+=</span> <span class="n">time</span><span class="o">.</span><span class="n">ticks_diff</span><span class="p">(</span><span class="n">tc</span><span class="p">,</span> <span class="n">tb</span><span class="p">)</span>
+        <span class="n">t_draw</span> <span class="o">+=</span> <span class="n">time</span><span class="o">.</span><span class="n">ticks_diff</span><span class="p">(</span><span class="n">td</span><span class="p">,</span> <span class="n">tc</span><span class="p">)</span>
+        <span class="n">frames</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">report_frames</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="n">frames</span> <span class="o">%</span> <span class="mi">25</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">gc</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
+
+        <span class="n">now</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">ticks_ms</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">time</span><span class="o">.</span><span class="n">ticks_diff</span><span class="p">(</span><span class="n">now</span><span class="p">,</span> <span class="n">last_report</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">REPORT_MS</span><span class="p">:</span>
+            <span class="n">secs</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">ticks_diff</span><span class="p">(</span><span class="n">now</span><span class="p">,</span> <span class="n">last_report</span><span class="p">)</span> <span class="o">/</span> <span class="mi">1000</span>
+            <span class="n">work</span> <span class="o">=</span> <span class="p">(</span><span class="n">t_dsp</span> <span class="o">+</span> <span class="n">t_draw</span><span class="p">)</span> <span class="o">/</span> <span class="n">report_frames</span> <span class="o">/</span> <span class="mi">1000</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="si">%-9s</span><span class="s2"> </span><span class="si">%5.1f</span><span class="s2"> fps | wait </span><span class="si">%4.1f</span><span class="s2"> ms  dsp </span><span class="si">%4.1f</span><span class="s2"> ms  draw </span><span class="si">%4.1f</span><span class="s2"> ms | "</span>
+                  <span class="s2">"work </span><span class="si">%4.1f</span><span class="s2"> of </span><span class="si">%.0f</span><span class="s2"> ms | </span><span class="si">%s</span><span class="s2"> | </span><span class="si">%s%s</span><span class="s2">"</span>
+                  <span class="o">%</span> <span class="p">(</span><span class="n">MODES</span><span class="p">[</span><span class="n">mode</span><span class="p">],</span> <span class="n">report_frames</span> <span class="o">/</span> <span class="n">secs</span><span class="p">,</span>
+                     <span class="n">t_read</span> <span class="o">/</span> <span class="n">report_frames</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">,</span> <span class="n">t_dsp</span> <span class="o">/</span> <span class="n">report_frames</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">,</span>
+                     <span class="n">t_draw</span> <span class="o">/</span> <span class="n">report_frames</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">,</span> <span class="n">work</span><span class="p">,</span> <span class="n">HOP</span> <span class="o">*</span> <span class="mi">1000</span> <span class="o">/</span> <span class="n">RATE</span><span class="p">,</span>
+                     <span class="n">fft_text</span><span class="p">,</span> <span class="n">hz_text</span><span class="o">.</span><span class="n">strip</span><span class="p">(),</span> <span class="s2">" (frozen)"</span> <span class="k">if</span> <span class="n">frozen</span> <span class="k">else</span> <span class="s2">""</span><span class="p">))</span>
+            <span class="n">t_read</span> <span class="o">=</span> <span class="n">t_dsp</span> <span class="o">=</span> <span class="n">t_draw</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="n">report_frames</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="n">last_report</span> <span class="o">=</span> <span class="n">now</span>
+
+<span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
+    <span class="k">pass</span>
+
+<span class="n">mic</span><span class="o">.</span><span class="n">deinit</span><span class="p">()</span>
+<span class="n">splash</span><span class="p">([</span><span class="s2">"Stopped."</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"stopped after </span><span class="si">%d</span><span class="s2"> frames"</span> <span class="o">%</span> <span class="n">frames</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+</details>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../labs/35-capstone/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Lab 35: Capstone">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Lab 35: Capstone
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../sims/" class="md-footer__link md-footer__link--next" aria-label="Next: List of MicroSims">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                List of MicroSims
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy", "navigation.expand", "navigation.path", "navigation.prune", "toc.follow", "navigation.top", "navigation.footer", "content.action.edit"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

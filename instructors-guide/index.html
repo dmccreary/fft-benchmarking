@@ -21,8 +21,11 @@
         <link rel="next" href="../learning-graph/teachers-guide/">
       
       
+        
+      
+      
       <link rel="icon" href="../img/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.43">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -30,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.0253249f.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -56,42 +59,29 @@
     
       <link rel="stylesheet" href="../css/mascot.css">
     
-      <link rel="stylesheet" href="../css/graph.css">
-    
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
     
     
-      
-        <meta  property="og:type"  content="website" >
-      
-        <meta  property="og:title"  content="Instructor's Guide - Real-Time DSP on a $5 Microcontroller" >
-      
-        <meta  property="og:description"  content="A complete guide for instructors adopting FFT Benchmarking - features, classroom usage, hardware logistics, licensing, and customization." >
-      
-        <meta  property="og:image"  content="https://dmccreary.github.io/fft-benchmarking/assets/images/social/instructors-guide/index.png" >
-      
-        <meta  property="og:image:type"  content="image/png" >
-      
-        <meta  property="og:image:width"  content="1200" >
-      
-        <meta  property="og:image:height"  content="630" >
-      
-        <meta  property="og:url"  content="https://dmccreary.github.io/fft-benchmarking/instructors-guide/" >
-      
-        <meta  name="twitter:card"  content="summary_large_image" >
-      
-        <meta  name="twitter:title"  content="Instructor's Guide - Real-Time DSP on a $5 Microcontroller" >
-      
-        <meta  name="twitter:description"  content="A complete guide for instructors adopting FFT Benchmarking - features, classroom usage, hardware logistics, licensing, and customization." >
-      
-        <meta  name="twitter:image"  content="https://dmccreary.github.io/fft-benchmarking/assets/images/social/instructors-guide/index.png" >
-      
-    
-    
-  </head>
+  
+  
+
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Instructor's Guide - Real-Time DSP on a $5 Microcontroller" />
+<meta property="og:description" content="A complete guide for instructors adopting FFT Benchmarking - features, classroom usage, hardware logistics, licensing, and customization." />
+<meta property="og:image" content="https://dmccreary.github.io/fft-benchmarking/assets/images/social/instructors-guide/index.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://dmccreary.github.io/fft-benchmarking/instructors-guide/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Instructor's Guide - Real-Time DSP on a $5 Microcontroller" />
+<meta property="twitter:description" content="A complete guide for instructors adopting FFT Benchmarking - features, classroom usage, hardware logistics, licensing, and customization." />
+<meta property="twitter:image" content="https://dmccreary.github.io/fft-benchmarking/assets/images/social/instructors-guide/index.png" />
+</head>
   
   
     
@@ -155,11 +145,13 @@
     
     
     
-      <label class="md-header__button md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-      </label>
-      <div class="md-search" data-md-component="search" role="dialog">
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
@@ -191,13 +183,14 @@
     </div>
   </div>
 </div>
+      
     
     
       <div class="md-header__source">
         <a href="https://github.com/dmccreary/fft-benchmarking" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
     GitHub Repo
@@ -242,7 +235,7 @@
       <a href="https://github.com/dmccreary/fft-benchmarking" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
     GitHub Repo
@@ -262,9 +255,16 @@
       <a href=".." class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Home
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -282,9 +282,16 @@
       <a href="../about/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     About
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -302,9 +309,16 @@
       <a href="../course-description/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Course Description
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -322,6 +336,7 @@
     
     
     
+    
       
         
         
@@ -330,14 +345,22 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
     <a href="../chapters/" class="md-nav__link">
       
   
+  
   <span class="md-ellipsis">
+    
+  
     Chapters
+  
+
+    
   </span>
+  
   
 
       
@@ -361,6 +384,7 @@
     
     
     
+    
       
         
         
@@ -369,14 +393,22 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
     <a href="../labs/" class="md-nav__link">
       
   
+  
   <span class="md-ellipsis">
+    
+  
     Hands-On Labs
+  
+
+    
   </span>
+  
   
 
       
@@ -396,6 +428,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../fast-fft-oled-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fast FFT OLED Demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
     
     
     
@@ -408,14 +468,22 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
     <a href="../sims/" class="md-nav__link">
       
   
+  
   <span class="md-ellipsis">
+    
+  
     MicroSims
+  
+
+    
   </span>
+  
   
 
       
@@ -439,6 +507,7 @@
     
     
     
+    
       
         
         
@@ -447,14 +516,22 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
     <a href="../stories/" class="md-nav__link">
       
   
+  
   <span class="md-ellipsis">
+    
+  
     Stories
+  
+
+    
   </span>
+  
   
 
       
@@ -478,6 +555,7 @@
     
     
     
+    
       
         
         
@@ -486,14 +564,22 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
     <a href="../appendices/" class="md-nav__link">
       
   
+  
   <span class="md-ellipsis">
+    
+  
     Appendices
+  
+
+    
   </span>
+  
   
 
       
@@ -517,6 +603,7 @@
     
     
     
+    
       
         
         
@@ -527,12 +614,20 @@
         
   
   
+  
     <a href="../learning-graph/" class="md-nav__link">
       
   
+  
   <span class="md-ellipsis">
+    
+  
     Learning Graph
+  
+
+    
   </span>
+  
   
 
       
@@ -556,9 +651,16 @@
       <a href="../glossary/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Glossary
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -576,9 +678,16 @@
       <a href="../faq/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     FAQ
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -598,30 +707,42 @@
     
     
     
+    
       
     
     <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" checked>
         
           
-          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="0">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Instructor's Guide
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_12">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_13">
             <span class="md-nav__icon md-icon"></span>
-            Instructor's Guide
+            
+  
+    Instructor's Guide
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -644,9 +765,16 @@
         <label class="md-nav__link md-nav__link--active" for="__toc">
           
   
+  
   <span class="md-ellipsis">
+    
+  
     Introduction
+  
+
+    
   </span>
+  
   
 
           <span class="md-nav__icon md-icon"></span>
@@ -655,9 +783,16 @@
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Introduction
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -680,7 +815,9 @@
         <li class="md-nav__item">
   <a href="#about-this-interactive-intelligent-textbook" class="md-nav__link">
     <span class="md-ellipsis">
-      About This Interactive Intelligent Textbook
+      
+        About This Interactive Intelligent Textbook
+      
     </span>
   </a>
   
@@ -690,7 +827,9 @@
           <li class="md-nav__item">
   <a href="#what-is-an-intelligent-textbook" class="md-nav__link">
     <span class="md-ellipsis">
-      What is an Intelligent Textbook?
+      
+        What is an Intelligent Textbook?
+      
     </span>
   </a>
   
@@ -699,7 +838,9 @@
           <li class="md-nav__item">
   <a href="#the-five-levels-of-intelligent-textbooks" class="md-nav__link">
     <span class="md-ellipsis">
-      The Five Levels of Intelligent Textbooks
+      
+        The Five Levels of Intelligent Textbooks
+      
     </span>
   </a>
   
@@ -708,7 +849,9 @@
           <li class="md-nav__item">
   <a href="#what-makes-this-textbook-different" class="md-nav__link">
     <span class="md-ellipsis">
-      What Makes This Textbook Different
+      
+        What Makes This Textbook Different
+      
     </span>
   </a>
   
@@ -722,7 +865,9 @@
         <li class="md-nav__item">
   <a href="#course-structure-at-a-glance" class="md-nav__link">
     <span class="md-ellipsis">
-      Course Structure at a Glance
+      
+        Course Structure at a Glance
+      
     </span>
   </a>
   
@@ -731,7 +876,9 @@
         <li class="md-nav__item">
   <a href="#using-the-chapters" class="md-nav__link">
     <span class="md-ellipsis">
-      Using the Chapters
+      
+        Using the Chapters
+      
     </span>
   </a>
   
@@ -741,7 +888,9 @@
           <li class="md-nav__item">
   <a href="#chapter-structure" class="md-nav__link">
     <span class="md-ellipsis">
-      Chapter Structure
+      
+        Chapter Structure
+      
     </span>
   </a>
   
@@ -750,7 +899,9 @@
           <li class="md-nav__item">
   <a href="#what-each-chapter-contains" class="md-nav__link">
     <span class="md-ellipsis">
-      What Each Chapter Contains
+      
+        What Each Chapter Contains
+      
     </span>
   </a>
   
@@ -759,7 +910,9 @@
           <li class="md-nav__item">
   <a href="#suggested-classroom-use" class="md-nav__link">
     <span class="md-ellipsis">
-      Suggested Classroom Use
+      
+        Suggested Classroom Use
+      
     </span>
   </a>
   
@@ -773,7 +926,9 @@
         <li class="md-nav__item">
   <a href="#using-the-hands-on-labs" class="md-nav__link">
     <span class="md-ellipsis">
-      Using the Hands-On Labs
+      
+        Using the Hands-On Labs
+      
     </span>
   </a>
   
@@ -783,7 +938,9 @@
           <li class="md-nav__item">
   <a href="#what-is-a-lab" class="md-nav__link">
     <span class="md-ellipsis">
-      What is a Lab?
+      
+        What is a Lab?
+      
     </span>
   </a>
   
@@ -792,7 +949,9 @@
           <li class="md-nav__item">
   <a href="#the-hardware-kit" class="md-nav__link">
     <span class="md-ellipsis">
-      The Hardware Kit
+      
+        The Hardware Kit
+      
     </span>
   </a>
   
@@ -801,7 +960,9 @@
           <li class="md-nav__item">
   <a href="#the-eight-lab-modules" class="md-nav__link">
     <span class="md-ellipsis">
-      The Eight Lab Modules
+      
+        The Eight Lab Modules
+      
     </span>
   </a>
   
@@ -810,7 +971,9 @@
           <li class="md-nav__item">
   <a href="#what-each-lab-contains" class="md-nav__link">
     <span class="md-ellipsis">
-      What Each Lab Contains
+      
+        What Each Lab Contains
+      
     </span>
   </a>
   
@@ -819,7 +982,9 @@
           <li class="md-nav__item">
   <a href="#classroom-logistics-tips" class="md-nav__link">
     <span class="md-ellipsis">
-      Classroom Logistics Tips
+      
+        Classroom Logistics Tips
+      
     </span>
   </a>
   
@@ -828,7 +993,9 @@
           <li class="md-nav__item">
   <a href="#grading-hands-on-labs" class="md-nav__link">
     <span class="md-ellipsis">
-      Grading Hands-On Labs
+      
+        Grading Hands-On Labs
+      
     </span>
   </a>
   
@@ -842,7 +1009,9 @@
         <li class="md-nav__item">
   <a href="#using-the-microsims" class="md-nav__link">
     <span class="md-ellipsis">
-      Using the MicroSims
+      
+        Using the MicroSims
+      
     </span>
   </a>
   
@@ -852,7 +1021,9 @@
           <li class="md-nav__item">
   <a href="#what-is-a-microsim" class="md-nav__link">
     <span class="md-ellipsis">
-      What is a MicroSim?
+      
+        What is a MicroSim?
+      
     </span>
   </a>
   
@@ -861,7 +1032,9 @@
           <li class="md-nav__item">
   <a href="#current-development-status" class="md-nav__link">
     <span class="md-ellipsis">
-      Current Development Status
+      
+        Current Development Status
+      
     </span>
   </a>
   
@@ -870,7 +1043,9 @@
           <li class="md-nav__item">
   <a href="#tips-for-using-microsims-in-class" class="md-nav__link">
     <span class="md-ellipsis">
-      Tips for Using MicroSims in Class
+      
+        Tips for Using MicroSims in Class
+      
     </span>
   </a>
   
@@ -884,7 +1059,9 @@
         <li class="md-nav__item">
   <a href="#using-the-learning-graph" class="md-nav__link">
     <span class="md-ellipsis">
-      Using the Learning Graph
+      
+        Using the Learning Graph
+      
     </span>
   </a>
   
@@ -894,7 +1071,9 @@
           <li class="md-nav__item">
   <a href="#what-is-a-learning-graph" class="md-nav__link">
     <span class="md-ellipsis">
-      What is a Learning Graph?
+      
+        What is a Learning Graph?
+      
     </span>
   </a>
   
@@ -903,7 +1082,9 @@
           <li class="md-nav__item">
   <a href="#how-instructors-can-use-the-learning-graph" class="md-nav__link">
     <span class="md-ellipsis">
-      How Instructors Can Use the Learning Graph
+      
+        How Instructors Can Use the Learning Graph
+      
     </span>
   </a>
   
@@ -917,7 +1098,9 @@
         <li class="md-nav__item">
   <a href="#using-the-glossary" class="md-nav__link">
     <span class="md-ellipsis">
-      Using the Glossary
+      
+        Using the Glossary
+      
     </span>
   </a>
   
@@ -926,7 +1109,9 @@
         <li class="md-nav__item">
   <a href="#feedback" class="md-nav__link">
     <span class="md-ellipsis">
-      Feedback
+      
+        Feedback
+      
     </span>
   </a>
   
@@ -936,7 +1121,9 @@
           <li class="md-nav__item">
   <a href="#reporting-issues-and-suggestions" class="md-nav__link">
     <span class="md-ellipsis">
-      Reporting Issues and Suggestions
+      
+        Reporting Issues and Suggestions
+      
     </span>
   </a>
   
@@ -945,7 +1132,9 @@
           <li class="md-nav__item">
   <a href="#how-to-submit-feedback" class="md-nav__link">
     <span class="md-ellipsis">
-      How to Submit Feedback
+      
+        How to Submit Feedback
+      
     </span>
   </a>
   
@@ -954,7 +1143,9 @@
           <li class="md-nav__item">
   <a href="#types-of-feedback-welcome" class="md-nav__link">
     <span class="md-ellipsis">
-      Types of Feedback Welcome
+      
+        Types of Feedback Welcome
+      
     </span>
   </a>
   
@@ -968,7 +1159,9 @@
         <li class="md-nav__item">
   <a href="#understanding-the-license" class="md-nav__link">
     <span class="md-ellipsis">
-      Understanding the License
+      
+        Understanding the License
+      
     </span>
   </a>
   
@@ -978,7 +1171,9 @@
           <li class="md-nav__item">
   <a href="#what-is-a-creative-commons-license" class="md-nav__link">
     <span class="md-ellipsis">
-      What is a Creative Commons License?
+      
+        What is a Creative Commons License?
+      
     </span>
   </a>
   
@@ -987,7 +1182,9 @@
           <li class="md-nav__item">
   <a href="#this-textbooks-license" class="md-nav__link">
     <span class="md-ellipsis">
-      This Textbook's License
+      
+        This Textbook's License
+      
     </span>
   </a>
   
@@ -996,7 +1193,9 @@
           <li class="md-nav__item">
   <a href="#what-you-can-do" class="md-nav__link">
     <span class="md-ellipsis">
-      What You CAN Do
+      
+        What You CAN Do
+      
     </span>
   </a>
   
@@ -1005,7 +1204,9 @@
           <li class="md-nav__item">
   <a href="#what-you-cannot-do" class="md-nav__link">
     <span class="md-ellipsis">
-      What You CANNOT Do
+      
+        What You CANNOT Do
+      
     </span>
   </a>
   
@@ -1019,7 +1220,9 @@
         <li class="md-nav__item">
   <a href="#customizing-your-own-textbook" class="md-nav__link">
     <span class="md-ellipsis">
-      Customizing Your Own Textbook
+      
+        Customizing Your Own Textbook
+      
     </span>
   </a>
   
@@ -1029,7 +1232,9 @@
           <li class="md-nav__item">
   <a href="#key-technical-terms" class="md-nav__link">
     <span class="md-ellipsis">
-      Key Technical Terms
+      
+        Key Technical Terms
+      
     </span>
   </a>
   
@@ -1038,7 +1243,9 @@
           <li class="md-nav__item">
   <a href="#step-1-create-a-github-account" class="md-nav__link">
     <span class="md-ellipsis">
-      Step 1: Create a GitHub Account
+      
+        Step 1: Create a GitHub Account
+      
     </span>
   </a>
   
@@ -1047,7 +1254,9 @@
           <li class="md-nav__item">
   <a href="#step-2-fork-or-clone-the-repository" class="md-nav__link">
     <span class="md-ellipsis">
-      Step 2: Fork or Clone the Repository
+      
+        Step 2: Fork or Clone the Repository
+      
     </span>
   </a>
   
@@ -1056,7 +1265,9 @@
           <li class="md-nav__item">
   <a href="#step-3-make-changes" class="md-nav__link">
     <span class="md-ellipsis">
-      Step 3: Make Changes
+      
+        Step 3: Make Changes
+      
     </span>
   </a>
   
@@ -1066,7 +1277,9 @@
           <li class="md-nav__item">
   <a href="#changing-the-title-and-description" class="md-nav__link">
     <span class="md-ellipsis">
-      Changing the Title and Description
+      
+        Changing the Title and Description
+      
     </span>
   </a>
   
@@ -1075,7 +1288,9 @@
           <li class="md-nav__item">
   <a href="#changing-the-colors" class="md-nav__link">
     <span class="md-ellipsis">
-      Changing the Colors
+      
+        Changing the Colors
+      
     </span>
   </a>
   
@@ -1084,7 +1299,9 @@
           <li class="md-nav__item">
   <a href="#changing-the-logo" class="md-nav__link">
     <span class="md-ellipsis">
-      Changing the Logo
+      
+        Changing the Logo
+      
     </span>
   </a>
   
@@ -1098,7 +1315,9 @@
           <li class="md-nav__item">
   <a href="#step-4-preview-your-changes-locally" class="md-nav__link">
     <span class="md-ellipsis">
-      Step 4: Preview Your Changes Locally
+      
+        Step 4: Preview Your Changes Locally
+      
     </span>
   </a>
   
@@ -1107,7 +1326,9 @@
           <li class="md-nav__item">
   <a href="#step-5-publish-your-version" class="md-nav__link">
     <span class="md-ellipsis">
-      Step 5: Publish Your Version
+      
+        Step 5: Publish Your Version
+      
     </span>
   </a>
   
@@ -1121,7 +1342,9 @@
         <li class="md-nav__item">
   <a href="#customizing-your-analytics" class="md-nav__link">
     <span class="md-ellipsis">
-      Customizing Your Analytics
+      
+        Customizing Your Analytics
+      
     </span>
   </a>
   
@@ -1131,7 +1354,9 @@
           <li class="md-nav__item">
   <a href="#what-is-web-analytics" class="md-nav__link">
     <span class="md-ellipsis">
-      What is Web Analytics?
+      
+        What is Web Analytics?
+      
     </span>
   </a>
   
@@ -1140,7 +1365,9 @@
           <li class="md-nav__item">
   <a href="#google-analytics" class="md-nav__link">
     <span class="md-ellipsis">
-      Google Analytics
+      
+        Google Analytics
+      
     </span>
   </a>
   
@@ -1150,7 +1377,9 @@
           <li class="md-nav__item">
   <a href="#what-you-can-learn-from-analytics" class="md-nav__link">
     <span class="md-ellipsis">
-      What You Can Learn from Analytics
+      
+        What You Can Learn from Analytics
+      
     </span>
   </a>
   
@@ -1164,7 +1393,9 @@
           <li class="md-nav__item">
   <a href="#xapi-monitoring-advanced" class="md-nav__link">
     <span class="md-ellipsis">
-      xAPI Monitoring (Advanced)
+      
+        xAPI Monitoring (Advanced)
+      
     </span>
   </a>
   
@@ -1174,7 +1405,9 @@
           <li class="md-nav__item">
   <a href="#what-is-an-lrs" class="md-nav__link">
     <span class="md-ellipsis">
-      What is an LRS?
+      
+        What is an LRS?
+      
     </span>
   </a>
   
@@ -1183,7 +1416,9 @@
           <li class="md-nav__item">
   <a href="#important-regulatory-considerations" class="md-nav__link">
     <span class="md-ellipsis">
-      Important: Regulatory Considerations
+      
+        Important: Regulatory Considerations
+      
     </span>
   </a>
   
@@ -1202,7 +1437,9 @@
         <li class="md-nav__item">
   <a href="#echo-the-dolphin-your-pedagogical-agent" class="md-nav__link">
     <span class="md-ellipsis">
-      Echo the Dolphin: Your Pedagogical Agent
+      
+        Echo the Dolphin: Your Pedagogical Agent
+      
     </span>
   </a>
   
@@ -1212,7 +1449,9 @@
           <li class="md-nav__item">
   <a href="#what-is-a-pedagogical-agent" class="md-nav__link">
     <span class="md-ellipsis">
-      What is a Pedagogical Agent?
+      
+        What is a Pedagogical Agent?
+      
     </span>
   </a>
   
@@ -1221,7 +1460,9 @@
           <li class="md-nav__item">
   <a href="#meet-echo" class="md-nav__link">
     <span class="md-ellipsis">
-      Meet Echo
+      
+        Meet Echo
+      
     </span>
   </a>
   
@@ -1230,7 +1471,9 @@
           <li class="md-nav__item">
   <a href="#how-echo-appears" class="md-nav__link">
     <span class="md-ellipsis">
-      How Echo Appears
+      
+        How Echo Appears
+      
     </span>
   </a>
   
@@ -1239,7 +1482,9 @@
           <li class="md-nav__item">
   <a href="#tips-for-instructors" class="md-nav__link">
     <span class="md-ellipsis">
-      Tips for Instructors
+      
+        Tips for Instructors
+      
     </span>
   </a>
   
@@ -1253,7 +1498,9 @@
         <li class="md-nav__item">
   <a href="#troubleshooting" class="md-nav__link">
     <span class="md-ellipsis">
-      Troubleshooting
+      
+        Troubleshooting
+      
     </span>
   </a>
   
@@ -1263,7 +1510,9 @@
           <li class="md-nav__item">
   <a href="#a-microsim-shows-as-a-blank-box" class="md-nav__link">
     <span class="md-ellipsis">
-      A MicroSim shows as a blank box
+      
+        A MicroSim shows as a blank box
+      
     </span>
   </a>
   
@@ -1272,7 +1521,9 @@
           <li class="md-nav__item">
   <a href="#a-students-board-wont-run-labs-3034" class="md-nav__link">
     <span class="md-ellipsis">
-      A student's board won't run Labs 30–34
+      
+        A student's board won't run Labs 30–34
+      
     </span>
   </a>
   
@@ -1281,7 +1532,9 @@
           <li class="md-nav__item">
   <a href="#the-guide-feels-out-of-date" class="md-nav__link">
     <span class="md-ellipsis">
-      The guide feels out of date
+      
+        The guide feels out of date
+      
     </span>
   </a>
   
@@ -1295,7 +1548,9 @@
         <li class="md-nav__item">
   <a href="#related-resources" class="md-nav__link">
     <span class="md-ellipsis">
-      Related Resources
+      
+        Related Resources
+      
     </span>
   </a>
   
@@ -1320,9 +1575,16 @@
       <a href="../learning-graph/teachers-guide/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Purchasing Guide
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1341,6 +1603,7 @@
     
     
     
+    
       
         
         
@@ -1351,12 +1614,20 @@
         
   
   
+  
     <a href="plans/" class="md-nav__link">
       
   
+  
   <span class="md-ellipsis">
+    
+  
     AI Plans
+  
+
+    
   </span>
+  
   
 
       
@@ -1388,9 +1659,16 @@
       <a href="../references/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     References
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1408,9 +1686,16 @@
       <a href="../license/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     License
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1428,9 +1713,16 @@
       <a href="../contact/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Contact
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1467,7 +1759,9 @@
         <li class="md-nav__item">
   <a href="#about-this-interactive-intelligent-textbook" class="md-nav__link">
     <span class="md-ellipsis">
-      About This Interactive Intelligent Textbook
+      
+        About This Interactive Intelligent Textbook
+      
     </span>
   </a>
   
@@ -1477,7 +1771,9 @@
           <li class="md-nav__item">
   <a href="#what-is-an-intelligent-textbook" class="md-nav__link">
     <span class="md-ellipsis">
-      What is an Intelligent Textbook?
+      
+        What is an Intelligent Textbook?
+      
     </span>
   </a>
   
@@ -1486,7 +1782,9 @@
           <li class="md-nav__item">
   <a href="#the-five-levels-of-intelligent-textbooks" class="md-nav__link">
     <span class="md-ellipsis">
-      The Five Levels of Intelligent Textbooks
+      
+        The Five Levels of Intelligent Textbooks
+      
     </span>
   </a>
   
@@ -1495,7 +1793,9 @@
           <li class="md-nav__item">
   <a href="#what-makes-this-textbook-different" class="md-nav__link">
     <span class="md-ellipsis">
-      What Makes This Textbook Different
+      
+        What Makes This Textbook Different
+      
     </span>
   </a>
   
@@ -1509,7 +1809,9 @@
         <li class="md-nav__item">
   <a href="#course-structure-at-a-glance" class="md-nav__link">
     <span class="md-ellipsis">
-      Course Structure at a Glance
+      
+        Course Structure at a Glance
+      
     </span>
   </a>
   
@@ -1518,7 +1820,9 @@
         <li class="md-nav__item">
   <a href="#using-the-chapters" class="md-nav__link">
     <span class="md-ellipsis">
-      Using the Chapters
+      
+        Using the Chapters
+      
     </span>
   </a>
   
@@ -1528,7 +1832,9 @@
           <li class="md-nav__item">
   <a href="#chapter-structure" class="md-nav__link">
     <span class="md-ellipsis">
-      Chapter Structure
+      
+        Chapter Structure
+      
     </span>
   </a>
   
@@ -1537,7 +1843,9 @@
           <li class="md-nav__item">
   <a href="#what-each-chapter-contains" class="md-nav__link">
     <span class="md-ellipsis">
-      What Each Chapter Contains
+      
+        What Each Chapter Contains
+      
     </span>
   </a>
   
@@ -1546,7 +1854,9 @@
           <li class="md-nav__item">
   <a href="#suggested-classroom-use" class="md-nav__link">
     <span class="md-ellipsis">
-      Suggested Classroom Use
+      
+        Suggested Classroom Use
+      
     </span>
   </a>
   
@@ -1560,7 +1870,9 @@
         <li class="md-nav__item">
   <a href="#using-the-hands-on-labs" class="md-nav__link">
     <span class="md-ellipsis">
-      Using the Hands-On Labs
+      
+        Using the Hands-On Labs
+      
     </span>
   </a>
   
@@ -1570,7 +1882,9 @@
           <li class="md-nav__item">
   <a href="#what-is-a-lab" class="md-nav__link">
     <span class="md-ellipsis">
-      What is a Lab?
+      
+        What is a Lab?
+      
     </span>
   </a>
   
@@ -1579,7 +1893,9 @@
           <li class="md-nav__item">
   <a href="#the-hardware-kit" class="md-nav__link">
     <span class="md-ellipsis">
-      The Hardware Kit
+      
+        The Hardware Kit
+      
     </span>
   </a>
   
@@ -1588,7 +1904,9 @@
           <li class="md-nav__item">
   <a href="#the-eight-lab-modules" class="md-nav__link">
     <span class="md-ellipsis">
-      The Eight Lab Modules
+      
+        The Eight Lab Modules
+      
     </span>
   </a>
   
@@ -1597,7 +1915,9 @@
           <li class="md-nav__item">
   <a href="#what-each-lab-contains" class="md-nav__link">
     <span class="md-ellipsis">
-      What Each Lab Contains
+      
+        What Each Lab Contains
+      
     </span>
   </a>
   
@@ -1606,7 +1926,9 @@
           <li class="md-nav__item">
   <a href="#classroom-logistics-tips" class="md-nav__link">
     <span class="md-ellipsis">
-      Classroom Logistics Tips
+      
+        Classroom Logistics Tips
+      
     </span>
   </a>
   
@@ -1615,7 +1937,9 @@
           <li class="md-nav__item">
   <a href="#grading-hands-on-labs" class="md-nav__link">
     <span class="md-ellipsis">
-      Grading Hands-On Labs
+      
+        Grading Hands-On Labs
+      
     </span>
   </a>
   
@@ -1629,7 +1953,9 @@
         <li class="md-nav__item">
   <a href="#using-the-microsims" class="md-nav__link">
     <span class="md-ellipsis">
-      Using the MicroSims
+      
+        Using the MicroSims
+      
     </span>
   </a>
   
@@ -1639,7 +1965,9 @@
           <li class="md-nav__item">
   <a href="#what-is-a-microsim" class="md-nav__link">
     <span class="md-ellipsis">
-      What is a MicroSim?
+      
+        What is a MicroSim?
+      
     </span>
   </a>
   
@@ -1648,7 +1976,9 @@
           <li class="md-nav__item">
   <a href="#current-development-status" class="md-nav__link">
     <span class="md-ellipsis">
-      Current Development Status
+      
+        Current Development Status
+      
     </span>
   </a>
   
@@ -1657,7 +1987,9 @@
           <li class="md-nav__item">
   <a href="#tips-for-using-microsims-in-class" class="md-nav__link">
     <span class="md-ellipsis">
-      Tips for Using MicroSims in Class
+      
+        Tips for Using MicroSims in Class
+      
     </span>
   </a>
   
@@ -1671,7 +2003,9 @@
         <li class="md-nav__item">
   <a href="#using-the-learning-graph" class="md-nav__link">
     <span class="md-ellipsis">
-      Using the Learning Graph
+      
+        Using the Learning Graph
+      
     </span>
   </a>
   
@@ -1681,7 +2015,9 @@
           <li class="md-nav__item">
   <a href="#what-is-a-learning-graph" class="md-nav__link">
     <span class="md-ellipsis">
-      What is a Learning Graph?
+      
+        What is a Learning Graph?
+      
     </span>
   </a>
   
@@ -1690,7 +2026,9 @@
           <li class="md-nav__item">
   <a href="#how-instructors-can-use-the-learning-graph" class="md-nav__link">
     <span class="md-ellipsis">
-      How Instructors Can Use the Learning Graph
+      
+        How Instructors Can Use the Learning Graph
+      
     </span>
   </a>
   
@@ -1704,7 +2042,9 @@
         <li class="md-nav__item">
   <a href="#using-the-glossary" class="md-nav__link">
     <span class="md-ellipsis">
-      Using the Glossary
+      
+        Using the Glossary
+      
     </span>
   </a>
   
@@ -1713,7 +2053,9 @@
         <li class="md-nav__item">
   <a href="#feedback" class="md-nav__link">
     <span class="md-ellipsis">
-      Feedback
+      
+        Feedback
+      
     </span>
   </a>
   
@@ -1723,7 +2065,9 @@
           <li class="md-nav__item">
   <a href="#reporting-issues-and-suggestions" class="md-nav__link">
     <span class="md-ellipsis">
-      Reporting Issues and Suggestions
+      
+        Reporting Issues and Suggestions
+      
     </span>
   </a>
   
@@ -1732,7 +2076,9 @@
           <li class="md-nav__item">
   <a href="#how-to-submit-feedback" class="md-nav__link">
     <span class="md-ellipsis">
-      How to Submit Feedback
+      
+        How to Submit Feedback
+      
     </span>
   </a>
   
@@ -1741,7 +2087,9 @@
           <li class="md-nav__item">
   <a href="#types-of-feedback-welcome" class="md-nav__link">
     <span class="md-ellipsis">
-      Types of Feedback Welcome
+      
+        Types of Feedback Welcome
+      
     </span>
   </a>
   
@@ -1755,7 +2103,9 @@
         <li class="md-nav__item">
   <a href="#understanding-the-license" class="md-nav__link">
     <span class="md-ellipsis">
-      Understanding the License
+      
+        Understanding the License
+      
     </span>
   </a>
   
@@ -1765,7 +2115,9 @@
           <li class="md-nav__item">
   <a href="#what-is-a-creative-commons-license" class="md-nav__link">
     <span class="md-ellipsis">
-      What is a Creative Commons License?
+      
+        What is a Creative Commons License?
+      
     </span>
   </a>
   
@@ -1774,7 +2126,9 @@
           <li class="md-nav__item">
   <a href="#this-textbooks-license" class="md-nav__link">
     <span class="md-ellipsis">
-      This Textbook's License
+      
+        This Textbook's License
+      
     </span>
   </a>
   
@@ -1783,7 +2137,9 @@
           <li class="md-nav__item">
   <a href="#what-you-can-do" class="md-nav__link">
     <span class="md-ellipsis">
-      What You CAN Do
+      
+        What You CAN Do
+      
     </span>
   </a>
   
@@ -1792,7 +2148,9 @@
           <li class="md-nav__item">
   <a href="#what-you-cannot-do" class="md-nav__link">
     <span class="md-ellipsis">
-      What You CANNOT Do
+      
+        What You CANNOT Do
+      
     </span>
   </a>
   
@@ -1806,7 +2164,9 @@
         <li class="md-nav__item">
   <a href="#customizing-your-own-textbook" class="md-nav__link">
     <span class="md-ellipsis">
-      Customizing Your Own Textbook
+      
+        Customizing Your Own Textbook
+      
     </span>
   </a>
   
@@ -1816,7 +2176,9 @@
           <li class="md-nav__item">
   <a href="#key-technical-terms" class="md-nav__link">
     <span class="md-ellipsis">
-      Key Technical Terms
+      
+        Key Technical Terms
+      
     </span>
   </a>
   
@@ -1825,7 +2187,9 @@
           <li class="md-nav__item">
   <a href="#step-1-create-a-github-account" class="md-nav__link">
     <span class="md-ellipsis">
-      Step 1: Create a GitHub Account
+      
+        Step 1: Create a GitHub Account
+      
     </span>
   </a>
   
@@ -1834,7 +2198,9 @@
           <li class="md-nav__item">
   <a href="#step-2-fork-or-clone-the-repository" class="md-nav__link">
     <span class="md-ellipsis">
-      Step 2: Fork or Clone the Repository
+      
+        Step 2: Fork or Clone the Repository
+      
     </span>
   </a>
   
@@ -1843,7 +2209,9 @@
           <li class="md-nav__item">
   <a href="#step-3-make-changes" class="md-nav__link">
     <span class="md-ellipsis">
-      Step 3: Make Changes
+      
+        Step 3: Make Changes
+      
     </span>
   </a>
   
@@ -1853,7 +2221,9 @@
           <li class="md-nav__item">
   <a href="#changing-the-title-and-description" class="md-nav__link">
     <span class="md-ellipsis">
-      Changing the Title and Description
+      
+        Changing the Title and Description
+      
     </span>
   </a>
   
@@ -1862,7 +2232,9 @@
           <li class="md-nav__item">
   <a href="#changing-the-colors" class="md-nav__link">
     <span class="md-ellipsis">
-      Changing the Colors
+      
+        Changing the Colors
+      
     </span>
   </a>
   
@@ -1871,7 +2243,9 @@
           <li class="md-nav__item">
   <a href="#changing-the-logo" class="md-nav__link">
     <span class="md-ellipsis">
-      Changing the Logo
+      
+        Changing the Logo
+      
     </span>
   </a>
   
@@ -1885,7 +2259,9 @@
           <li class="md-nav__item">
   <a href="#step-4-preview-your-changes-locally" class="md-nav__link">
     <span class="md-ellipsis">
-      Step 4: Preview Your Changes Locally
+      
+        Step 4: Preview Your Changes Locally
+      
     </span>
   </a>
   
@@ -1894,7 +2270,9 @@
           <li class="md-nav__item">
   <a href="#step-5-publish-your-version" class="md-nav__link">
     <span class="md-ellipsis">
-      Step 5: Publish Your Version
+      
+        Step 5: Publish Your Version
+      
     </span>
   </a>
   
@@ -1908,7 +2286,9 @@
         <li class="md-nav__item">
   <a href="#customizing-your-analytics" class="md-nav__link">
     <span class="md-ellipsis">
-      Customizing Your Analytics
+      
+        Customizing Your Analytics
+      
     </span>
   </a>
   
@@ -1918,7 +2298,9 @@
           <li class="md-nav__item">
   <a href="#what-is-web-analytics" class="md-nav__link">
     <span class="md-ellipsis">
-      What is Web Analytics?
+      
+        What is Web Analytics?
+      
     </span>
   </a>
   
@@ -1927,7 +2309,9 @@
           <li class="md-nav__item">
   <a href="#google-analytics" class="md-nav__link">
     <span class="md-ellipsis">
-      Google Analytics
+      
+        Google Analytics
+      
     </span>
   </a>
   
@@ -1937,7 +2321,9 @@
           <li class="md-nav__item">
   <a href="#what-you-can-learn-from-analytics" class="md-nav__link">
     <span class="md-ellipsis">
-      What You Can Learn from Analytics
+      
+        What You Can Learn from Analytics
+      
     </span>
   </a>
   
@@ -1951,7 +2337,9 @@
           <li class="md-nav__item">
   <a href="#xapi-monitoring-advanced" class="md-nav__link">
     <span class="md-ellipsis">
-      xAPI Monitoring (Advanced)
+      
+        xAPI Monitoring (Advanced)
+      
     </span>
   </a>
   
@@ -1961,7 +2349,9 @@
           <li class="md-nav__item">
   <a href="#what-is-an-lrs" class="md-nav__link">
     <span class="md-ellipsis">
-      What is an LRS?
+      
+        What is an LRS?
+      
     </span>
   </a>
   
@@ -1970,7 +2360,9 @@
           <li class="md-nav__item">
   <a href="#important-regulatory-considerations" class="md-nav__link">
     <span class="md-ellipsis">
-      Important: Regulatory Considerations
+      
+        Important: Regulatory Considerations
+      
     </span>
   </a>
   
@@ -1989,7 +2381,9 @@
         <li class="md-nav__item">
   <a href="#echo-the-dolphin-your-pedagogical-agent" class="md-nav__link">
     <span class="md-ellipsis">
-      Echo the Dolphin: Your Pedagogical Agent
+      
+        Echo the Dolphin: Your Pedagogical Agent
+      
     </span>
   </a>
   
@@ -1999,7 +2393,9 @@
           <li class="md-nav__item">
   <a href="#what-is-a-pedagogical-agent" class="md-nav__link">
     <span class="md-ellipsis">
-      What is a Pedagogical Agent?
+      
+        What is a Pedagogical Agent?
+      
     </span>
   </a>
   
@@ -2008,7 +2404,9 @@
           <li class="md-nav__item">
   <a href="#meet-echo" class="md-nav__link">
     <span class="md-ellipsis">
-      Meet Echo
+      
+        Meet Echo
+      
     </span>
   </a>
   
@@ -2017,7 +2415,9 @@
           <li class="md-nav__item">
   <a href="#how-echo-appears" class="md-nav__link">
     <span class="md-ellipsis">
-      How Echo Appears
+      
+        How Echo Appears
+      
     </span>
   </a>
   
@@ -2026,7 +2426,9 @@
           <li class="md-nav__item">
   <a href="#tips-for-instructors" class="md-nav__link">
     <span class="md-ellipsis">
-      Tips for Instructors
+      
+        Tips for Instructors
+      
     </span>
   </a>
   
@@ -2040,7 +2442,9 @@
         <li class="md-nav__item">
   <a href="#troubleshooting" class="md-nav__link">
     <span class="md-ellipsis">
-      Troubleshooting
+      
+        Troubleshooting
+      
     </span>
   </a>
   
@@ -2050,7 +2454,9 @@
           <li class="md-nav__item">
   <a href="#a-microsim-shows-as-a-blank-box" class="md-nav__link">
     <span class="md-ellipsis">
-      A MicroSim shows as a blank box
+      
+        A MicroSim shows as a blank box
+      
     </span>
   </a>
   
@@ -2059,7 +2465,9 @@
           <li class="md-nav__item">
   <a href="#a-students-board-wont-run-labs-3034" class="md-nav__link">
     <span class="md-ellipsis">
-      A student's board won't run Labs 30–34
+      
+        A student's board won't run Labs 30–34
+      
     </span>
   </a>
   
@@ -2068,7 +2476,9 @@
           <li class="md-nav__item">
   <a href="#the-guide-feels-out-of-date" class="md-nav__link">
     <span class="md-ellipsis">
-      The guide feels out of date
+      
+        The guide feels out of date
+      
     </span>
   </a>
   
@@ -2082,7 +2492,9 @@
         <li class="md-nav__item">
   <a href="#related-resources" class="md-nav__link">
     <span class="md-ellipsis">
-      Related Resources
+      
+        Related Resources
+      
     </span>
   </a>
   
@@ -2098,12 +2510,62 @@
           
           
             <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href=".." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="./" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Instructor's Guide
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
               <article class="md-content__inner md-typeset">
                 
                   
 
+
   
-    <a href="https://github.com/dmccreary/fft-benchmarking/blob/main/docs/instructors-guide/index.md" title="Edit this page" class="md-content__button md-icon">
+    <a href="https://github.com/dmccreary/fft-benchmarking/blob/main/docs/instructors-guide/index.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
     </a>
@@ -2743,7 +3205,7 @@ mkdocs<span class="w"> </span>serve
 <ul>
 <li><a href="../course-description/">Course Description</a> — full details on audience, prerequisites, and the hardware kit</li>
 <li><a href="../learning-graph/">Learning Graph</a> — the 574-concept dependency map underlying every chapter and lab</li>
-<li><a href="../cornell-labs/pico-example.md">Cornell Labs FFT on the Pico</a> — a complete real-time FFT/iFFT reference implementation</li>
+<li><a href="../appendices/cornell-labs/pico-example/">Cornell Labs FFT on the Pico</a> — a complete real-time FFT/iFFT reference implementation</li>
 <li><a href="../about/">About This Course</a> — the motivation behind the book</li>
 </ul>
 
@@ -2841,19 +3303,18 @@ mkdocs<span class="w"> </span>serve
     </div>
     
     
-    <script id="__config" type="application/json">{"base": "..", "features": ["content.code.copy", "navigation.expand", "navigation.path", "navigation.prune", "toc.follow", "navigation.top", "navigation.footer", "content.action.edit"], "search": "../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy", "navigation.expand", "navigation.path", "navigation.prune", "toc.follow", "navigation.top", "navigation.footer", "content.action.edit"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.83f73b43.min.js"></script>
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
       
         <script src="../javascripts/mathjax.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
-        <script src="https://d3js.org/d3.v7.min.js"></script>
-      
-        <script src="../js/graph.js"></script>
-      
     
-  <script>window.graph_options = {    debug: false,    base_path: '/fft-benchmarking/'};</script></body>
+  </body>
 </html>

@@ -1634,7 +1634,8 @@ than be told, how architecture and algorithm choices trade against each other.
 </tbody>
 </table>
 <p>Not built: <strong>radix-4</strong> (V5) and <strong>dual-core</strong> (V8) remain specified but unimplemented;
-<strong>Q15 fixed-point</strong> (V9 in §5) is confirmed blocked. See the variants README for why.</p>
+<strong>Q15 fixed-point</strong> (V9 in §5) was recorded here as blocked. <em>Corrected 2026-12-11:</em> it is
+reachable by hand-encoding the DSP instructions with <code>data()</code>; see the note under V9 in §5.</p>
 <p>Every quantitative hypothesis in §5 was optimistic. That is the most useful outcome of the
 exercise and should be preserved in the student lab: predictions were directionally right and
 consistently too generous, because they reasoned about instruction counts in a system where
@@ -1679,7 +1680,7 @@ asks the runtime directly which optimization instructions assemble:</p>
 <tr>
 <td><code>smulbb</code>, <code>smlabb</code>, <code>smuad</code>, <code>qadd16</code>, <code>ssat</code>, <code>pkhbt</code></td>
 <td><strong>missing</strong></td>
-<td>fixed-point Q15 SIMD is unreachable (V9)</td>
+<td>no Q15 SIMD by mnemonic; hand-encode with <code>data()</code> (V9)</td>
 </tr>
 <tr>
 <td><code>mla</code> (32-bit MAC)</td>
@@ -1820,7 +1821,7 @@ stage 9 (half=256) 84.5
 <tr>
 <td>Numeric representation</td>
 <td>V9 fixed-point Q15</td>
-<td>precision vs. speed (needs firmware)</td>
+<td>precision vs. speed (hand-encoded DSP instructions)</td>
 </tr>
 </tbody>
 </table>
@@ -1882,6 +1883,13 @@ packed 2-way SIMD (<code>SMUAD</code>, <code>QADD16</code>) could process two Q1
 <em>Teaching point:</em> precision traded for speed, and a concrete answer to "when is the heavier
 toolchain worth it?" Document as a scoped follow-on plan (Plan 03) rather than attempting it
 here.</p>
+<blockquote>
+<p><strong>Correction, 2026-12-11.</strong> V9 is not blocked on the inline-assembly path. The assembler
+refuses these mnemonics, but the silicon executes them: hand-encoded with <code>data()</code> (the V7
+technique), <code>smuad</code>, <code>smlad</code> and <code>qadd16</code> returned correct results on the RP2350, saturation
+included. See <code>src/kits/fft-lab-kit/probes/06-dsp-hand-encode-probe.py</code>. A Q15 FFT therefore
+needs no C firmware; the remaining hard problem is per-stage scaling.</p>
+</blockquote>
 <h2 id="6-benchmark-methodology">6. Benchmark Methodology</h2>
 <p>The course is <em>about</em> benchmarking, so the harness is curriculum, not scaffolding.</p>
 <ul>

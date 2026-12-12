@@ -13558,7 +13558,7 @@
 <p><strong>Example:</strong> Draw Time can become the Performance Bottleneck if every pixel of the OLED Display Module's Framebuffer is redrawn unnecessarily each frame.</p>
 <h4 id="dsp-instructions">DSP Instructions</h4>
 <p>Instructions added by the ARM DSP extension that perform saturating, packing, and multiply-accumulate operations on integers, present on Cortex-M4, Cortex-M7, and Cortex-M33 cores but absent from ARMv6-M cores such as the Cortex-M0+.</p>
-<p><strong>Example:</strong> <code>SMUAD</code> and <code>QADD16</code> are DSP Instructions the Pico 2's silicon implements, though MicroPython's inline assembler does not expose them.</p>
+<p><strong>Example:</strong> <code>SMUAD</code> and <code>QADD16</code> are DSP Instructions the Pico 2's silicon implements; MicroPython's inline assembler won't emit them by name, but a Data Directive can emit them as hand-encoded raw machine words.</p>
 <h4 id="dtmf-decoder-project">DTMF Decoder Project</h4>
 <p>A capstone track that identifies which telephone-keypad tone pair (DTMF) is present in an audio signal by detecting two simultaneous peaks in a Spectrum Array.</p>
 <p><strong>Example:</strong> The DTMF Decoder Project reuses Peak Bin detection techniques from the Chromatic Tuner but searches for two independent tones instead of one.</p>

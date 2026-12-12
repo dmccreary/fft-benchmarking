@@ -2138,7 +2138,7 @@ in how much you'll learn.</p>
 </tr>
 <tr>
 <td><strong>Fixed-point Q15</strong></td>
-<td>Would need a C toolchain, since MicroPython's assembler exposes no DSP instructions (Lab 28 proves it). A scoping study is a legitimate deliverable.</td>
+<td>No C toolchain needed. MicroPython's assembler won't emit the DSP instructions by name, but <a href="../33-hand-encoding/">Lab 33</a>'s hand-encoding trick reaches them: <code>SMUAD</code>, <code>SMLAD</code> and <code>QADD16</code> are verified on the Pico 2 by the kit's <code>06-dsp-hand-encode-probe.py</code>. The hard part is scaling: halving the data at every stage to avoid overflow can round quiet sounds away to nothing. <strong>Genuinely open — nobody in this course has built one.</strong> A scoping study is a legitimate deliverable too.</td>
 </tr>
 </tbody>
 </table>

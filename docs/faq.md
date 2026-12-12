@@ -141,10 +141,10 @@ for the aliasing failure itself.
 
 The course deliberately scopes out assembly language for non-ARM instruction sets, FPGA and ASIC
 FFT implementations, multi-dimensional and non-power-of-two transforms, and filter design beyond
-the windowing needed for clean spectra. It also does not build a working fixed-point Q15 FFT in
-implementation — Lab 28 demonstrates that MicroPython's inline assembler exposes none of the
-required DSP saturating instructions, so the tradeoff is discussed but no working Q15 FFT is
-built (a Q15 scoping study is an available capstone topic instead). See
+the windowing needed for clean spectra. It also does not build a working fixed-point Q15 FFT.
+The DSP instructions one needs are within reach (MicroPython's inline assembler won't emit them
+by name, but hand-encoding them with `data()` works), so a Q15 FFT is an open capstone project
+rather than part of the core labs. See
 [Beyond the Assembler](chapters/25-beyond-the-assembler/index.md) for that discussion and the
 [course description](course-description.md) for the full "Concepts Not Covered" list.
 
@@ -1047,12 +1047,14 @@ library's license is therefore a real engineering decision, not just a legal for
 
 ### Why does this course deliberately not implement a working fixed-point Q15 FFT?
 
-Because MicroPython's inline assembler exposes none of the actual DSP saturating-arithmetic
-instructions a real Q15 fixed-point FFT implementation would need, so building one isn't
-practically achievable within the course's chosen toolchain. The tradeoffs of fixed-point versus
-floating-point arithmetic (constant precision regardless of magnitude, versus floating point's
-ability to track magnitude via its exponent) are still discussed, and a Q15 scoping study remains
-an available capstone project topic for students who want to explore the road not taken. See
+Scope, not hardware. MicroPython's inline assembler won't emit the DSP instructions a Q15 FFT
+uses (`SMUAD`, `SMLAD`, `QADD16` and friends) by name, but the Pico 2's silicon runs them, and the
+same `data()` hand-encoding Chapter 25 uses for VFMA reaches them. They have been verified on the
+Pico 2 with no C toolchain. What makes a Q15 FFT a project of its own is scaling: the data has to
+shrink at every stage to avoid saturating, and quiet signals can round away to nothing unless you
+manage that carefully. So the course discusses the tradeoffs of fixed-point versus floating-point
+arithmetic (constant precision regardless of magnitude, versus floating point's ability to track
+magnitude via its exponent) and leaves building one as an open capstone project. See
 [Beyond the Assembler](chapters/25-beyond-the-assembler/index.md).
 
 ### What four sections does a rigorous capstone report need, and what does each one do?

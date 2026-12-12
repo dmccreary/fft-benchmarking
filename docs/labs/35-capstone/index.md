@@ -54,7 +54,7 @@ Invent a new FFT variant and measure it against the six from Lab 34.
 | **Radix-4** | ~25% fewer multiplies in theory. But it needs four complex values plus three twiddles live at once, and the baseline already spills registers. Does the saving survive the spill traffic? **Genuinely open — nobody in this course has measured it.** |
 | **Dual-core** | The RP2350 has two M33 cores and `_thread` is available. The transform is under a millisecond, so synchronization may cost more than it saves. Expected to disappoint, which makes it instructive. |
 | **Interleaved layout** | Store `[re,im]` pairs to halve address arithmetic. Plan 02 measured the *kernel* at 1.28× — the fastest of any variant — but conversion cost destroyed it. Can you avoid the conversion? |
-| **Fixed-point Q15** | Would need a C toolchain, since MicroPython's assembler exposes no DSP instructions (Lab 28 proves it). A scoping study is a legitimate deliverable. |
+| **Fixed-point Q15** | No C toolchain needed. MicroPython's assembler won't emit the DSP instructions by name, but [Lab 33](../33-hand-encoding/index.md)'s hand-encoding trick reaches them: `SMUAD`, `SMLAD` and `QADD16` are verified on the Pico 2 by the kit's `06-dsp-hand-encode-probe.py`. The hard part is scaling: halving the data at every stage to avoid overflow can round quiet sounds away to nothing. **Genuinely open — nobody in this course has built one.** A scoping study is a legitimate deliverable too. |
 
 ### Track B — Apply
 

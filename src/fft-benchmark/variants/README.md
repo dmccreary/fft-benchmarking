@@ -190,7 +190,11 @@ V2 + V4 + V1 + V7, deliberately excluding V6. See lesson 5.
 - **Dual-core** (Plan 02 §V8). `_thread` is available and the RP2350 has two M33 cores, but the
   transform is only ~620 µs at V9 speed, so synchronization overhead is significant relative to
   the work. Expected to underperform; instructive precisely for that reason.
-- **Fixed-point Q15** (Plan 02 §V9) remains **blocked**: none of the DSP instructions it needs
-  (`smulbb`, `smlad`, `qadd16`, `ssat`) are exposed by MicroPython's assembler. See
-  [`../../kits/fft-lab-kit/probes/05-asm-instruction-probe.py`](../../kits/fft-lab-kit/probes/05-asm-instruction-probe.py).
-  This is the one case that justifies returning to a C/Pico-SDK firmware build.
+- **Fixed-point Q15** (Plan 02 §V9) is **not built yet, but no longer blocked**. MicroPython's
+  assembler won't emit the DSP instructions it needs by name
+  ([`05-asm-instruction-probe.py`](../../kits/fft-lab-kit/probes/05-asm-instruction-probe.py)),
+  but hand-encoded with `data()` the way V7 encodes `vfma`, `smuad`, `smlad` and `qadd16` run
+  correctly on the RP2350, saturation included
+  ([`06-dsp-hand-encode-probe.py`](../../kits/fft-lab-kit/probes/06-dsp-hand-encode-probe.py),
+  verified 2026-12-11). No C build is needed. The open problem is scaling: halving the data at
+  every stage to avoid overflow can round quiet signals away.

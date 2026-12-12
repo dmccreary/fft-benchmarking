@@ -1,6 +1,6 @@
 ---
 title: "Beyond the Assembler: Hand-Encoding and Instruction Formats"
-description: Hand-encoding a machine instruction the assembler refuses to emit, plus fixed-point Q15/Q31 arithmetic as a scoped tradeoff this course discusses but does not implement
+description: Hand-encoding a machine instruction the assembler refuses to emit, the same trick that unlocks the Cortex-M33's DSP instructions, and fixed-point Q15/Q31 arithmetic as a road this course maps and leaves to the capstone
 generated_by: claude skill chapter-content-generator
 date: 2026-08-10 21:05:45
 version: 0.09
@@ -10,7 +10,7 @@ version: 0.09
 
 ## Summary
 
-This chapter goes one level below the assembler, hand-encoding a machine instruction the assembler itself refuses to emit, and covers opcode formats, bit fields, and Thumb-2 encoding along the way. It also discusses fixed-point Q15/Q31 arithmetic and why this course doesn't implement it, as a scoped tradeoff rather than an oversight. This is the deepest point in the book's abstraction ladder.
+This chapter goes one level below the assembler, hand-encoding a machine instruction the assembler itself refuses to emit, and covers opcode formats, bit fields, and Thumb-2 encoding along the way. It then turns the same trick on the Cortex-M33's DSP instructions, which the assembler also refuses to emit, and discusses fixed-point Q15/Q31 arithmetic and why this course leaves a full fixed-point FFT to the capstone, as a scoped tradeoff rather than an oversight. This is the deepest point in the book's abstraction ladder.
 
 ## Concepts Covered
 
@@ -269,6 +269,44 @@ without an FPU (a Cortex-M0+, for instance), this is not an optional speedup —
 *only* way to do a fast FFT at all, since floating-point would otherwise require slow
 software emulation.
 
+## The Same Trick Unlocks the DSP Instructions
+
+Here's the payoff for everything this chapter just taught. Fixed point's natural tools are
+the Cortex-M33's **DSP instructions**, and MicroPython's assembler refuses every one of
+them by name, exactly as it refused VFMA. Write `smuad(r0, r0, r1)` in an `asm_thumb`
+function and you get the same `unsupported Thumb instruction` error.
+
+You already know what that error means: an assembler limitation, not a hardware one. The
+bit-field method you just used on VFMA works unchanged. Here are three instructions a Q15
+FFT leans on, hand-encoded and checked on a real Pico 2:
+
+| Instruction | What it does | Hand-encoded |
+|---|---|---|
+| `smuad r0, r0, r1` | two 16 × 16 multiplies, products added | `data(2, 0xFB20, 0xF001)` |
+| `smlad r0, r0, r1, r2` | the same, plus a 32-bit accumulator | `data(2, 0xFB20, 0x2001)` |
+| `qadd16 r0, r0, r1` | two saturating 16-bit adds at once | `data(2, 0xFA90, 0xF011)` |
+
+Each is a 32-bit Thumb-2 instruction written as its two halfwords, first halfword first.
+And each one packs **two** 16-bit values into a single 32-bit register and works on both
+at once. That's the M33's real SIMD, the packed-integer kind
+[Talking to the FPU](../22-talking-to-the-fpu/index.md) pointed at, and it's yours from
+stock MicroPython with no C toolchain in sight.
+
+Saturation shows up right on cue, too. Hand `qadd16` the pairs (32767, 1) and (1, 1), and
+you get back (32767, 2): the high lane clamps at the Q15 ceiling instead of wrapping around
+to −32768, exactly the behavior the previous section promised. The kit's
+[`06-dsp-hand-encode-probe.py`](https://github.com/dmccreary/fft-benchmarking/blob/main/src/kits/fft-lab-kit/probes/06-dsp-hand-encode-probe.py)
+runs both kinds of verification from this chapter on your own board: it rebuilds each
+encoding from its bit fields, then checks the chip's answers against values you can work
+out by hand.
+
+!!! mascot-tip "A hand-encoded instruction is welded to its registers"
+    ![Echo giving a tip](../../img/mascot/tip.png){ class="mascot-admonition-img" }
+    A mnemonic lets you pick registers each time you write it; a `data()` word doesn't.
+    `data(2, 0xFB20, 0xF001)` is `smuad r0, r0, r1` forever, so a different register
+    means a fresh encoding. Keep hand-encoded instructions on r0–r2, where `asm_thumb`
+    already puts a function's arguments, and you'll rarely need one.
+
 ## Precision Tradeoffs, and Why This Course Stops Here
 
 Choosing between floating-point and fixed-point is a genuine set of **precision
@@ -279,13 +317,16 @@ runs on any core, integer-only included, but demands careful manual scaling at e
 stage of a computation to avoid saturating away real signal — get the scaling wrong, and
 saturation silently discards precision rather than raising any error.
 
-This course scopes fixed-point arithmetic deliberately as something to understand, not
-implement. As the course description states directly: MicroPython's inline assembler
-exposes none of the actual DSP saturating instructions a real Q15 implementation would
-need, so no working fixed-point FFT gets built here. A scoping study — analyzing what a
-Q15 FFT would require on this hardware, without necessarily completing a working
-implementation — remains an available capstone topic in Chapter 27, for exactly the
-students this gap leaves curious.
+So the instructions aren't what stands in the way. The scaling is. A butterfly's outputs
+can be up to twice as large as its inputs, so a Q15 FFT has to keep shrinking its data to
+avoid saturating. The usual cure is to halve every value at every stage, which for a
+256-point transform divides the whole signal by 256. Loud sounds survive that; quiet ones
+can round away to nothing unless you track a shared exponent for each block of samples
+(**block floating point**). Getting that right is a project of its own, so this course
+teaches the tradeoff and builds its FFTs in floating point. A working Q15 FFT, and whether
+it actually beats the float assembly FFT on this chip, is an open capstone project in
+Chapter 27 for exactly the students this leaves curious. A scoping study of what one
+would take is a legitimate deliverable too.
 
 ??? question "Why might a Q15 FFT be a bad choice for a signal with a very wide dynamic range — quiet passages and loud transients in the same recording? Click to check."
     Q15's fixed 15 fractional bits give every value the same fixed precision regardless of
@@ -299,8 +340,9 @@ students this gap leaves curious.
 !!! mascot-celebration "You've reached the floor of the abstraction ladder"
     ![Echo celebrating](../../img/mascot/celebration.png){ class="mascot-admonition-img" }
     Not bad for a $5 chip! You hand-encoded an instruction your own toolchain refused to
-    write, verified it two independent ways, and can now explain precisely why this
-    course stopped at floating point instead of chasing fixed point too. Chapter 26 pulls
+    write, verified it two independent ways, and watched the same trick open up the
+    chip's DSP instructions. The door to fixed point is unlocked, and you can explain
+    precisely why this course leaves walking through it to the capstone. Chapter 26 pulls
     every variant you've built — from Chapter 12's Python FFT through today's hand-encoded
     instruction — into one honest, predicted-then-measured comparison.
 

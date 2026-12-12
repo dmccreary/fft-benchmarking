@@ -966,7 +966,7 @@ The portion of a processing cycle spent updating the display, including Text Ren
 
 Instructions added by the ARM DSP extension that perform saturating, packing, and multiply-accumulate operations on integers, present on Cortex-M4, Cortex-M7, and Cortex-M33 cores but absent from ARMv6-M cores such as the Cortex-M0+.
 
-**Example:** `SMUAD` and `QADD16` are DSP Instructions the Pico 2's silicon implements, though MicroPython's inline assembler does not expose them.
+**Example:** `SMUAD` and `QADD16` are DSP Instructions the Pico 2's silicon implements; MicroPython's inline assembler won't emit them by name, but a Data Directive can emit them as hand-encoded raw machine words.
 
 #### DTMF Decoder Project
 

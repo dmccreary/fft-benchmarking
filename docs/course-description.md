@@ -233,9 +233,9 @@ writing one, and why **reading** low-level code is the durable skill.
 
 - Assembly language for non-ARM instruction sets
 - FPGA and ASIC implementations of FFTs
-- Fixed-point Q15 arithmetic **in implementation** — Lab 28 demonstrates that MicroPython's
-  assembler exposes none of the required DSP instructions, and the tradeoff is discussed, but no
-  working Q15 FFT is built. A scoping study is an available capstone topic.
+- A working fixed-point Q15 FFT — the tradeoff is discussed, and the DSP instructions it needs
+  are shown to be reachable by hand-encoding (MicroPython's assembler won't emit them by name),
+  but building one is left as a capstone project.
 - Multi-dimensional and non-power-of-two transforms
 - Filter design beyond the windowing needed for clean spectra
 

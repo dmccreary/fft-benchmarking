@@ -19,7 +19,8 @@ than be told, how architecture and algorithm choices trade against each other.
 | v3 viper / native / python | 22.7M–26.5M | ~0.005× | — | compiled Python ≈ interpreted Python here |
 
 Not built: **radix-4** (V5) and **dual-core** (V8) remain specified but unimplemented;
-**Q15 fixed-point** (V9 in §5) is confirmed blocked. See the variants README for why.
+**Q15 fixed-point** (V9 in §5) was recorded here as blocked. *Corrected 2026-12-11:* it is
+reachable by hand-encoding the DSP instructions with `data()`; see the note under V9 in §5.
 
 Every quantitative hypothesis in §5 was optimistic. That is the most useful outcome of the
 exercise and should be preserved in the student lab: predictions were directionally right and
@@ -52,7 +53,7 @@ asks the runtime directly which optimization instructions assemble:
 |---|---|---|
 | `vfma` / `vfms` (fused MAC) | **missing** | V7 must hand-encode the instruction word |
 | `vmla` / `vmls` (chained MAC) | **missing** | no assembler-level MAC at all |
-| `smulbb`, `smlabb`, `smuad`, `qadd16`, `ssat`, `pkhbt` | **missing** | fixed-point Q15 SIMD is unreachable (V9) |
+| `smulbb`, `smlabb`, `smuad`, `qadd16`, `ssat`, `pkhbt` | **missing** | no Q15 SIMD by mnemonic; hand-encode with `data()` (V9) |
 | `mla` (32-bit MAC) | **missing** | — |
 | `vneg`, `vdiv`, `vsqrt`, `asr` | available | usable in variants |
 | `@micropython.native`, `@micropython.viper` | available | enables the abstraction ladder (V3) |
@@ -125,7 +126,7 @@ Each variant isolates one dimension, so a student can attribute a result to a ca
 | Memory layout | V6 interleaved vs. split | addressing overhead |
 | Instruction encoding | V7 raw-encoded VFMA | the assembler is not the ISA |
 | Parallelism | V8 dual-core | Amdahl's law, synchronization cost |
-| Numeric representation | V9 fixed-point Q15 | precision vs. speed (needs firmware) |
+| Numeric representation | V9 fixed-point Q15 | precision vs. speed (hand-encoded DSP instructions) |
 
 ## 5. Variant Specifications
 
@@ -198,6 +199,12 @@ packed 2-way SIMD (`SMUAD`, `QADD16`) could process two Q15 values per instructi
 *Teaching point:* precision traded for speed, and a concrete answer to "when is the heavier
 toolchain worth it?" Document as a scoped follow-on plan (Plan 03) rather than attempting it
 here.
+
+> **Correction, 2026-12-11.** V9 is not blocked on the inline-assembly path. The assembler
+> refuses these mnemonics, but the silicon executes them: hand-encoded with `data()` (the V7
+> technique), `smuad`, `smlad` and `qadd16` returned correct results on the RP2350, saturation
+> included. See `src/kits/fft-lab-kit/probes/06-dsp-hand-encode-probe.py`. A Q15 FFT therefore
+> needs no C firmware; the remaining hard problem is per-stage scaling.
 
 ## 6. Benchmark Methodology
 

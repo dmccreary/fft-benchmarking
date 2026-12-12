@@ -300,8 +300,37 @@ buttons.
 | INMP441 microphone, I2S0 | SCK GP10, WS GP11, SD GP12 |
 | MODE and SELECT push buttons | GP14 and GP15, each with its other leg to GND. The Pico's internal pull-ups do the rest. |
 
-**Install:** from the repository root, copy the three libraries and the demo, then reset. As
-`main.py` the demo starts every time the Pico powers up.
+**Install:** plug in the Pico 2, close Thonny, and run the upload script from the repository
+root. As `main.py` the demo starts every time the Pico powers up.
+
+```bash
+src/fast-fft-oled-demo/upload-code.sh
+```
+
+!!! note "One command uploads the demo *and* its supporting libraries"
+    The demo's code lives in three different folders of the repository, and a fresh Pico 2
+    has none of it. `upload-code.sh` gathers everything the demo imports and copies all four
+    files in one go:
+
+    | From the repository | To the Pico | What it is |
+    |---|---|---|
+    | `src/fast-fft-oled-demo/main.py` | `/main.py` | the demo itself |
+    | `src/fft-benchmark/device/fft_asm.py` | `/lib/fft_asm.py` | the assembly FFT |
+    | `src/fft-benchmark/device/dwt_timer.py` | `/lib/dwt_timer.py` | the cycle timer, which `fft_asm` imports |
+    | `src/kits/fft-lab-kit/lib/ssd1306.py` | `/lib/ssd1306.py` | the OLED driver |
+
+[`upload-code.sh`](https://github.com/dmccreary/fft-benchmarking/blob/main/src/fast-fft-oled-demo/upload-code.sh)
+also finds the Pico's port and checks that the board is a Pico 2. After uploading, it imports
+the libraries on the board, which assembles the FFT. If the firmware is
+too old you find out right there, not from a blank screen. Nothing on the board is deleted, and
+a different `main.py` already there is renamed to `main-before-fft-demo.py` first.
+
+A brand-new Pico 2 needs MicroPython (v1.24 or newer) first. Hold BOOTSEL while you plug it
+in, then copy the RPI_PICO2 `.uf2` file from
+[micropython.org](https://micropython.org/download/RPI_PICO2/) onto the RPI-RP2 drive that
+appears.
+
+To install by hand instead, run these four commands from the repository root:
 
 ```bash
 mpremote mkdir :lib

@@ -55,7 +55,32 @@ Without the buttons the demo still runs; it just stays on the BARS screen.
 ## Install
 
 The demo needs three libraries in the Pico's `:lib/`, and it runs at power-up as
-`main.py`. From the repository root:
+`main.py`. With the Pico 2 plugged in (and Thonny closed), run:
+
+```sh
+src/fast-fft-oled-demo/upload-code.sh
+```
+
+It uploads the demo **and the supporting libraries it imports**, which live in other
+folders of this repository. A fresh Pico 2 needs nothing else but MicroPython:
+
+| From the repository | To the Pico | What it is |
+|---|---|---|
+| `src/fast-fft-oled-demo/main.py` | `/main.py` | the demo itself |
+| `src/fft-benchmark/device/fft_asm.py` | `/lib/fft_asm.py` | the assembly FFT |
+| `src/fft-benchmark/device/dwt_timer.py` | `/lib/dwt_timer.py` | the cycle timer, which `fft_asm` imports |
+| `src/kits/fft-lab-kit/lib/ssd1306.py` | `/lib/ssd1306.py` | the OLED driver |
+
+The script finds the Pico's port (or use `PORT=/dev/cu.usbmodem... ./upload-code.sh`),
+checks that the board is an RP2350, uploads those four files, assembles the FFT on the board
+to confirm the firmware works, and starts the demo. It deletes nothing. A different
+`main.py` already on the board is renamed to `main-before-fft-demo.py` first.
+
+A brand-new Pico 2 needs MicroPython (v1.24 or newer) before the script can talk to it:
+hold BOOTSEL while plugging it in, then copy the RPI_PICO2 `.uf2` from
+https://micropython.org/download/RPI_PICO2/ onto the RPI-RP2 drive.
+
+To install by hand instead, from the repository root:
 
 ```sh
 mpremote mkdir :lib

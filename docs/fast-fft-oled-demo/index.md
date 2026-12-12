@@ -201,17 +201,19 @@ The demo fixes the rest. It finishes each frame in under 8 ms, then spends the r
 simply waiting for the microphone. It also does twice the work of Lab 24, with a 512-point FFT
 for 25 Hz bins instead of 50 Hz ones.
 
-Every screen fits in the 20 ms frame. These were measured in a quiet room:
+Every screen fits in the 20 ms frame. The first number in each range is a quiet room; the
+second is with loud test sounds playing, which gives the screens more to draw:
 
 | Screen | Work per frame | Spare time per frame |
 |---|---|---|
-| Bars | 7 ms | 13 ms |
-| Waterfall | 11 ms | 9 ms |
-| Note | 7–9 ms | 11–13 ms |
-| Scope | 12 ms | 8 ms |
+| Bars | 7–9 ms | 11–13 ms |
+| Waterfall | 11–13 ms | 7–9 ms |
+| Note | 7–10 ms | 10–13 ms |
+| Scope | 12–16 ms | 4–8 ms |
 
 The scope is the most expensive screen. Python shifts 256 raw samples and draws 127 line
-segments every frame, and still has 8 ms to spare.
+segments every frame, and a loud, jagged wave means longer lines. Even then it has 4 ms to
+spare.
 
 ## How It Gets So Fast
 

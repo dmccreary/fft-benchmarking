@@ -36,8 +36,8 @@ At 50 fps the demo keeps up with the audio, with more than half of each frame to
 Tones played from a laptop speaker read 999–1000 Hz for a 1 kHz tone and 2500 Hz for a
 2.5 kHz tone.
 
-Work per frame by screen, in a quiet room (v2.0.0): BARS 7 ms, WATERFALL 11 ms, NOTE
-7–9 ms, SCOPE 12 ms. Every screen holds 50 fps.
+Work per frame by screen (v2.0.1), quiet room to loud test sounds: BARS 7–9 ms,
+WATERFALL 11–13 ms, NOTE 7–10 ms, SCOPE 12–16 ms. Every screen holds 50 fps.
 
 ## Hardware
 

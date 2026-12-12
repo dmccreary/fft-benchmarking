@@ -36,6 +36,7 @@
 
 import framebuf
 import gc
+import sys
 import math
 import micropython
 import time
@@ -47,7 +48,7 @@ import ssd1306
 from fft_asm import FFT
 
 PROGRAM = "fast-fft-oled-demo"
-VERSION = "2.0.0"           # 2.0.0: four modes on two buttons
+VERSION = "2.0.1"           # 2.0.1: NOTE no longer crashes on low hums
 
 # --- Audio ------------------------------------------------------------------
 N = 512                     # FFT size: 40 ms of sound
@@ -227,11 +228,25 @@ class Bands:
         for j in range(lo + 1, hi):
             if power[j] > power[k]:
                 k = j
-        if 0 < k < N // 2 - 1:
-            a, c, d = db(power[k - 1]), db(power[k]), db(power[k + 1])
-            den = a - 2 * c + d
-            if den < 0:
-                return (k + 0.5 * (a - d) / den) * BIN_HZ
+        # The band's loudest bin can sit on the slope of a bigger peak just
+        # outside the band (low bands are one bin wide). Climb to the top of
+        # that peak first. A parabola through three bins only lands between
+        # them when the middle bin is the highest; on a slope it can run off
+        # to any frequency, even a negative one.
+        bottom, top = self.edge_list[0], N // 2 - 2
+        k = max(bottom, min(k, top))        # keep k-1 and k+1 inside the spectrum
+        while True:
+            if k < top and power[k + 1] > power[k]:
+                k += 1
+            elif k > bottom and power[k - 1] > power[k]:
+                k -= 1
+            else:
+                break
+        a, c, d = db(power[k - 1]), db(power[k]), db(power[k + 1])
+        den = a - 2 * c + d
+        if den < 0:
+            off = 0.5 * (a - d) / den
+            return (k + max(-0.5, min(0.5, off))) * BIN_HZ
         return k * BIN_HZ
 
 
@@ -402,7 +417,7 @@ def draw_note():
     """The loudest pitch as a note name, with a needle showing how far off it is."""
     oled.fill(0)
     header(hz_text)
-    if not hz_value:
+    if hz_value <= 0:
         big_text("--", (W - 48) // 2, 14, 3)
         return
     n = 12 * math.log(hz_value / 440) / LOG2 + 69       # MIDI note number
@@ -450,6 +465,20 @@ def draw_scope(raw):
         y = SCOPE_MID - int((v[start + x] - dc) * k)
         oled.line(x - 1, prev, x, y, 1)
         prev = y
+
+
+errors = 0
+
+
+def report_error(where, e):
+    """Print the first few errors in full, then just a running count."""
+    global errors
+    errors += 1
+    if errors <= 3:
+        print("ERROR in %s (frame %d):" % (where, frames))
+        sys.print_exception(e)
+    elif errors % 100 == 0:
+        print("%d errors so far" % errors)
 
 
 def freeze_banner():
@@ -555,12 +584,14 @@ try:
         bs = rows if mode == WATERFALL_MODE else bars
         bs.measure()
         best_b, best_up = bs.levels()
+        hz_value = 0.0
+        hz_text = "  --Hz"
         if best_up > PEAK_SHOW_DB:
-            hz_value = bs.peak_hz(best_b)
-            hz_text = "%4dHz" % int(hz_value + 0.5)
-        else:
-            hz_value = 0.0
-            hz_text = "  --Hz"
+            try:
+                hz_value = bs.peak_hz(best_b)
+                hz_text = "%4dHz" % int(hz_value + 0.5)
+            except Exception as e:
+                report_error("readout", e)
 
         fft_us_sum += us
         fft_us_n += 1
@@ -571,14 +602,21 @@ try:
         tc = time.ticks_us()
 
         if not frozen:
-            if mode == BARS_MODE:
-                draw_bars()
-            elif mode == WATERFALL_MODE:
-                draw_waterfall()
-            elif mode == NOTE_MODE:
-                draw_note()
-            else:
-                draw_scope(newest)
+            # A bug in one screen must never freeze a live demo: log it to the
+            # serial console, say so on the OLED, and keep listening.
+            try:
+                if mode == BARS_MODE:
+                    draw_bars()
+                elif mode == WATERFALL_MODE:
+                    draw_waterfall()
+                elif mode == NOTE_MODE:
+                    draw_note()
+                else:
+                    draw_scope(newest)
+            except Exception as e:
+                report_error(MODES[mode], e)
+                oled.fill_rect(0, 0, W, TOP - 1, 0)
+                oled.text("%s error" % MODES[mode], 0, 0, 1)
             oled.show()
         td = time.ticks_us()
 

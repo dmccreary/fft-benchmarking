@@ -1509,7 +1509,8 @@ the part you <em>didn't</em> speed up.</p>
 <p>The demo fixes the rest. It finishes each frame in under 8 ms, then spends the remaining 12 ms
 simply waiting for the microphone. It also does twice the work of Lab 24, with a 512-point FFT
 for 25 Hz bins instead of 50 Hz ones.</p>
-<p>Every screen fits in the 20 ms frame. These were measured in a quiet room:</p>
+<p>Every screen fits in the 20 ms frame. The first number in each range is a quiet room; the
+second is with loud test sounds playing, which gives the screens more to draw:</p>
 <table>
 <thead>
 <tr>
@@ -1521,28 +1522,29 @@ for 25 Hz bins instead of 50 Hz ones.</p>
 <tbody>
 <tr>
 <td>Bars</td>
-<td>7 ms</td>
-<td>13 ms</td>
-</tr>
-<tr>
-<td>Waterfall</td>
-<td>11 ms</td>
-<td>9 ms</td>
-</tr>
-<tr>
-<td>Note</td>
 <td>7–9 ms</td>
 <td>11–13 ms</td>
 </tr>
 <tr>
+<td>Waterfall</td>
+<td>11–13 ms</td>
+<td>7–9 ms</td>
+</tr>
+<tr>
+<td>Note</td>
+<td>7–10 ms</td>
+<td>10–13 ms</td>
+</tr>
+<tr>
 <td>Scope</td>
-<td>12 ms</td>
-<td>8 ms</td>
+<td>12–16 ms</td>
+<td>4–8 ms</td>
 </tr>
 </tbody>
 </table>
 <p>The scope is the most expensive screen. Python shifts 256 raw samples and draws 127 line
-segments every frame, and still has 8 ms to spare.</p>
+segments every frame, and a loud, jagged wave means longer lines. Even then it has 4 ms to
+spare.</p>
 <h2 id="how-it-gets-so-fast">How It Gets So Fast</h2>
 <p>None of this speed comes from a cleverer algorithm. <code>fft_asm</code> is the radix-2 Cooley–Tukey FFT,
 published in 1965 and run on the minicomputers of the 1970s and 1980s. A 512-point transform
@@ -1666,8 +1668,8 @@ root. As <code>main.py</code> the demo starts every time the Pico powers up.</p>
 <div class="admonition note">
 <p class="admonition-title">One command uploads the demo <em>and</em> its supporting libraries</p>
 <p>The demo's code lives in three different folders of the repository, and a fresh Pico 2
-has none of it. <code>upload-code.sh</code> gathers everything the demo imports and copies all four
-files in one go:</p>
+has none of it. <code>upload-code.sh</code> gathers everything the demo imports, plus the button
+test, and copies all five files in one go:</p>
 <table>
 <thead>
 <tr>
@@ -1697,6 +1699,11 @@ files in one go:</p>
 <td><code>/lib/ssd1306.py</code></td>
 <td>the OLED driver</td>
 </tr>
+<tr>
+<td><code>src/fast-fft-oled-demo/button-test.py</code></td>
+<td><code>/button-test.py</code></td>
+<td>a wiring check for the two buttons</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -1720,6 +1727,16 @@ appears.</p>
 </code></pre></div></td></tr></table></div>
 <p>To try it once without installing it, use <code>mpremote run src/fast-fft-oled-demo/main.py</code>. To stop
 it starting at power-up, use <code>mpremote rm :main.py</code>.</p>
+<p><strong>Check the buttons:</strong> before the first run, make sure MODE and SELECT are wired the way the
+demo reads them.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>mpremote<span class="w"> </span>run<span class="w"> </span>src/fast-fft-oled-demo/button-test.py
+</code></pre></div></td></tr></table></div>
+<p>You can also run <code>button-test.py</code> from Thonny, since the upload script puts it on the board.
+Each box fills while you hold its button and counts presses, and the screen says <code>PASS</code> once
+both work. It also catches the usual breadboard mistakes: a 4-leg button turned 90° (it reads
+pressed with nothing touching it), a wire one hole off (a press shows up on some other pin),
+or a leg wired to 3V3 instead of GND.</p>
+<p><img alt="The button test screen: two boxes labeled MODE GP14 and SELECT GP15, each with a press count of zero, and the prompt &quot;press each one&quot;." src="img/button-test.png" width="400" /></p>
 <p><strong>Use it:</strong></p>
 <ol>
 <li>Keep quiet for the first second, while "listening to the room" shows.</li>
@@ -2406,7 +2423,45 @@ when it runs on its own.</p>
 <span class="normal">607</span>
 <span class="normal">608</span>
 <span class="normal">609</span>
-<span class="normal">610</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Real-time FFT spectrum analyzer: Raspberry Pi Pico 2 + INMP441 mic + 128x64 OLED</span>
+<span class="normal">610</span>
+<span class="normal">611</span>
+<span class="normal">612</span>
+<span class="normal">613</span>
+<span class="normal">614</span>
+<span class="normal">615</span>
+<span class="normal">616</span>
+<span class="normal">617</span>
+<span class="normal">618</span>
+<span class="normal">619</span>
+<span class="normal">620</span>
+<span class="normal">621</span>
+<span class="normal">622</span>
+<span class="normal">623</span>
+<span class="normal">624</span>
+<span class="normal">625</span>
+<span class="normal">626</span>
+<span class="normal">627</span>
+<span class="normal">628</span>
+<span class="normal">629</span>
+<span class="normal">630</span>
+<span class="normal">631</span>
+<span class="normal">632</span>
+<span class="normal">633</span>
+<span class="normal">634</span>
+<span class="normal">635</span>
+<span class="normal">636</span>
+<span class="normal">637</span>
+<span class="normal">638</span>
+<span class="normal">639</span>
+<span class="normal">640</span>
+<span class="normal">641</span>
+<span class="normal">642</span>
+<span class="normal">643</span>
+<span class="normal">644</span>
+<span class="normal">645</span>
+<span class="normal">646</span>
+<span class="normal">647</span>
+<span class="normal">648</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Real-time FFT spectrum analyzer: Raspberry Pi Pico 2 + INMP441 mic + 128x64 OLED</span>
 <span class="c1">#</span>
 <span class="c1"># Live sound in, picture out, 50 times a second:</span>
 <span class="c1">#</span>
@@ -2444,6 +2499,7 @@ when it runs on its own.</p>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">framebuf</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">gc</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">micropython</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
@@ -2455,7 +2511,7 @@ when it runs on its own.</p>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fft_asm</span><span class="w"> </span><span class="kn">import</span> <span class="n">FFT</span>
 
 <span class="n">PROGRAM</span> <span class="o">=</span> <span class="s2">"fast-fft-oled-demo"</span>
-<span class="n">VERSION</span> <span class="o">=</span> <span class="s2">"2.0.0"</span>           <span class="c1"># 2.0.0: four modes on two buttons</span>
+<span class="n">VERSION</span> <span class="o">=</span> <span class="s2">"2.0.1"</span>           <span class="c1"># 2.0.1: NOTE no longer crashes on low hums</span>
 
 <span class="c1"># --- Audio ------------------------------------------------------------------</span>
 <span class="n">N</span> <span class="o">=</span> <span class="mi">512</span>                     <span class="c1"># FFT size: 40 ms of sound</span>
@@ -2633,11 +2689,25 @@ when it runs on its own.</p>
         <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">lo</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">hi</span><span class="p">):</span>
             <span class="k">if</span> <span class="n">power</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">power</span><span class="p">[</span><span class="n">k</span><span class="p">]:</span>
                 <span class="n">k</span> <span class="o">=</span> <span class="n">j</span>
-        <span class="k">if</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">k</span> <span class="o">&lt;</span> <span class="n">N</span> <span class="o">//</span> <span class="mi">2</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
-            <span class="n">a</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="n">db</span><span class="p">(</span><span class="n">power</span><span class="p">[</span><span class="n">k</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]),</span> <span class="n">db</span><span class="p">(</span><span class="n">power</span><span class="p">[</span><span class="n">k</span><span class="p">]),</span> <span class="n">db</span><span class="p">(</span><span class="n">power</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">])</span>
-            <span class="n">den</span> <span class="o">=</span> <span class="n">a</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">c</span> <span class="o">+</span> <span class="n">d</span>
-            <span class="k">if</span> <span class="n">den</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
-                <span class="k">return</span> <span class="p">(</span><span class="n">k</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">a</span> <span class="o">-</span> <span class="n">d</span><span class="p">)</span> <span class="o">/</span> <span class="n">den</span><span class="p">)</span> <span class="o">*</span> <span class="n">BIN_HZ</span>
+        <span class="c1"># The band's loudest bin can sit on the slope of a bigger peak just</span>
+        <span class="c1"># outside the band (low bands are one bin wide). Climb to the top of</span>
+        <span class="c1"># that peak first. A parabola through three bins only lands between</span>
+        <span class="c1"># them when the middle bin is the highest; on a slope it can run off</span>
+        <span class="c1"># to any frequency, even a negative one.</span>
+        <span class="n">bottom</span><span class="p">,</span> <span class="n">top</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">edge_list</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">N</span> <span class="o">//</span> <span class="mi">2</span> <span class="o">-</span> <span class="mi">2</span>
+        <span class="n">k</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">bottom</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">top</span><span class="p">))</span>        <span class="c1"># keep k-1 and k+1 inside the spectrum</span>
+        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">k</span> <span class="o">&lt;</span> <span class="n">top</span> <span class="ow">and</span> <span class="n">power</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">power</span><span class="p">[</span><span class="n">k</span><span class="p">]:</span>
+                <span class="n">k</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">elif</span> <span class="n">k</span> <span class="o">&gt;</span> <span class="n">bottom</span> <span class="ow">and</span> <span class="n">power</span><span class="p">[</span><span class="n">k</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">power</span><span class="p">[</span><span class="n">k</span><span class="p">]:</span>
+                <span class="n">k</span> <span class="o">-=</span> <span class="mi">1</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">break</span>
+        <span class="n">a</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="n">db</span><span class="p">(</span><span class="n">power</span><span class="p">[</span><span class="n">k</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]),</span> <span class="n">db</span><span class="p">(</span><span class="n">power</span><span class="p">[</span><span class="n">k</span><span class="p">]),</span> <span class="n">db</span><span class="p">(</span><span class="n">power</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">])</span>
+        <span class="n">den</span> <span class="o">=</span> <span class="n">a</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">c</span> <span class="o">+</span> <span class="n">d</span>
+        <span class="k">if</span> <span class="n">den</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">off</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">a</span> <span class="o">-</span> <span class="n">d</span><span class="p">)</span> <span class="o">/</span> <span class="n">den</span>
+            <span class="k">return</span> <span class="p">(</span><span class="n">k</span> <span class="o">+</span> <span class="nb">max</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">off</span><span class="p">)))</span> <span class="o">*</span> <span class="n">BIN_HZ</span>
         <span class="k">return</span> <span class="n">k</span> <span class="o">*</span> <span class="n">BIN_HZ</span>
 
 
@@ -2808,7 +2878,7 @@ when it runs on its own.</p>
 <span class="w">    </span><span class="sd">"""The loudest pitch as a note name, with a needle showing how far off it is."""</span>
     <span class="n">oled</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
     <span class="n">header</span><span class="p">(</span><span class="n">hz_text</span><span class="p">)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">hz_value</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">hz_value</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
         <span class="n">big_text</span><span class="p">(</span><span class="s2">"--"</span><span class="p">,</span> <span class="p">(</span><span class="n">W</span> <span class="o">-</span> <span class="mi">48</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
         <span class="k">return</span>
     <span class="n">n</span> <span class="o">=</span> <span class="mi">12</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">hz_value</span> <span class="o">/</span> <span class="mi">440</span><span class="p">)</span> <span class="o">/</span> <span class="n">LOG2</span> <span class="o">+</span> <span class="mi">69</span>       <span class="c1"># MIDI note number</span>
@@ -2856,6 +2926,20 @@ when it runs on its own.</p>
         <span class="n">y</span> <span class="o">=</span> <span class="n">SCOPE_MID</span> <span class="o">-</span> <span class="nb">int</span><span class="p">((</span><span class="n">v</span><span class="p">[</span><span class="n">start</span> <span class="o">+</span> <span class="n">x</span><span class="p">]</span> <span class="o">-</span> <span class="n">dc</span><span class="p">)</span> <span class="o">*</span> <span class="n">k</span><span class="p">)</span>
         <span class="n">oled</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">prev</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
         <span class="n">prev</span> <span class="o">=</span> <span class="n">y</span>
+
+
+<span class="n">errors</span> <span class="o">=</span> <span class="mi">0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">report_error</span><span class="p">(</span><span class="n">where</span><span class="p">,</span> <span class="n">e</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Print the first few errors in full, then just a running count."""</span>
+    <span class="k">global</span> <span class="n">errors</span>
+    <span class="n">errors</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">errors</span> <span class="o">&lt;=</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"ERROR in </span><span class="si">%s</span><span class="s2"> (frame </span><span class="si">%d</span><span class="s2">):"</span> <span class="o">%</span> <span class="p">(</span><span class="n">where</span><span class="p">,</span> <span class="n">frames</span><span class="p">))</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">print_exception</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">errors</span> <span class="o">%</span> <span class="mi">100</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="si">%d</span><span class="s2"> errors so far"</span> <span class="o">%</span> <span class="n">errors</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">freeze_banner</span><span class="p">():</span>
@@ -2961,12 +3045,14 @@ when it runs on its own.</p>
         <span class="n">bs</span> <span class="o">=</span> <span class="n">rows</span> <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="n">WATERFALL_MODE</span> <span class="k">else</span> <span class="n">bars</span>
         <span class="n">bs</span><span class="o">.</span><span class="n">measure</span><span class="p">()</span>
         <span class="n">best_b</span><span class="p">,</span> <span class="n">best_up</span> <span class="o">=</span> <span class="n">bs</span><span class="o">.</span><span class="n">levels</span><span class="p">()</span>
+        <span class="n">hz_value</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="n">hz_text</span> <span class="o">=</span> <span class="s2">"  --Hz"</span>
         <span class="k">if</span> <span class="n">best_up</span> <span class="o">&gt;</span> <span class="n">PEAK_SHOW_DB</span><span class="p">:</span>
-            <span class="n">hz_value</span> <span class="o">=</span> <span class="n">bs</span><span class="o">.</span><span class="n">peak_hz</span><span class="p">(</span><span class="n">best_b</span><span class="p">)</span>
-            <span class="n">hz_text</span> <span class="o">=</span> <span class="s2">"</span><span class="si">%4d</span><span class="s2">Hz"</span> <span class="o">%</span> <span class="nb">int</span><span class="p">(</span><span class="n">hz_value</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">hz_value</span> <span class="o">=</span> <span class="mf">0.0</span>
-            <span class="n">hz_text</span> <span class="o">=</span> <span class="s2">"  --Hz"</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">hz_value</span> <span class="o">=</span> <span class="n">bs</span><span class="o">.</span><span class="n">peak_hz</span><span class="p">(</span><span class="n">best_b</span><span class="p">)</span>
+                <span class="n">hz_text</span> <span class="o">=</span> <span class="s2">"</span><span class="si">%4d</span><span class="s2">Hz"</span> <span class="o">%</span> <span class="nb">int</span><span class="p">(</span><span class="n">hz_value</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                <span class="n">report_error</span><span class="p">(</span><span class="s2">"readout"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
 
         <span class="n">fft_us_sum</span> <span class="o">+=</span> <span class="n">us</span>
         <span class="n">fft_us_n</span> <span class="o">+=</span> <span class="mi">1</span>
@@ -2977,14 +3063,21 @@ when it runs on its own.</p>
         <span class="n">tc</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">ticks_us</span><span class="p">()</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="n">frozen</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="n">BARS_MODE</span><span class="p">:</span>
-                <span class="n">draw_bars</span><span class="p">()</span>
-            <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="n">WATERFALL_MODE</span><span class="p">:</span>
-                <span class="n">draw_waterfall</span><span class="p">()</span>
-            <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="n">NOTE_MODE</span><span class="p">:</span>
-                <span class="n">draw_note</span><span class="p">()</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">draw_scope</span><span class="p">(</span><span class="n">newest</span><span class="p">)</span>
+            <span class="c1"># A bug in one screen must never freeze a live demo: log it to the</span>
+            <span class="c1"># serial console, say so on the OLED, and keep listening.</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="n">BARS_MODE</span><span class="p">:</span>
+                    <span class="n">draw_bars</span><span class="p">()</span>
+                <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="n">WATERFALL_MODE</span><span class="p">:</span>
+                    <span class="n">draw_waterfall</span><span class="p">()</span>
+                <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="n">NOTE_MODE</span><span class="p">:</span>
+                    <span class="n">draw_note</span><span class="p">()</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">draw_scope</span><span class="p">(</span><span class="n">newest</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                <span class="n">report_error</span><span class="p">(</span><span class="n">MODES</span><span class="p">[</span><span class="n">mode</span><span class="p">],</span> <span class="n">e</span><span class="p">)</span>
+                <span class="n">oled</span><span class="o">.</span><span class="n">fill_rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="n">TOP</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+                <span class="n">oled</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"</span><span class="si">%s</span><span class="s2"> error"</span> <span class="o">%</span> <span class="n">MODES</span><span class="p">[</span><span class="n">mode</span><span class="p">],</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
             <span class="n">oled</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
         <span class="n">td</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">ticks_us</span><span class="p">()</span>
 

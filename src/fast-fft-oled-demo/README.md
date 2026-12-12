@@ -1,17 +1,28 @@
 # Fast FFT OLED Demo
 
 A real-time spectrum analyzer for the Raspberry Pi Pico 2. Live sound from the INMP441
-microphone becomes 32 log-spaced bars on the 128×64 OLED, 50 times a second. The top line
-shows the loudest frequency in Hz and the FFT's own measured run time.
+microphone appears on the 128×64 OLED 50 times a second, on one of four screens:
+
+| Screen | What it shows |
+|---|---|
+| **BARS** (at power-up) | 32 log-spaced bars from 100 Hz to 6.4 kHz, with falling peak markers |
+| **WATERFALL** | a scrolling spectrogram: 54 pitch rows, the last 2.5 s, newest at the right |
+| **NOTE** | the loudest pitch as a note name (A4, C#5, ...) with a ±50-cent tuning needle |
+| **SCOPE** | the newest 10 ms of the raw waveform, triggered and auto-zoomed |
+
+The top line shows the loudest frequency in Hz and the FFT's own measured run time.
 
 ```
-mic (I2S) -> Hann window -> 512-point FFT -> power -> 32 log-spaced bars
-             asm_thumb      asm_thumb        asm_thumb   Python draws
+mic (I2S) -> Hann window -> 512-point FFT -> power -> band peaks -> one of 4 screens
+             asm_thumb      asm_thumb        asm_thumb  asm_thumb     Python draws
 ```
 
 Every per-sample step runs as ARM assembly on the Cortex-M33's FPU. The FFT is
 `fft_asm.py` from `src/fft-benchmark/device/`, and the window, power and band-peak loops
-are in `main.py`. Python only draws 32 bars and two lines of text.
+are in `main.py`. Python only handles a few dozen band levels and the drawing.
+
+The textbook page, with screen captures of every mode, is
+`docs/fast-fft-oled-demo/index.md`.
 
 ## Measured on a Pico 2 (2026-12-11)
 
@@ -25,14 +36,21 @@ At 50 fps the demo keeps up with the audio, with more than half of each frame to
 Tones played from a laptop speaker read 999–1000 Hz for a 1 kHz tone and 2500 Hz for a
 2.5 kHz tone.
 
+Work per frame by screen, in a quiet room (v2.0.0): BARS 7 ms, WATERFALL 11 ms, NOTE
+7–9 ms, SCOPE 12 ms. Every screen holds 50 fps.
+
 ## Hardware
 
-Same wiring as the FFT lab kit. No speaker or buttons needed.
+Same wiring as the FFT lab kit. No speaker needed.
 
 | Part | Pins |
 |---|---|
 | SSD1306/SSD1309 128×64 OLED, SPI0 | SCK GP2, MOSI GP3, RES GP4, DC GP5, CS GP6 |
 | INMP441 microphone, I2S0 | SCK GP10, WS GP11, SD GP12 |
+| MODE push button | GP14 to GND (internal pull-up) |
+| SELECT push button | GP15 to GND (internal pull-up) |
+
+Without the buttons the demo still runs; it just stays on the BARS screen.
 
 ## Install
 
@@ -58,14 +76,26 @@ it starting at power-up, run `mpremote rm :main.py`.
 2. **Whistle, hum or play a tone.** The tallest bar's frequency appears top left, refined
    to a few Hz between the 25 Hz bins. It shows `--Hz` when nothing stands at least 15 dB
    above its floor.
-3. **To re-measure the room** after it gets louder or quieter, press reset or unplug and
-   replug. Someone talking during the first second raises the floors and makes the display
-   look deaf in those bars.
+3. **Press MODE** to step BARS → WATERFALL → NOTE → SCOPE → BARS. The new screen's name
+   shows on the top line for a second.
+4. **Press SELECT** to freeze the picture (`HOLD` appears top right). Press it again to
+   resume. The FFT keeps running underneath.
+5. **To re-measure the room** after it gets louder or quieter, hold SELECT for a second
+   (or press reset). Someone talking during the measurement raises the floors and makes
+   the display look deaf in those bands.
+
+For a live audience, `demo-sounds.py` plays a guided tour from a laptop: one test sound per
+Enter key, with a cue for when to press MODE and a line to say during each sound. It needs
+only the Python standard library:
+
+```sh
+python3 src/fast-fft-oled-demo/demo-sounds.py          # or --auto, or --list
+```
 
 A serial terminal shows a timing line every 2 seconds:
 
 ```
- 50.0 fps | wait 11.7 ms  dsp  3.6 ms  draw  4.3 ms | work  7.9 of 20 ms | FFT 842us | --Hz
+BARS       50.0 fps | wait 12.5 ms  dsp  2.2 ms  draw  4.8 ms | work  7.0 of 20 ms | FFT 846us | --Hz
 ```
 
 `wait` is time spent blocked waiting for fresh audio, which is good: it means the demo is
@@ -83,3 +113,7 @@ These constants are at the top of `main.py`:
 | `PEAK_SHOW_DB` | 15 | How far above its floor a bar must be before its frequency is named. |
 | `F_LO` | 100 | Lowest frequency drawn. Bars are log-spaced from here up to 6.4 kHz. |
 | `PEAK_HOLD` | 15 | Frames a peak marker waits before it falls. |
+| `WF_LEVELS` | (18, 10, 5) | dB above the floor for solid, checkerboard and one-in-four waterfall pixels. |
+| `SCOPE_MIN` | 4000 | Smallest peak the scope zooms to, in 24-bit sample units. Room noise is about 2000. |
+| `START_MODE` | `BARS_MODE` | The screen shown at power-up. |
+| `HOLD_FRAMES` | 50 | Frames (1 s) SELECT must be held to re-measure the room. |

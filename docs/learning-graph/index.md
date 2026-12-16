@@ -1,6 +1,7 @@
 # FFT Benchmarking Learning Graph
 
-[View the Learning Graph Fullscreen (recommended)](../sims/graph-viewer/index.md)
+[Open the Learning Graph Viewer Fullscreen](../sims/graph-viewer/main.html){ .md-button .md-button--primary }
+
 <iframe src="../sims/graph-viewer/main.html" width="100%" height="600px" scrolling="no"></iframe>
 ## Overview
 
